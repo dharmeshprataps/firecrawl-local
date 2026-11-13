@@ -58,7 +58,7 @@ def main():
     assert d['json']=={'project':'Orchid Local','value':42,'active':False};assert '42'in d['summary'];return {'schema_valid':True,'facts_exact':True}
    check('official-mcp-json-summary',extraction)
    def browser():
-    d=result('firecrawl_scrape',{'url':ORIGIN+'/interactive.html','formats':['markdown','screenshot'],'actions':[{'type':'click','selector':'#editor'},{'type':'write','text':'typed-marker-6182'},{'type':'press','key':'Enter'},{'type':'scroll','direction':'down'},{'type':'wait','milliseconds':50},{'type':'scrape'},{'type':'click','selector':'#reveal'}],'maxAge':0})
+    d=result('firecrawl_scrape',{'url':ORIGIN+'/interactive.html','formats':['markdown'],'actions':[{'type':'click','selector':'#editor'},{'type':'write','text':'typed-marker-6182'},{'type':'press','key':'Enter'},{'type':'scroll','direction':'down'},{'type':'wait','milliseconds':50},{'type':'scrape'},{'type':'click','selector':'#reveal'},{'type':'screenshot','fullPage':True}],'maxAge':0})
     assert not d.get('isError');text=' '.join(b.get('text','') for b in d['content'] if b.get('type')=='text');images=[b for b in d['content'] if b.get('type')=='image'];assert 'clicked-marker-6204'in text and 'typed-marker-6182'in text and 'enter-marker-9217'in text
     assert len(images)==1 and images[0]['mimeType']=='image/jpeg';assert 'data:image/jpeg;base64'not in text;return {'image_blocks':1,'actions_verified':['wait','click','write','press','scroll','scrape','screenshot']}
    check('official-mcp-actions-image',browser)
