@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "local-web-crawler",
-  "version": "0.1.0",
-  "description": "Private tools for scraping, mapping, and crawling the web through a loopback-only Firecrawl deployment.",
+  "version": "0.2.1",
+  "description": "Local website research, extraction and manual change monitoring through a private Firecrawl deployment.",
   "license": "MIT",
   "keywords": [
     "firecrawl",
@@ -15,7 +15,7 @@
       "interface": {
         "displayName": "Local Web Crawler",
         "shortDescription": "Local web crawling tools",
-        "longDescription": "Scrape webpages, discover site URLs, and run bounded crawls through a private Firecrawl API bound to this computer. The plugin starts the official Firecrawl MCP server locally and does not silently fall back to Firecrawl Cloud.",
+        "longDescription": "Read and crawl websites through this Mac, with only verified local capabilities exposed. Manual monitors compare content hashes and short excerpts. No hosted agent, commercial enrichment or Cloud fallback.",
         "category": "Developer Tools",
         "capabilities": [],
         "defaultPrompt": [
@@ -25,7 +25,8 @@
         ],
         "logo": "./assets/local-web-crawler.svg",
         "composerIcon": "./assets/local-web-crawler.svg"
-      }
+      },
+      "requires_local_executor": true
     }
   }
 }

@@ -1,3 +1,4 @@
+import { SearchProviderError } from "../../search/searxngClient";
 import { Response } from "express";
 import { config } from "../../config";
 import { v7 as uuidv7 } from "uuid";
@@ -472,6 +473,9 @@ export async function mapController(
         : []),
     ])) as any;
   } catch (error) {
+    if (error instanceof SearchProviderError) {
+      return res.status(error.status).json({ success: false, code: error.code, error: error.message });
+    }
     if (error instanceof MapTimeoutError) {
       return res.status(408).json({
         success: false,

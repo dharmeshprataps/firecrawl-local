@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "check": "installed-cache-catalog",
+      "status": "passed",
+      "tools": [
+        "firecrawl_check_crawl_status",
+        "firecrawl_crawl",
+        "firecrawl_map",
+        "firecrawl_scrape",
+        "firecrawl_search",
+        "local_web_attributes",
+        "local_web_batch_scrape",
+        "local_web_capabilities",
+        "local_web_monitor_check",
+        "local_web_monitor_checks",
+        "local_web_monitor_create",
+        "local_web_monitor_delete",
+        "local_web_monitor_get",
+        "local_web_monitor_list",
+        "local_web_monitor_run",
+        "local_web_monitor_update",
+        "local_web_status"
+      ],
+      "launcher": "/Users/dharmesh/.codex/plugins/cache/dharmesh-local/local-web-crawler/0.2.1/bin/firecrawl-mcp"
+    },
+    {
+      "check": "readiness",
+      "status": "passed",
+      "ready": true,
+      "seconds": 0.014
+    },
+    {
+      "check": "official-mcp-json-summary",
+      "status": "passed",
+      "schema_valid": true,
+      "facts_exact": true,
+      "seconds": 8.394
+    },
+    {
+      "check": "official-mcp-actions-image",
+      "status": "passed",
+      "image_blocks": 1,
+      "actions_verified": [
+        "wait",
+        "click",
+        "write",
+        "press",
+        "scroll",
+        "scrape",
+        "screenshot"
+      ],
+      "seconds": 0.357
+    },
+    {
+      "check": "local-mcp-search",
+      "status": "passed",
+      "contains_official_source": true,
+      "seconds": 0.942
+    },
+    {
+      "check": "attributes-companion",
+      "status": "passed",
+      "selectors": 1,
+      "seconds": 0.131
+    },
+    {
+      "check": "batch-companion",
+      "status": "passed",
+      "pages": 2,
+      "seconds": 0.554
+    },
+    {
+      "check": "manual-monitor-live",
+      "status": "passed",
+      "new_then_unchanged": true,
+      "history": 2,
+      "temporary_monitor_deleted": true,
+      "seconds": 0.247
+    },
+    {
+      "check": "local-policy-guards",
+      "status": "passed",
+      "rejected_calls": 4,
+      "seconds": 0.0
+    }
+  ]
+}

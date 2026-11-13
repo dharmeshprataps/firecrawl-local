@@ -1,0 +1,10 @@
+{
+  "name": "dharmesh-local",
+  "interface": {"displayName": "Dharmesh Local Tools"},
+  "plugins": [{
+    "name": "local-web-crawler",
+    "source": {"source": "local", "path": "./local-plugin"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Developer Tools"
+  }]
+}

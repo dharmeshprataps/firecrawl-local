@@ -2,9 +2,12 @@ import http from 'node:http';
 import https from 'node:https';
 import {urlToHttpOptions} from 'node:url';
 import {syncBuiltinESMExports} from 'node:module';
-import {appendFileSync} from 'node:fs';
+import {appendFileSync,readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 const origin='http://127.0.0.1:3012';
-const tracePath=new URL('../../.local-state/mcp/requests.jsonl',import.meta.url);
+const installation=JSON.parse(readFileSync(new URL('../runtime/installation.json',import.meta.url),'utf8'));
+if(installation.api_url!==origin||!installation.checkout.startsWith('/'))throw new Error('Invalid local installation metadata');
+const tracePath=resolve(installation.checkout,'.local-state/mcp/requests.jsonl');
 function reject(){trace('blocked-nonlocal-or-custom-transport','blocked');throw new Error('MCP outbound request blocked: only the local Firecrawl API is permitted');}
 function trace(url,transport){appendFileSync(tracePath,JSON.stringify({time:new Date().toISOString(),transport,url})+'\n',{mode:0o600});}
 const originalFetch=globalThis.fetch;

@@ -11,6 +11,7 @@ import dotenv from 'dotenv';
 import UserAgent from 'user-agents';
 import { getError } from './helpers/get_error';
 import { isLocalFixtureUrl } from './helpers/local_fixture';
+import { LocalAction, LocalScreenshot, validateLocalActions, runLocalActions } from './helpers/local_actions';
 import { lookup } from 'dns/promises';
 import IPAddr from 'ipaddr.js';
 import { Server, RequestError } from 'proxy-chain';
@@ -186,6 +187,8 @@ interface UrlModel {
   headers?: { [key: string]: string };
   check_selector?: string;
   skip_tls_verification?: boolean;
+  actions?: LocalAction[];
+  screenshot?: LocalScreenshot;
 }
 
 let browser: Browser;
@@ -381,16 +384,20 @@ app.post('/scrape', async (req: Request, res: Response) => {
     headers,
     check_selector,
     skip_tls_verification = false,
+    actions = [],
+    screenshot,
   }: UrlModel = req.body;
 
   console.log(`================= Scrape Request =================`);
   console.log(`URL: ${url}`);
   console.log(`Wait After Load: ${wait_after_load}`);
   console.log(`Timeout: ${timeout}`);
-  console.log(`Headers: ${headers ? JSON.stringify(headers) : 'None'}`);
+  console.log(`Headers: ${headers ? Object.keys(headers).join(',') : 'None'}`);
   console.log(`Check Selector: ${check_selector ? check_selector : 'None'}`);
   console.log(`Skip TLS Verification: ${skip_tls_verification}`);
   console.log(`==================================================`);
+
+  try { validateLocalActions(actions, screenshot); } catch (error) { return res.status(400).json({ error: error instanceof Error ? error.message : 'Invalid local browser options' }); }
 
   if (!url) {
     return res.status(400).json({ error: 'URL is required' });
@@ -446,6 +453,12 @@ app.post('/scrape', async (req: Request, res: Response) => {
     requestContext = contextBundle.context;
     securityState = contextBundle.securityState;
     page = await requestContext.newPage();
+    page.setDefaultTimeout(5000);
+    page.setDefaultNavigationTimeout(Math.min(timeout, 10000));
+    let navigationStatus: number | undefined;
+    page.on('response', response => {
+      if (response.request().isNavigationRequest() && response.frame() === page!.mainFrame()) navigationStatus = response.status();
+    });
 
     if (headers) {
       // A Cookie header passed through setExtraHTTPHeaders is sent on the first
@@ -526,8 +539,11 @@ app.post('/scrape', async (req: Request, res: Response) => {
       check_selector,
       securityState,
     );
-    const pageError =
-      result.status !== 200 ? getError(result.status) : undefined;
+    const localResult = await runLocalActions(page, actions, screenshot);
+    if (securityState.blockedNavigationRequestUrl) throw new InsecureConnectionError(securityState.blockedNavigationRequestUrl, 'action navigation to private/internal resource is not allowed');
+    if (actions.length) result.content = await page.content();
+    const finalStatus = navigationStatus ?? result.status;
+    const pageError = finalStatus !== 200 ? getError(finalStatus) : undefined;
 
     if (!pageError) {
       console.log(`✅ Scrape successful!`);
@@ -539,7 +555,10 @@ app.post('/scrape', async (req: Request, res: Response) => {
 
     res.json({
       content: result.content,
-      pageStatusCode: result.status,
+      pageStatusCode: finalStatus,
+      url: page.url(),
+      ...(localResult.screenshot && { screenshot: localResult.screenshot }),
+      ...(actions.length > 0 && { actions: localResult.actions }),
       contentType: result.contentType,
       ...(pageError && { pageError }),
     });

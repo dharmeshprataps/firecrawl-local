@@ -1,0 +1,10 @@
+{
+  "samples": 120,
+  "docker_peak_GiB": 2.866,
+  "docker_peak_at": "2026-11-13T20:57:35.372249+00:00",
+  "native_model_peak_GiB": 2.152,
+  "model_peak_at": "2026-11-13T21:03:50.152182+00:00",
+  "start": "2026-11-13T20:54:22.180535+00:00",
+  "end": "2026-11-13T21:04:58.310534+00:00",
+  "scope": "Short functional workload, excludes build/test containers and Mac operating system; peaks may occur at different times."
+}

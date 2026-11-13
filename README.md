@@ -1,3 +1,7 @@
+## Local Mac installation
+
+This checkout includes a private Apple Silicon deployment and the Local Web Crawler desktop plugin. See [capabilities and verification](docs/CAPABILITIES.md), [desktop usage](docs/plugin-usage.md), and [deployment instructions](LOCAL_DEPLOYMENT.md). The API is `http://127.0.0.1:3012`. Local search, schema extraction, summaries, bounded browser actions, screenshots, PDF text, batch reads, and manual change monitors extend the original four core tools. Hosted indexes, commercial enrichment, premium proxies, and the hosted agent remain unavailable.
+
 > **Private Mac deployment:** Firecrawl v2.11.162 with the verified local ARM64 overlay. Start with [LOCAL_DEPLOYMENT.md](LOCAL_DEPLOYMENT.md), [INSTALLATION_REPORT.md](INSTALLATION_REPORT.md), or [GitHub backup/restore notes](GITHUB_BACKUP.md). API: `http://127.0.0.1:3012`. The upstream README follows.
 
 <h3 align="center">

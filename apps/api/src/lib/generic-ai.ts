@@ -8,6 +8,7 @@ import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { fireworks } from "@ai-sdk/fireworks";
 import { deepinfra } from "@ai-sdk/deepinfra";
 import { createVertex } from "@ai-sdk/google-vertex";
+import { localInferenceConfig } from "./local-inference";
 
 type Provider =
   | "openai"
@@ -54,6 +55,8 @@ const providerList: Record<Provider, any> = {
 };
 
 export function getModel(name: string, provider: Provider = defaultProvider) {
+  const local = localInferenceConfig(config.OLLAMA_BASE_URL, config.MODEL_NAME);
+  if (local) return providerList.ollama(local.model);
   if (name === "gemini-2.5-pro") {
     name = "gemini-2.5-pro";
   }
@@ -69,6 +72,11 @@ export function getEmbeddingModel(
   name: string,
   provider: Provider = defaultProvider,
 ) {
+  if (config.OLLAMA_BASE_URL) {
+    localInferenceConfig(config.OLLAMA_BASE_URL, config.MODEL_NAME);
+    if (!config.MODEL_EMBEDDING_NAME) throw new Error("Local embeddings require an explicitly configured local embedding model");
+    return providerList.ollama.embedding(config.MODEL_EMBEDDING_NAME);
+  }
   return config.MODEL_EMBEDDING_NAME
     ? providerList[provider].embedding(config.MODEL_EMBEDDING_NAME)
     : providerList[provider].embedding(name);

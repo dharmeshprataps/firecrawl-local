@@ -1,3 +1,4 @@
+import { SearchProviderError, SearchCapabilityError } from "../../search/searxngClient";
 import { Response } from "express";
 import { config } from "../../config";
 import {
@@ -85,6 +86,10 @@ export async function searchController(
         success: false,
         error: keyRestriction.error,
       });
+    }
+
+    if (config.SEARXNG_ENDPOINT && wantsDeveloperCategory(req.body.categories as CategoryOption[])) {
+      throw new SearchCapabilityError("The developer search category requires a hosted provider.");
     }
 
     if (wantsDeveloperCategory(req.body.categories as CategoryOption[])) {
@@ -330,6 +335,10 @@ export async function searchController(
       adjustKeylessCredits(req.auth.team_id, -reservedKeylessCredits).catch(
         () => {},
       );
+    }
+
+    if (error instanceof SearchProviderError || error instanceof SearchCapabilityError) {
+      return res.status(error.status).json({ success: false, code: error.code, error: error.message });
     }
 
     if (error instanceof z.ZodError) {

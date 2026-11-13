@@ -32,6 +32,10 @@ export async function search({
   sleep_interval?: number;
   timeout?: number;
 }): Promise<SearchResult[]> {
+  if (config.SEARXNG_ENDPOINT) {
+    logger.info("Using configured local SearXNG search");
+    return searxng_search(query, { num_results, tbs, filter, lang, country, location });
+  }
   try {
     if (config.FIRE_ENGINE_BETA_URL) {
       logger.info("Using fire engine search");
@@ -44,18 +48,6 @@ export async function search({
         location,
       });
       return results;
-    }
-    if (config.SEARXNG_ENDPOINT) {
-      logger.info("Using searxng search");
-      const results = await searxng_search(query, {
-        num_results,
-        tbs,
-        filter,
-        lang,
-        country,
-        location,
-      });
-      if (results.length > 0) return results;
     }
     logger.info("Using DuckDuckGo search");
     const ddg = await ddgSearch(query, num_results, {

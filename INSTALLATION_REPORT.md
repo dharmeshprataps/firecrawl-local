@@ -71,3 +71,33 @@ LLM extraction/agent features, search/index discovery, and premium proxy/browser
 - The disabled live corpus and prompt/request matrix remain scaffolding.
 
 Local changes remain an overlay on the pinned official checkout. Read [LOCAL_DEPLOYMENT.md](LOCAL_DEPLOYMENT.md) for daily operations, security choices, update/rollback and safe removal. Machine-readable inventory: [docs/verification/install-manifest.json](docs/verification/install-manifest.json).
+
+## Enhancement verification — 14 November 2026, local time
+
+This section supersedes the earlier baseline statements that search, LLM extraction, and advanced local browser actions were unconfigured. The pinned Firecrawl/MCP versions remain unchanged. The enhanced stack adds internal native ARM64 SearXNG and a separate native Ollama 0.33.3 service with pinned `qwen2.5:3b`, without a Cloud account, proxy subscription, LLM key, or public tunnel.
+
+| Verification | Actual result |
+|---|---|
+| Core regression after rollout | **11/11 passed**, including static/JavaScript content, terminal crawl, sitemap map, and private-network boundaries. |
+| Enhanced core | **6/6 passed**: additional formats/CSS attributes, rendered click/JPEG, unsupported-action rejection, private navigation/zero canary, native Rust PDF text, and completed two-document API batch. |
+| Live corpus and local AI | Python asyncio, MDN Array, React useState, and Wikipedia Web scraping all returned useful expected Markdown; exact typed JSON facts and source-based summary passed. |
+| Search | Useful public Python/Firecrawl documentation queries passed. Deterministic provider checks **11/11** and stopped-provider checks **3/3** passed, with production restored. |
+| Inference outage | Dedicated port-11435 agent stopped; Markdown still worked, JSON failed, agent restored, and the preexisting port-11434 service remained available. |
+| Installed plugin | **Local Web Crawler 0.2.1** installed/enabled from `dharmesh-local`; cached launcher **9/9** checks passed, covering catalog plus eight functional/policy checks. The duplicate direct MCP entry is disabled. |
+| Focused tests | **48/48** focused unit tests and **16/16** plugin/monitor/companion tests passed. |
+
+The cached-plugin checks exercised JSON/summary, all seven bounded browser actions, an actual MCP image block, public search, the CSS-attributes and sequential-batch companions, manual monitor new/unchanged/history/delete behavior, readiness, and four rejected unsupported calls. Fresh desktop-conversation tool discovery has not yet been observed.
+
+The first combined enhancement report was **13/15**, with PDF and no-sitemap map failures. `PDF_RUST_EXTRACT_ENABLE=true` subsequently enabled native Rust PDF extraction and the final enhanced core passed. Search-based mapping still returned HTTP 503 when upstream engine queries were refused/rate-limited; sitemap mapping remains useful and verified. Do not report a complete combined-suite pass or reliable exhaustive URL discovery.
+
+Evidence remains private under `local-bench/var/`: final regression `runs/20261113T210141619586Z/`; enhanced core `enhancement/20261113T210104Z/report.json`; live/AI/search and initial combined result `enhancement/20261113T205510Z/report.json`; provider fixture/outage reports dated `20261113T205727Z`, `20261113T205820Z`, and `20261113T205645Z`; installed adapter `enhancement/mcp-enhanced.json`. Publish sanitized copies only.
+
+Official MCP 3.36.1 adds search `domainTools`/`toolDetail` fields incompatible with API 2.11.162. The adapter therefore translates search directly to the fixed local `/v2/search` route; scrape/map/crawl/status still use the official MCP. Companions implement attributes, bounded sequential public reads, and manual hashes/excerpt monitors. No hosted agent or automatic content-watch scheduler was added.
+
+Local inference permits one generation, an 8192-token context, approximate 6000-token input including schema/instructions/headroom, 1024-token output, and a 60-second deadline; errors never fall back to Cloud. Loaded native model allocation measured 2.31 GB, outside Docker totals. The final combined enhanced resource summary is separate from the earlier baseline table; long-duration/saturation behavior remains untested.
+
+The installed package requires a local desktop executor. ChatGPT browser/mobile access, premium anti-bot/proxy infrastructure, hosted browser sessions/agents, proprietary indexes, commercial people/company data, complex/scanned PDF handling, backup restore, and real reboot/login behavior are not established. See [docs/CAPABILITIES.md](docs/CAPABILITIES.md) and [desktop usage](docs/plugin-usage.md).
+
+Final follow-up: sitemap-free Python documentation mapping returned five useful scoped URLs after query normalization. Enhanced persistence passed through stop/start and full container recreation. The short resource sample measured a 2.866 GiB container peak and a separate 2.152 GiB native model peak; see [current capabilities](docs/CAPABILITIES.md) for scope and limits.
+
+Latest full combined enhancement run: **14/15**; sitemap-free map returned HTTP 503 amid consecutive public searches, despite a separate successful uncached five-URL map request. This remains an upstream-availability limitation. Current focused source tests are **48/48**.

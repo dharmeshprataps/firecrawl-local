@@ -4,6 +4,7 @@ import { fire_engine_search_v2 } from "./fireEngine-v2";
 import { searxng_search } from "./searxng";
 import { ddgSearch } from "./ddgsearch";
 import { Logger } from "winston";
+import { SearchCapabilityError } from "../searxngClient";
 
 export async function search({
   query,
@@ -36,6 +37,13 @@ export async function search({
   type?: SearchResultType | SearchResultType[];
   enterprise?: ("default" | "anon" | "zdr")[];
 }): Promise<SearchV2Response> {
+  if (config.SEARXNG_ENDPOINT) {
+    const requested = type === undefined ? ["web"] : Array.isArray(type) ? type : [type];
+    if (requested.some(source => source !== "web")) throw new SearchCapabilityError("Local search supports web results only; image and news search require another provider.");
+    if (enterprise?.some(mode => mode !== "default")) throw new SearchCapabilityError("Local search does not implement hosted enterprise modes.");
+    logger.info("Using configured local SearXNG search");
+    return searxng_search(query, { num_results, tbs, filter, lang, country, location });
+  }
   try {
     if (config.FIRE_ENGINE_BETA_URL) {
       logger.info("Using fire engine search");
@@ -51,19 +59,6 @@ export async function search({
       });
 
       return results;
-    }
-
-    if (config.SEARXNG_ENDPOINT) {
-      logger.info("Using searxng search");
-      const results = await searxng_search(query, {
-        num_results,
-        tbs,
-        filter,
-        lang,
-        country,
-        location,
-      });
-      if (results.web && results.web.length > 0) return results;
     }
 
     logger.info("Using DuckDuckGo search");
