@@ -1,0 +1,42 @@
+{
+  "active_samples": 7,
+  "idle_total_gib": 2.248322265625,
+  "peak_sample_total_gib": 2.3342031249999997,
+  "peak_aggregate_cpu_percent": 29.330000000000002,
+  "per_container_peak": {
+    "firecrawl-api-1": {
+      "memory_gib": 1.94,
+      "cpu_percent": 6.73
+    },
+    "firecrawl-fixtures-1": {
+      "memory_gib": 0.015517578125,
+      "cpu_percent": 0.11
+    },
+    "firecrawl-nuq-postgres-1": {
+      "memory_gib": 0.047275390625,
+      "cpu_percent": 6.63
+    },
+    "firecrawl-playwright-service-1": {
+      "memory_gib": 0.23671875,
+      "cpu_percent": 15.71
+    },
+    "firecrawl-rabbitmq-1": {
+      "memory_gib": 0.12470703125,
+      "cpu_percent": 26.46
+    },
+    "firecrawl-redis-1": {
+      "memory_gib": 0.0066142578125,
+      "cpu_percent": 0.54
+    }
+  },
+  "sample_duration_seconds": 24,
+  "host_disk": {
+    "available_gib": 38,
+    "used_percent": 80
+  },
+  "host_free_memory_percent_range": [
+    33,
+    35
+  ],
+  "all_containers_zero_restarts_and_no_oom": true
+}

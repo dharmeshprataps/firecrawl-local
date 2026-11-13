@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "mode": "api-stopped",
+  "records": [
+    {
+      "check": "initialize-and-tools",
+      "status": "passed",
+      "server": {
+        "name": "firecrawl-fastmcp",
+        "version": "3.36.1"
+      },
+      "core_tools": [
+        "firecrawl_scrape",
+        "firecrawl_crawl",
+        "firecrawl_check_crawl_status",
+        "firecrawl_map"
+      ],
+      "listed_count": 26
+    },
+    {
+      "check": "API-stopped",
+      "status": "passed",
+      "behavior": "explicit local connection error",
+      "local_attempts": 1,
+      "nonlocal_attempts": 0
+    }
+  ]
+}

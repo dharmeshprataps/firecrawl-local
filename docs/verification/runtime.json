@@ -1,0 +1,95 @@
+{
+  "source_sha": "7666c1f9ae8720a6bba271e0f60b6a217f8a5210",
+  "default_docker_context": "default",
+  "containers": [
+    {
+      "name": "firecrawl-api-1",
+      "architecture": "arm64",
+      "image": "sha256:02ae65112788d8fe74cadd79af66ea38c6edb7ea9bdd5126e820f90e9d02d31e",
+      "running": true,
+      "restarts": 0,
+      "oom_killed": false,
+      "published_ports": {
+        "3002/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "3012"
+          }
+        ],
+        "8080/tcp": null
+      }
+    },
+    {
+      "name": "firecrawl-rabbitmq-1",
+      "architecture": "arm64",
+      "image": "sha256:e582c0bc7766f3342496d8485efb5a1df782b5ce3886ad017e2eaae442311f69",
+      "running": true,
+      "restarts": 0,
+      "oom_killed": false,
+      "published_ports": {
+        "15671/tcp": null,
+        "15672/tcp": null,
+        "15691/tcp": null,
+        "15692/tcp": null,
+        "25672/tcp": null,
+        "4369/tcp": null,
+        "5671/tcp": null,
+        "5672/tcp": null
+      }
+    },
+    {
+      "name": "firecrawl-redis-1",
+      "architecture": "arm64",
+      "image": "sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
+      "running": true,
+      "restarts": 0,
+      "oom_killed": false,
+      "published_ports": {
+        "6379/tcp": null
+      }
+    },
+    {
+      "name": "firecrawl-nuq-postgres-1",
+      "architecture": "arm64",
+      "image": "sha256:ded9cedcb388affb58b708eda8a5f67062dcd1920aeb0632c7083aa8144b590c",
+      "running": true,
+      "restarts": 0,
+      "oom_killed": false,
+      "published_ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "name": "firecrawl-playwright-service-1",
+      "architecture": "arm64",
+      "image": "sha256:98d04893b9150021997e38a4e42a2e1777097a9745edcec00aad7cd06c0f7cd4",
+      "running": true,
+      "restarts": 0,
+      "oom_killed": false,
+      "published_ports": {}
+    },
+    {
+      "name": "firecrawl-fixtures-1",
+      "architecture": "arm64",
+      "image": "sha256:0aac2b9f3ac51c583a1495f27e94642671de8a203d97285d0cef48c388e707bb",
+      "running": true,
+      "restarts": 0,
+      "oom_killed": false,
+      "published_ports": {
+        "8765/tcp": null,
+        "8766/tcp": null
+      }
+    }
+  ],
+  "launchd_initial_invocations": "passed",
+  "launchd": {
+    "labels": [
+      "com.localcrawler.stack",
+      "com.localcrawler.heartbeat"
+    ],
+    "interval_seconds": 7200,
+    "initial_invocations": "passed",
+    "actual_login_tested": false,
+    "elapsed_two_hour_tick_tested": false
+  }
+}

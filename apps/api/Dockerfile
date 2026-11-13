@@ -51,6 +51,9 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY patches ./patches
 COPY native ./native
 
+# Bound native compilation for the local Apple Silicon VM.
+ENV CARGO_BUILD_JOBS=2
+
 # Install dependencies
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     --mount=type=cache,target=/usr/local/cargo/registry \

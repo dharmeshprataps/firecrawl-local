@@ -1,0 +1,133 @@
+{
+  "started_at": "20261113T174116Z",
+  "status": "passed",
+  "probe_cleanup": "passed",
+  "phases": [
+    {
+      "phase": "before",
+      "timestamp": "2026-11-13T17:41:21.652337+00:00",
+      "persistence": {
+        "postgres": true,
+        "redis": true,
+        "rabbitmq": {
+          "durable": true,
+          "message_preserved": true
+        },
+        "crawl": {
+          "status": "completed",
+          "documents": 5
+        },
+        "postgres_settings": [
+          {
+            "name": "cron.database_name",
+            "setting": "firecrawl",
+            "unit": null,
+            "source": "command line"
+          },
+          {
+            "name": "max_wal_size",
+            "setting": "1024",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "min_wal_size",
+            "setting": "256",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "wal_buffers",
+            "setting": "2048",
+            "unit": "8kB",
+            "source": "command line"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "after-stop-start",
+      "timestamp": "2026-11-13T17:41:55.612557+00:00",
+      "persistence": {
+        "postgres": true,
+        "redis": true,
+        "rabbitmq": {
+          "durable": true,
+          "message_preserved": true
+        },
+        "crawl": {
+          "status": "completed",
+          "documents": 5
+        },
+        "postgres_settings": [
+          {
+            "name": "cron.database_name",
+            "setting": "firecrawl",
+            "unit": null,
+            "source": "command line"
+          },
+          {
+            "name": "max_wal_size",
+            "setting": "1024",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "min_wal_size",
+            "setting": "256",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "wal_buffers",
+            "setting": "2048",
+            "unit": "8kB",
+            "source": "command line"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "after-container-recreation",
+      "timestamp": "2026-11-13T17:42:33.366238+00:00",
+      "persistence": {
+        "postgres": true,
+        "redis": true,
+        "rabbitmq": {
+          "durable": true,
+          "message_preserved": true
+        },
+        "crawl": {
+          "status": "completed",
+          "documents": 5
+        },
+        "postgres_settings": [
+          {
+            "name": "cron.database_name",
+            "setting": "firecrawl",
+            "unit": null,
+            "source": "command line"
+          },
+          {
+            "name": "max_wal_size",
+            "setting": "1024",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "min_wal_size",
+            "setting": "256",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "wal_buffers",
+            "setting": "2048",
+            "unit": "8kB",
+            "source": "command line"
+          }
+        ]
+      }
+    }
+  ]
+}

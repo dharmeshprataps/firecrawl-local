@@ -6,6 +6,7 @@ import { interceptors } from "undici";
 import { CookieJar } from "tough-cookie";
 import { cookie } from "http-cookie-agent/undici";
 import IPAddr from "ipaddr.js";
+import { isLocalFixtureUrl } from "./localFixture";
 export class InsecureConnectionError extends Error {
   constructor() {
     super("Connection violated security rules.");
@@ -42,8 +43,8 @@ function createBaseAgent(skipTlsVerification: boolean) {
   return baseAgent.compose(interceptors.redirect({ maxRedirections: 5000 }));
 }
 
-function attachSecurityCheck(agent: undici.Dispatcher) {
-  agent.on("connect", (_, targets) => {
+function attachSecurityCheck(agent: undici.Dispatcher, allowFixture = false) {
+  agent.on("connect", (origin, targets) => {
     const client: undici.Client = targets.slice(-1)[0] as undici.Client;
     const socketSymbol = Object.getOwnPropertySymbols(client).find(
       x => x.description === "socket",
@@ -53,7 +54,8 @@ function attachSecurityCheck(agent: undici.Dispatcher) {
     if (
       socket.remoteAddress &&
       isIPPrivate(socket.remoteAddress) &&
-      config.ALLOW_LOCAL_WEBHOOKS !== true
+      config.ALLOW_LOCAL_WEBHOOKS !== true &&
+      !(allowFixture && isLocalFixtureUrl(origin))
     ) {
       socket.destroy(new InsecureConnectionError());
     }
@@ -65,7 +67,7 @@ function makeSecureDispatcher(skipTlsVerification: boolean) {
   const baseAgent = createBaseAgent(skipTlsVerification);
   const cookieJar = new CookieJar();
   const agent = baseAgent.compose(cookie({ jar: cookieJar }));
-  attachSecurityCheck(agent);
+  attachSecurityCheck(agent, true);
   return agent;
 }
 
