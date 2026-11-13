@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import html,json,re,threading
+from pathlib import Path
+import time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs,quote
 ORIGIN="http://fixtures.firecrawl.test:8765"
@@ -19,13 +21,29 @@ def page(path):
 class Handler(BaseHTTPRequestHandler):
  def log_message(self,*args):pass
  def send(self,body,kind="text/html; charset=utf-8",code=200,location=None):
-  data=body.encode();self.send_response(code);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store")
+  data=body if isinstance(body,bytes) else body.encode();self.send_response(code);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store")
   if location:self.send_header("Location",location)
   self.end_headers()
-  if self.command!="HEAD":self.wfile.write(data)
+  if self.command!="HEAD":
+   try:self.wfile.write(data)
+   except (BrokenPipeError,ConnectionResetError):pass
  def do_HEAD(self):self.do_GET()
  def do_GET(self):
   u=urlsplit(self.path);q=parse_qs(u.query);path=u.path
+  if path=="/search":
+   query=q.get("q",[""])[0]
+   if "LOCAL_SEARCH_FIXTURE_FAILURE" in query:return self.send(json.dumps({"error":"controlled provider failure"}),"application/json",503)
+   if "LOCAL_SEARCH_FIXTURE_EMPTY" in query:return self.send(json.dumps({"results":[]}),"application/json")
+   if "LOCAL_SEARCH_FIXTURE_MALFORMED" in query:return self.send(json.dumps({"unexpected":"missing-results"}),"application/json")
+   if "LOCAL_SEARCH_FIXTURE_ALLFAILED" in query:return self.send(json.dumps({"results":[],"unresponsive_engines":[["fixture","controlled failure"]]}),"application/json")
+   if "LOCAL_SEARCH_FIXTURE_TIMEOUT" in query:
+    time.sleep(16)
+    return self.send(json.dumps({"results":[]}),"application/json")
+   if "LOCAL_SEARCH_FIXTURE_PARTIAL" in query:return self.send(json.dumps({"results":[{"url":"https://docs.python.org/3/","title":"Python docs","content":"Successful engine result"}],"unresponsive_engines":[["fixture","controlled partial failure"]]}),"application/json")
+   return self.send(json.dumps({"results":[{"url":"https://docs.python.org/3/","title":"Python docs","content":"LOCAL_SEARCH_FIXTURE_OK"},{"url":"https://docs.python.org/3/","title":"Duplicate","content":"duplicate"},{"url":"javascript:alert(1)","title":"Invalid","content":"invalid"},{"url":"https://docs.python.org/3/library/","title":"Python library","content":"Library documentation"}]}),"application/json")
+  if path=="/structured.html":return self.send("<html><head><title>Orchid Local Project</title><meta name='description' content='A deterministic local extraction fixture.'></head><body><main><h1>Orchid Local</h1><p id='facts' data-count='42' data-active='false'>Project: Orchid Local. Value: 42. Active: false.</p><a href='https://docs.python.org/3/'>Python documentation</a><img src='https://example.com/logo.png' alt='Sample image'></main></body></html>")
+  if path=="/sample.pdf":return self.send((Path(__file__).parent/"sample.pdf").read_bytes(),"application/pdf")
+  if path=="/interactive.html":return self.send("<html><head><title>Interactive Fixture</title></head><body><h1>Interactive fixture</h1><button id='reveal' onclick=\"document.getElementById('result').textContent='clicked-marker-6204'\">Reveal content</button><p id='result'>before-click-marker</p><input id='editor' aria-label='Editor' oninput=\"document.getElementById('typed').textContent=this.value\" onkeydown=\"if(event.key==='Enter')document.getElementById('pressed').textContent='enter-marker-9217'\"><p id='typed'></p><p id='pressed'></p><a id='denied' href='http://fixtures-denied.firecrawl.test:8765/security/probe?token=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'>Denied</a></body></html>")
   if path in PATHS:return self.send(page(path))
   if path=="/robots.txt":return self.send("User-agent: *\nAllow: /\nSitemap: "+ORIGIN+"/sitemap.xml\n","text/plain")
   if path=="/sitemap.xml":return self.send('<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+ORIGIN+p+'</loc></url>' for p in PATHS)+'</urlset>',"application/xml")

@@ -7,7 +7,7 @@ ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="$ROOT_DIR/.env.local"
 OVERRIDE_FILE="$ROOT_DIR/compose.override.yaml"
 API_URL="http://127.0.0.1:3012"
-CORE_SERVICES=(redis rabbitmq nuq-postgres fixtures playwright-service api)
+CORE_SERVICES=(redis rabbitmq nuq-postgres fixtures searxng playwright-service api)
 
 die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null 2>&1 || die "required command not found: $1"; }
@@ -39,6 +39,7 @@ wait_ready() {
 
 cmd_start() {
   python3 "$ROOT_DIR/local-ops/review-config.py"
+  launchctl kickstart "gui/$(id -u)/com.localcrawler.inference" >/dev/null 2>&1 || true
   compose up -d --no-build --pull never "${CORE_SERVICES[@]}"
   wait_ready
 }
@@ -140,7 +141,7 @@ cmd_build() {
   done
 }
 cmd_uninstall() {
-  for label in com.localcrawler.stack com.localcrawler.heartbeat; do
+  for label in com.localcrawler.stack com.localcrawler.heartbeat com.localcrawler.inference; do
     launchctl bootout "gui/$(id -u)/$label" >/dev/null 2>&1 || true
     launchctl disable "gui/$(id -u)/$label" >/dev/null 2>&1 || true
   done

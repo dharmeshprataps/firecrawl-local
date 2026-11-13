@@ -1,3 +1,4 @@
+import { config } from "../config";
 import { v7 as uuidv7 } from "uuid";
 import {
   TeamFlags,
@@ -208,7 +209,8 @@ export async function getMapResults({
       Math.min(maxFireEngineResults, limit) / resultsPerPage,
     );
 
-    const cacheKey = `fireEngineMap:${mapUrl}`;
+    const providerCache = config.SEARXNG_ENDPOINT ? `searxng-v1:${config.SEARXNG_ENDPOINT}:${config.SEARXNG_ENGINES ?? ""}:${config.SEARXNG_CATEGORIES ?? ""}` : "fireEngineMap";
+    const cacheKey = `${providerCache}:${mapUrl}`;
     const cachedResult = ignoreCache
       ? null
       : await redisEvictConnection.get(cacheKey);
@@ -217,8 +219,9 @@ export async function getMapResults({
       return await fireEngineMap(
         mapUrl,
         {
-          numResults: resultsPerPage,
+          numResults: config.SEARXNG_ENDPOINT ? Math.min(resultsPerPage, limit) : resultsPerPage,
           page,
+          mapScope: url,
         },
         abort,
       );

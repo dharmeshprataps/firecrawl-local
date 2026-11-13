@@ -1,0 +1,6 @@
+{
+  "checkout": "/Users/dharmesh/Projects/firecrawl-local",
+  "node": "/opt/homebrew/bin/node",
+  "api_url": "http://127.0.0.1:3012",
+  "official_mcp_version": "3.36.1"
+}

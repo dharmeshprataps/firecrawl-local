@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "map_without_sitemap": true,
+  "links": [
+    {
+      "url": "https://docs.python.org/3/index.html",
+      "title": "Python 3.15.2 documentation"
+    },
+    {
+      "url": "https://docs.python.org/3/builtins/index.html",
+      "title": "Python built-ins reference \u2014 Python 3.15.2 documentation"
+    },
+    {
+      "url": "https://docs.python.org/3/builtins/functions.html",
+      "title": "Built-in functions \u2014 Python 3.15.2 documentation"
+    },
+    {
+      "url": "https://docs.python.org/3/tutorial/datastructures.html",
+      "title": "5. Data Structures \u2014 Python 3.15.2 documentation"
+    },
+    {
+      "url": "https://docs.python.org/3/library/filesys.html",
+      "title": "File and Directory Access \u2014 Python 3.15.2 documentation"
+    }
+  ]
+}

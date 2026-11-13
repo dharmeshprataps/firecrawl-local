@@ -18,6 +18,8 @@ import {
   jsonSchema,
 } from "ai";
 import { getModel } from "../../../lib/generic-ai";
+import { config } from "../../../config";
+import { generateLocalInference } from "../../../lib/local-inference";
 import { z } from "zod";
 import fs from "fs/promises";
 import Ajv from "ajv";
@@ -328,6 +330,20 @@ export async function generateCompletions({
   totalUsage: TokenUsage;
   model: string;
 }> {
+  if (config.OLLAMA_BASE_URL) {
+    if (markdown === undefined) throw new Error("document.markdown is undefined -- this is unexpected");
+    const result = await generateLocalInference({
+      baseURL: config.OLLAMA_BASE_URL, modelName: config.MODEL_NAME,
+      markdown, prompt: options.prompt, system: options.systemPrompt,
+      schema: options.schema, mode, previousWarning,
+    });
+    costTrackingOptions.costTracking.addCall({
+      type: "other", metadata: { ...costTrackingOptions.metadata, gcDetails: "local-only inference" },
+      model: result.model, cost: 0,
+      tokens: { input: result.totalUsage.promptTokens, output: result.totalUsage.completionTokens },
+    });
+    return result;
+  }
   let extract: any;
   let warning: string | undefined;
   let currentModel = model;

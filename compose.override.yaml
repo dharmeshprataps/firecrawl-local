@@ -20,7 +20,9 @@ services:
       ALLOW_LOCAL_WEBHOOKS: "false"
       OPENAI_API_KEY: ""
       OPENAI_BASE_URL: ""
-      OLLAMA_BASE_URL: ""
+      PDF_RUST_EXTRACT_ENABLE: "true"
+      OLLAMA_BASE_URL: http://host.lima.internal:11435/api
+      MODEL_NAME: qwen2.5:3b
       AUTUMN_SECRET_KEY: ""
       SLACK_WEBHOOK_URL: ""
       TEST_API_KEY: ""
@@ -31,10 +33,13 @@ services:
       PROXY_SERVER: ""
       PROXY_USERNAME: ""
       PROXY_PASSWORD: ""
-      SEARXNG_ENDPOINT: ""
+      SEARXNG_ENDPOINT: http://searxng:8080
+      SEARXNG_ENGINES: brave,duckduckgo,bing,google,wikipedia
+      SEARXNG_CATEGORIES: general
     depends_on:
       nuq-postgres: {condition: service_healthy}
       fixtures: {condition: service_healthy}
+      searxng: {condition: service_healthy}
     cpus: 2.5
     mem_limit: 5G
     memswap_limit: 5G
@@ -94,6 +99,26 @@ services:
     networks:
       backend:
         aliases: [fixtures.firecrawl.test, fixtures-denied.firecrawl.test]
+    logging: *local-logging
+  searxng:
+    image: searxng/searxng@sha256:048e613ce4a7ddc35dfb05a0b8ede795a054187b3c3b89518adc37d5e03a8297
+    platform: linux/arm64
+    restart: unless-stopped
+    volumes: [./.local-state/searxng/settings.yml:/etc/searxng/settings.yml:ro]
+    environment:
+      SEARXNG_BASE_URL: http://searxng:8080/
+      SEARXNG_WORKERS: "1"
+      SEARXNG_THREADS: "4"
+    healthcheck:
+      test: [CMD, /usr/local/searxng/.venv/bin/python, -c, "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=3).status==200"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    networks: [backend]
+    cpus: 0.75
+    mem_limit: 512M
+    memswap_limit: 512M
     logging: *local-logging
   foundationdb:
     profiles: [foundationdb]

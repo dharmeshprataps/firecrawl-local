@@ -1,0 +1,22 @@
+{
+  "mode": "outage",
+  "production_restored": true,
+  "passed": 3,
+  "checks": [
+    {
+      "case": "PROVIDER_STOPPED-v2",
+      "http_status": 503,
+      "code": "SEARCH_PROVIDER_UNAVAILABLE"
+    },
+    {
+      "case": "PROVIDER_STOPPED-v1",
+      "http_status": 503,
+      "code": "SEARCH_PROVIDER_UNAVAILABLE"
+    },
+    {
+      "case": "map-provider-stopped",
+      "http_status": 503,
+      "code": "SEARCH_PROVIDER_UNAVAILABLE"
+    }
+  ]
+}

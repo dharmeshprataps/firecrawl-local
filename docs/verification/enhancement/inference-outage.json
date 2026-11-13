@@ -1,0 +1,29 @@
+{
+  "test": "controlled-local-inference-outage",
+  "target_label": "com.localcrawler.inference",
+  "target_port": 11435,
+  "started_at": "20261113T205645Z",
+  "checks": [
+    {
+      "name": "only-reviewed-inference-agent-stopped",
+      "passed": true
+    },
+    {
+      "name": "markdown-still-works",
+      "passed": true,
+      "http_status": 200
+    },
+    {
+      "name": "json-fails-without-cloud-fallback",
+      "passed": true,
+      "http_status": 500,
+      "seconds": 0.139,
+      "error_code": "UNKNOWN_ERROR"
+    }
+  ],
+  "preexisting_11434_available_before": true,
+  "inference_agent_restored": true,
+  "preexisting_11434_available_after": true,
+  "preexisting_11434_untouched": true,
+  "status": "passed"
+}

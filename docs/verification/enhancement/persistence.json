@@ -1,0 +1,898 @@
+{
+  "started_at": "20261113T210629Z",
+  "phases": [
+    {
+      "phase": "before",
+      "timestamp": "2026-11-13T21:06:34.851724+00:00",
+      "containers": [
+        {
+          "name": "/firecrawl-api-1",
+          "image": "sha256:8ea7177fb1218dbd94495739fa4546403b6f99ad0b7b93a3e4c07a00200d9018",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 5368709120,
+          "ports": {
+            "3002/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "3012"
+              }
+            ],
+            "8080/tcp": null
+          },
+          "mounts": [],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-fixtures-1",
+          "image": "sha256:810b8bb117b17318fb592fd68781c84c4a935bec85094beade710f7ad89004d2",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "8765/tcp": null,
+            "8766/tcp": null
+          },
+          "mounts": [],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-nuq-postgres-1",
+          "image": "sha256:ded9cedcb388affb58b708eda8a5f67062dcd1920aeb0632c7083aa8144b590c",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "5432/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "firecrawl_postgres-data",
+              "destination": "/var/lib/postgresql/data"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-playwright-service-1",
+          "image": "sha256:0802661b7d5e49d70fe992f31047306247c51cb8a5e338ad57fbb88ef858b6eb",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 3221225472,
+          "ports": {},
+          "mounts": [],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-rabbitmq-1",
+          "image": "sha256:e582c0bc7766f3342496d8485efb5a1df782b5ce3886ad017e2eaae442311f69",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "15671/tcp": null,
+            "15672/tcp": null,
+            "15691/tcp": null,
+            "15692/tcp": null,
+            "25672/tcp": null,
+            "4369/tcp": null,
+            "5671/tcp": null,
+            "5672/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "firecrawl_rabbitmq-data",
+              "destination": "/var/lib/rabbitmq"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-redis-1",
+          "image": "sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "6379/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "firecrawl_redis-data",
+              "destination": "/data"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-searxng-1",
+          "image": "sha256:048e613ce4a7ddc35dfb05a0b8ede795a054187b3c3b89518adc37d5e03a8297",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 536870912,
+          "ports": {
+            "8080/tcp": null
+          },
+          "mounts": [
+            {
+              "name": null,
+              "destination": "/etc/searxng/settings.yml"
+            },
+            {
+              "name": "00dd8477addf76a3bdfe6d72c16a78e5054734ae763f0c68dfd221415d7e4a52",
+              "destination": "/etc/searxng"
+            },
+            {
+              "name": "7fb0b168f30933a69e2e85c6fd11c95b3c16525914a13b80f5bcd1d3a0748743",
+              "destination": "/var/cache/searxng"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        }
+      ],
+      "stats": [
+        {
+          "BlockIO": "758kB / 0B",
+          "CPUPerc": "2.13%",
+          "Container": "d70bffafda58f8c5a4b26f012f5ff12651ab5b0bc0ac6eafab0b4959f5e97b4f",
+          "ID": "d70bffafda58",
+          "MemPerc": "44.64%",
+          "MemUsage": "2.232GiB / 5GiB",
+          "Name": "firecrawl-api-1",
+          "NetIO": "348kB / 116kB",
+          "PIDs": "108"
+        },
+        {
+          "BlockIO": "1.1MB / 0B",
+          "CPUPerc": "14.04%",
+          "Container": "e5024bc2a60014df42e183413c3284cdbadbca33228812628c82c65bfa0c2385",
+          "ID": "e5024bc2a600",
+          "MemPerc": "0.20%",
+          "MemUsage": "19.48MiB / 9.69GiB",
+          "Name": "firecrawl-fixtures-1",
+          "NetIO": "37.9kB / 39.2kB",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "8.26MB / 184MB",
+          "CPUPerc": "0.44%",
+          "Container": "563577c8f41b5509a67ad1c7897e9ebea78edf3395c68d539cdd0d86c521e5c9",
+          "ID": "563577c8f41b",
+          "MemPerc": "0.54%",
+          "MemUsage": "53.23MiB / 9.69GiB",
+          "Name": "firecrawl-nuq-postgres-1",
+          "NetIO": "66.8MB / 40.9MB",
+          "PIDs": "10"
+        },
+        {
+          "BlockIO": "83.4MB / 20.5MB",
+          "CPUPerc": "0.00%",
+          "Container": "c3d85af4f5c502e8a078ce21dbd26ef5b94bd2a889fd752666f08b250b49d36c",
+          "ID": "c3d85af4f5c5",
+          "MemPerc": "9.58%",
+          "MemUsage": "294.2MiB / 3GiB",
+          "Name": "firecrawl-playwright-service-1",
+          "NetIO": "6.78MB / 1.65MB",
+          "PIDs": "67"
+        },
+        {
+          "BlockIO": "1.23MB / 211MB",
+          "CPUPerc": "0.56%",
+          "Container": "53993ad9ce9f8da1ae17e88de09dc8958d89f555ca2f5ecb2afa2ddac5917c2c",
+          "ID": "53993ad9ce9f",
+          "MemPerc": "1.66%",
+          "MemUsage": "165.2MiB / 9.69GiB",
+          "Name": "firecrawl-rabbitmq-1",
+          "NetIO": "12MB / 5.57MB",
+          "PIDs": "32"
+        },
+        {
+          "BlockIO": "3.42MB / 2.61MB",
+          "CPUPerc": "0.22%",
+          "Container": "c6fc7dcf45d416a874a6d32cac64d8467890e3fde9f2fb0f0785ecc6e4b08437",
+          "ID": "c6fc7dcf45d4",
+          "MemPerc": "0.08%",
+          "MemUsage": "7.859MiB / 9.69GiB",
+          "Name": "firecrawl-redis-1",
+          "NetIO": "5.34MB / 3.84MB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "16.9MB / 340kB",
+          "CPUPerc": "0.55%",
+          "Container": "e4ae053428381df5f0377af9233761d10ba9f1b0681f68923a7e9cd253d11413",
+          "ID": "e4ae05342838",
+          "MemPerc": "20.77%",
+          "MemUsage": "106.3MiB / 512MiB",
+          "Name": "firecrawl-searxng-1",
+          "NetIO": "357kB / 151kB",
+          "PIDs": "9"
+        }
+      ],
+      "host_memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%",
+      "host_disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   228Gi   159Gi    33Gi    83%    1.3M  343M    0%   /System/Volumes/Data",
+      "persistence": {
+        "postgres": true,
+        "redis": true,
+        "rabbitmq": {
+          "durable": true,
+          "message_preserved": true
+        },
+        "crawl": {
+          "id": "01a1d6b7-5b20-733b-85e5-3417954a60d2",
+          "status": "completed",
+          "documents": 5
+        },
+        "postgres_settings": [
+          {
+            "name": "cron.database_name",
+            "setting": "firecrawl",
+            "unit": null,
+            "source": "command line"
+          },
+          {
+            "name": "max_wal_size",
+            "setting": "1024",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "min_wal_size",
+            "setting": "256",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "wal_buffers",
+            "setting": "2048",
+            "unit": "8kB",
+            "source": "command line"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "after-stop-start",
+      "timestamp": "2026-11-13T21:07:05.474637+00:00",
+      "containers": [
+        {
+          "name": "/firecrawl-api-1",
+          "image": "sha256:8ea7177fb1218dbd94495739fa4546403b6f99ad0b7b93a3e4c07a00200d9018",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 5368709120,
+          "ports": {
+            "3002/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "3012"
+              }
+            ],
+            "8080/tcp": null
+          },
+          "mounts": [],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-fixtures-1",
+          "image": "sha256:810b8bb117b17318fb592fd68781c84c4a935bec85094beade710f7ad89004d2",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "8765/tcp": null,
+            "8766/tcp": null
+          },
+          "mounts": [],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-nuq-postgres-1",
+          "image": "sha256:ded9cedcb388affb58b708eda8a5f67062dcd1920aeb0632c7083aa8144b590c",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "5432/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "firecrawl_postgres-data",
+              "destination": "/var/lib/postgresql/data"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-playwright-service-1",
+          "image": "sha256:0802661b7d5e49d70fe992f31047306247c51cb8a5e338ad57fbb88ef858b6eb",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 3221225472,
+          "ports": {},
+          "mounts": [],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-rabbitmq-1",
+          "image": "sha256:e582c0bc7766f3342496d8485efb5a1df782b5ce3886ad017e2eaae442311f69",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "15671/tcp": null,
+            "15672/tcp": null,
+            "15691/tcp": null,
+            "15692/tcp": null,
+            "25672/tcp": null,
+            "4369/tcp": null,
+            "5671/tcp": null,
+            "5672/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "firecrawl_rabbitmq-data",
+              "destination": "/var/lib/rabbitmq"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-redis-1",
+          "image": "sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "6379/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "firecrawl_redis-data",
+              "destination": "/data"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-searxng-1",
+          "image": "sha256:048e613ce4a7ddc35dfb05a0b8ede795a054187b3c3b89518adc37d5e03a8297",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 536870912,
+          "ports": {
+            "8080/tcp": null
+          },
+          "mounts": [
+            {
+              "name": null,
+              "destination": "/etc/searxng/settings.yml"
+            },
+            {
+              "name": "00dd8477addf76a3bdfe6d72c16a78e5054734ae763f0c68dfd221415d7e4a52",
+              "destination": "/etc/searxng"
+            },
+            {
+              "name": "7fb0b168f30933a69e2e85c6fd11c95b3c16525914a13b80f5bcd1d3a0748743",
+              "destination": "/var/cache/searxng"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        }
+      ],
+      "stats": [
+        {
+          "BlockIO": "4.8MB / 0B",
+          "CPUPerc": "2.14%",
+          "Container": "d70bffafda58f8c5a4b26f012f5ff12651ab5b0bc0ac6eafab0b4959f5e97b4f",
+          "ID": "d70bffafda58",
+          "MemPerc": "44.20%",
+          "MemUsage": "2.21GiB / 5GiB",
+          "Name": "firecrawl-api-1",
+          "NetIO": "302kB / 72.5kB",
+          "PIDs": "107"
+        },
+        {
+          "BlockIO": "242kB / 0B",
+          "CPUPerc": "0.03%",
+          "Container": "e5024bc2a60014df42e183413c3284cdbadbca33228812628c82c65bfa0c2385",
+          "ID": "e5024bc2a600",
+          "MemPerc": "0.15%",
+          "MemUsage": "15.21MiB / 9.69GiB",
+          "Name": "firecrawl-fixtures-1",
+          "NetIO": "1.41kB / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "10.9MB / 406kB",
+          "CPUPerc": "0.60%",
+          "Container": "563577c8f41b5509a67ad1c7897e9ebea78edf3395c68d539cdd0d86c521e5c9",
+          "ID": "563577c8f41b",
+          "MemPerc": "0.50%",
+          "MemUsage": "49.49MiB / 9.69GiB",
+          "Name": "firecrawl-nuq-postgres-1",
+          "NetIO": "41.5kB / 25.9kB",
+          "PIDs": "10"
+        },
+        {
+          "BlockIO": "17.5MB / 422kB",
+          "CPUPerc": "20.59%",
+          "Container": "c3d85af4f5c502e8a078ce21dbd26ef5b94bd2a889fd752666f08b250b49d36c",
+          "ID": "c3d85af4f5c5",
+          "MemPerc": "5.42%",
+          "MemUsage": "166.5MiB / 3GiB",
+          "Name": "firecrawl-playwright-service-1",
+          "NetIO": "1.65kB / 126B",
+          "PIDs": "63"
+        },
+        {
+          "BlockIO": "35.3MB / 664kB",
+          "CPUPerc": "1.84%",
+          "Container": "53993ad9ce9f8da1ae17e88de09dc8958d89f555ca2f5ecb2afa2ddac5917c2c",
+          "ID": "53993ad9ce9f",
+          "MemPerc": "1.50%",
+          "MemUsage": "149MiB / 9.69GiB",
+          "Name": "firecrawl-rabbitmq-1",
+          "NetIO": "9.85kB / 7.63kB",
+          "PIDs": "32"
+        },
+        {
+          "BlockIO": "2.7MB / 4.1kB",
+          "CPUPerc": "0.24%",
+          "Container": "c6fc7dcf45d416a874a6d32cac64d8467890e3fde9f2fb0f0785ecc6e4b08437",
+          "ID": "c6fc7dcf45d4",
+          "MemPerc": "0.09%",
+          "MemUsage": "8.746MiB / 9.69GiB",
+          "Name": "firecrawl-redis-1",
+          "NetIO": "30.4kB / 271kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "11.2MB / 246kB",
+          "CPUPerc": "0.00%",
+          "Container": "e4ae053428381df5f0377af9233761d10ba9f1b0681f68923a7e9cd253d11413",
+          "ID": "e4ae05342838",
+          "MemPerc": "15.97%",
+          "MemUsage": "81.74MiB / 512MiB",
+          "Name": "firecrawl-searxng-1",
+          "NetIO": "1.45kB / 126B",
+          "PIDs": "8"
+        }
+      ],
+      "host_memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%",
+      "host_disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   228Gi   159Gi    33Gi    83%    1.3M  343M    0%   /System/Volumes/Data",
+      "persistence": {
+        "postgres": true,
+        "redis": true,
+        "rabbitmq": {
+          "durable": true,
+          "message_preserved": true
+        },
+        "crawl": {
+          "id": "01a1d6b7-5b20-733b-85e5-3417954a60d2",
+          "status": "completed",
+          "documents": 5
+        },
+        "postgres_settings": [
+          {
+            "name": "cron.database_name",
+            "setting": "firecrawl",
+            "unit": null,
+            "source": "command line"
+          },
+          {
+            "name": "max_wal_size",
+            "setting": "1024",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "min_wal_size",
+            "setting": "256",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "wal_buffers",
+            "setting": "2048",
+            "unit": "8kB",
+            "source": "command line"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "after-container-recreation",
+      "timestamp": "2026-11-13T21:07:39.037568+00:00",
+      "containers": [
+        {
+          "name": "/firecrawl-api-1",
+          "image": "sha256:8ea7177fb1218dbd94495739fa4546403b6f99ad0b7b93a3e4c07a00200d9018",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 5368709120,
+          "ports": {
+            "3002/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "3012"
+              }
+            ],
+            "8080/tcp": null
+          },
+          "mounts": [],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-fixtures-1",
+          "image": "sha256:810b8bb117b17318fb592fd68781c84c4a935bec85094beade710f7ad89004d2",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "8765/tcp": null,
+            "8766/tcp": null
+          },
+          "mounts": [],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-nuq-postgres-1",
+          "image": "sha256:ded9cedcb388affb58b708eda8a5f67062dcd1920aeb0632c7083aa8144b590c",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "5432/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "firecrawl_postgres-data",
+              "destination": "/var/lib/postgresql/data"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-playwright-service-1",
+          "image": "sha256:0802661b7d5e49d70fe992f31047306247c51cb8a5e338ad57fbb88ef858b6eb",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 3221225472,
+          "ports": {},
+          "mounts": [],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-rabbitmq-1",
+          "image": "sha256:e582c0bc7766f3342496d8485efb5a1df782b5ce3886ad017e2eaae442311f69",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "15671/tcp": null,
+            "15672/tcp": null,
+            "15691/tcp": null,
+            "15692/tcp": null,
+            "25672/tcp": null,
+            "4369/tcp": null,
+            "5671/tcp": null,
+            "5672/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "firecrawl_rabbitmq-data",
+              "destination": "/var/lib/rabbitmq"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-redis-1",
+          "image": "sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 0,
+          "ports": {
+            "6379/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "firecrawl_redis-data",
+              "destination": "/data"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "compress": "true",
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        },
+        {
+          "name": "/firecrawl-searxng-1",
+          "image": "sha256:048e613ce4a7ddc35dfb05a0b8ede795a054187b3c3b89518adc37d5e03a8297",
+          "restarts": 0,
+          "oom_killed": false,
+          "memory_limit": 536870912,
+          "ports": {
+            "8080/tcp": null
+          },
+          "mounts": [
+            {
+              "name": "7fb0b168f30933a69e2e85c6fd11c95b3c16525914a13b80f5bcd1d3a0748743",
+              "destination": "/var/cache/searxng"
+            },
+            {
+              "name": null,
+              "destination": "/etc/searxng/settings.yml"
+            },
+            {
+              "name": "00dd8477addf76a3bdfe6d72c16a78e5054734ae763f0c68dfd221415d7e4a52",
+              "destination": "/etc/searxng"
+            }
+          ],
+          "logging": {
+            "Type": "json-file",
+            "Config": {
+              "max-file": "3",
+              "max-size": "10m"
+            }
+          }
+        }
+      ],
+      "stats": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "167.90%",
+          "Container": "70b388be0a3a4ebdd004caae11bc3a3ce27c1ca44beba3579e574dcf1a087451",
+          "ID": "70b388be0a3a",
+          "MemPerc": "44.28%",
+          "MemUsage": "2.214GiB / 5GiB",
+          "Name": "firecrawl-api-1",
+          "NetIO": "296kB / 62.1kB",
+          "PIDs": "107"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.05%",
+          "Container": "28ce956331cbbc5748df178fe6030aef0848ac172dcfd5de94fb3b94d4f31c58",
+          "ID": "28ce956331cb",
+          "MemPerc": "0.15%",
+          "MemUsage": "15.15MiB / 9.69GiB",
+          "Name": "firecrawl-fixtures-1",
+          "NetIO": "1.81kB / 126B",
+          "PIDs": "3"
+        },
+        {
+          "BlockIO": "0B / 225kB",
+          "CPUPerc": "3.52%",
+          "Container": "292a484e81f13853a06114d1c7e10383f8f5b30cc8310d149d0b0b6fe56bf951",
+          "ID": "292a484e81f1",
+          "MemPerc": "0.46%",
+          "MemUsage": "45.71MiB / 9.69GiB",
+          "Name": "firecrawl-nuq-postgres-1",
+          "NetIO": "31.8kB / 20kB",
+          "PIDs": "10"
+        },
+        {
+          "BlockIO": "50.6MB / 19.3MB",
+          "CPUPerc": "0.00%",
+          "Container": "1017b1e529187f45c3ddec6240eb44356e89eb7773294c3f5a2d2cf84f7bf559",
+          "ID": "1017b1e52918",
+          "MemPerc": "6.33%",
+          "MemUsage": "194.5MiB / 3GiB",
+          "Name": "firecrawl-playwright-service-1",
+          "NetIO": "4.36MB / 10.8kB",
+          "PIDs": "63"
+        },
+        {
+          "BlockIO": "0B / 184kB",
+          "CPUPerc": "0.59%",
+          "Container": "1e9d86b5cc7777b0ec191ab4726820822c7c4bf601553da53e02b7f9e8629b5d",
+          "ID": "1e9d86b5cc77",
+          "MemPerc": "1.48%",
+          "MemUsage": "146.6MiB / 9.69GiB",
+          "Name": "firecrawl-rabbitmq-1",
+          "NetIO": "9.46kB / 7.55kB",
+          "PIDs": "32"
+        },
+        {
+          "BlockIO": "274kB / 4.1kB",
+          "CPUPerc": "0.27%",
+          "Container": "4597d740ddd8414c36458bd0f9b4da4a3f17f3c50f72e8ac74b97294ac1e9a43",
+          "ID": "4597d740ddd8",
+          "MemPerc": "0.06%",
+          "MemUsage": "6.324MiB / 9.69GiB",
+          "Name": "firecrawl-redis-1",
+          "NetIO": "30.2kB / 271kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 504kB",
+          "CPUPerc": "0.32%",
+          "Container": "462b2084a5c0d8157abeec842b503311a347f98a3f1e26a165699ce85727d221",
+          "ID": "462b2084a5c0",
+          "MemPerc": "16.18%",
+          "MemUsage": "82.86MiB / 512MiB",
+          "Name": "firecrawl-searxng-1",
+          "NetIO": "18.6kB / 3.63kB",
+          "PIDs": "8"
+        }
+      ],
+      "host_memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%",
+      "host_disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   228Gi   159Gi    33Gi    83%    1.3M  343M    0%   /System/Volumes/Data",
+      "persistence": {
+        "postgres": true,
+        "redis": true,
+        "rabbitmq": {
+          "durable": true,
+          "message_preserved": true
+        },
+        "crawl": {
+          "id": "01a1d6b7-5b20-733b-85e5-3417954a60d2",
+          "status": "completed",
+          "documents": 5
+        },
+        "postgres_settings": [
+          {
+            "name": "cron.database_name",
+            "setting": "firecrawl",
+            "unit": null,
+            "source": "command line"
+          },
+          {
+            "name": "max_wal_size",
+            "setting": "1024",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "min_wal_size",
+            "setting": "256",
+            "unit": "MB",
+            "source": "command line"
+          },
+          {
+            "name": "wal_buffers",
+            "setting": "2048",
+            "unit": "8kB",
+            "source": "command line"
+          }
+        ]
+      }
+    }
+  ],
+  "status": "passed",
+  "probe_cleanup": "passed"
+}

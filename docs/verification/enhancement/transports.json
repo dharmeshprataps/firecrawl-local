@@ -1,0 +1,10 @@
+{
+  "recent_mcp_requests_checked": 67,
+  "nonlocal_requests_sent": 0,
+  "blocked_guard_tests": 6,
+  "transports": [
+    "blocked",
+    "node-http",
+    "python-local"
+  ]
+}

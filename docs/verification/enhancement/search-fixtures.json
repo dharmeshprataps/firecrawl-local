@@ -1,0 +1,61 @@
+{
+  "mode": "fixture",
+  "production_restored": true,
+  "passed": 11,
+  "checks": [
+    {
+      "case": "fixture-valid",
+      "http_status": 200,
+      "urls": [
+        "https://docs.python.org/3/",
+        "https://docs.python.org/3/library/"
+      ]
+    },
+    {
+      "case": "FAILURE-v2",
+      "http_status": 503,
+      "code": "SEARCH_PROVIDER_UNAVAILABLE"
+    },
+    {
+      "case": "MALFORMED-v2",
+      "http_status": 503,
+      "code": "SEARCH_PROVIDER_UNAVAILABLE"
+    },
+    {
+      "case": "ALLFAILED-v2",
+      "http_status": 503,
+      "code": "SEARCH_PROVIDER_UNAVAILABLE"
+    },
+    {
+      "case": "TIMEOUT-v2",
+      "http_status": 503,
+      "code": "SEARCH_PROVIDER_UNAVAILABLE"
+    },
+    {
+      "case": "FAILURE-v1",
+      "http_status": 503,
+      "code": "SEARCH_PROVIDER_UNAVAILABLE"
+    },
+    {
+      "case": "fixture-empty",
+      "http_status": 200
+    },
+    {
+      "case": "fixture-partial",
+      "http_status": 200,
+      "results": 1
+    },
+    {
+      "case": "images-unsupported",
+      "http_status": 501
+    },
+    {
+      "case": "news-unsupported",
+      "http_status": 501
+    },
+    {
+      "case": "hosted-developer-unsupported",
+      "http_status": 501
+    }
+  ]
+}

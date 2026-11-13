@@ -57,3 +57,33 @@ Automatic source-switching update/rollback is disabled. Use a separate checkout 
 `uninstall` disables these two LaunchAgents and removes project containers/network while preserving source, volumes, secrets, and backups. No global Docker pruning or automatic volume deletion is used.
 
 Search/index discovery needs a provider; LLM extraction and premium browser/proxy features are unconfigured. Disabled live corpus and prompt matrix are scaffolding. See `INSTALLATION_REPORT.md` for actual working, blocked, optional-provider, and untested results.
+
+## Enhanced local providers and desktop plugin
+
+This section supersedes the baseline provider/tool availability and six-service description above. The stack now includes **seven native ARM64 services**, adding internal SearXNG without a published host port. The separate native `com.localcrawler.inference` LaunchAgent serves Ollama 0.33.3 / pinned `qwen2.5:3b` at `127.0.0.1:11435`; API containers use exactly `http://host.lima.internal:11435/api`. `OLLAMA_NO_CLOUD=1` is set. The existing Ollama service at 11434 and privacy site at 3002 remain separate.
+
+```sh
+cd ~/Projects/firecrawl-local
+./local-ops/setup-providers
+./local-ops/firecrawl-local review
+./local-ops/firecrawl-local start
+./local-ops/firecrawl-local status
+python3 local-bench/enhancement.py --suite core
+python3 local-bench/enhancement.py --suite extract
+python3 local-bench/enhancement.py --suite search
+python3 local-bench/enhancement.py --suite live
+```
+
+`setup-providers` was run successfully and checked for repeat use. It validates reviewed absolute paths, ensures private SearXNG settings and the pinned native image/model, and loads the dedicated inference agent. Image/model/version locks are in `local-ops/provider-lock.json`; the reviewed agent template is `local-ops/schedulers/com.localcrawler.inference.plist`. Generated search secrets stay in private `.local-state/searxng/settings.yml`. Stack `start` still uses existing local images without a pull/build. Login startup also kickstarts the dedicated inference agent; uninstall disables that agent in addition to the stack and heartbeat agents, preserving project data and the separate preexisting Ollama service.
+
+**Local Web Crawler 0.2.1** (`local-web-crawler@dharmesh-local`) is installed/enabled from the local personal marketplace and its cached launcher passed catalog plus eight functional checks. The old direct `firecrawl-local` MCP entry is disabled. Runtime paths are reviewed in `local-plugin/runtime/installation.json`; the official npm runtime remains in `.local-state/mcp/`. No dependency download occurs at MCP launch. A fresh desktop task may need to reload its tool catalog; actual fresh-conversation discovery remains untested. See [docs/plugin-usage.md](docs/plugin-usage.md).
+
+The adapter exposes verified local search, JSON/summary, bounded browser actions/JPEG images, extra formats, CSS attributes, small sequential batch reads, and manual change checks. Official MCP handles scrape/map/crawl/status; search alone is translated to the fixed local API because MCP 3.36.1 emits fields API 2.11.162 rejects. Companion monitors store bounded hashes/excerpts privately and create no schedule or notification. The two-hour operational heartbeat remains a stack health check.
+
+Post-rollout core acceptance passed **11/11**, enhanced core **6/6**, live pages **4/4**, search-provider fixtures **11/11**, stopped-search checks **3/3**, local inference outage/restoration, and installed cached MCP **9/9**. Focused unit tests passed **48/48**, plugin tests **16/16**. Exact JSON facts, summaries, native Rust text PDF extraction (`PDF_RUST_EXTRACT_ENABLE=true`), and all seven supported browser actions were exercised. These are functional checks, not just container health.
+
+Search without a sitemap remains subject to public engine rate limits/refusals: the current no-sitemap map check returned HTTP 503. Sitemap maps work. Schema validation does not establish factual accuracy; truncation and model limits still apply. The native model adds approximately 2.31 GB allocation outside Docker. Combined enhanced resource and long-running reliability claims require their own evidence.
+
+`local-bench/inference-outage.py` is a manual controlled interruption test with exact-agent review and restoration; never run it as a heartbeat or alongside inference work. Keep secrets and private reports out of GitHub. The API remains on loopback 3012; no public endpoint has been added for ordinary ChatGPT web/mobile sessions. Hosted agents/browser sessions, premium proxies, proprietary indexes, and commercial enrichment are unavailable. Current results and report paths are in [docs/CAPABILITIES.md](docs/CAPABILITIES.md).
+
+Final follow-up: sitemap-free Python documentation mapping returned five useful scoped URLs after query normalization. Enhanced persistence passed through stop/start and full container recreation. The short resource sample measured a 2.866 GiB container peak and a separate 2.152 GiB native model peak; see [current capabilities](docs/CAPABILITIES.md) for scope and limits.

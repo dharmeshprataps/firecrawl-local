@@ -42,6 +42,9 @@ import { UnsafeDomainBlockedError } from "./threat-protection/error";
 const errorMap: Record<ErrorCodes, any> = {
   // Terms responses are API-level, never transported through workers.
   THIRD_PARTY_DATA_TERMS_REQUIRED: null,
+  // Local provider/capability failures are handled in the API, not workers.
+  SEARCH_PROVIDER_UNAVAILABLE: null,
+  SEARCH_CAPABILITY_UNAVAILABLE: null,
   SCRAPE_TIMEOUT: ScrapeJobTimeoutError,
   MAP_TIMEOUT: MapTimeoutError,
   UNKNOWN_ERROR: UnknownError,

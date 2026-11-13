@@ -1,0 +1,141 @@
+{
+  "run_id": "20261113T210750Z",
+  "suite": "all",
+  "status": "failed",
+  "passed": 14,
+  "blocked": 0,
+  "total": 15,
+  "results": [
+    {
+      "check": "formats-and-attributes",
+      "status": "passed",
+      "formats": [
+        "markdown",
+        "html",
+        "rawHtml",
+        "links",
+        "images",
+        "attributes"
+      ],
+      "seconds": 0.32
+    },
+    {
+      "check": "browser-actions-and-screenshot",
+      "status": "passed",
+      "rendered_click": true,
+      "screenshot_bytes": 12627,
+      "mime_type": "image/jpeg",
+      "seconds": 0.23
+    },
+    {
+      "check": "unsupported-action-rejected",
+      "status": "passed",
+      "http_status": 500,
+      "rejected": true,
+      "seconds": 0.015
+    },
+    {
+      "check": "private-action-navigation-rejected",
+      "status": "passed",
+      "http_status": 400,
+      "canary_requests": 0,
+      "seconds": 0.163
+    },
+    {
+      "check": "local-pdf",
+      "status": "passed",
+      "markdown_length": 94,
+      "content_type": "application/pdf",
+      "seconds": 0.025
+    },
+    {
+      "check": "batch-scrape",
+      "status": "passed",
+      "documents": 2,
+      "terminal_state": "completed",
+      "seconds": 7.162
+    },
+    {
+      "check": "local-structured-extraction",
+      "status": "passed",
+      "schema_valid": true,
+      "exact_facts": true,
+      "model": "qwen2.5:3b",
+      "seconds": 6.761
+    },
+    {
+      "check": "local-summary",
+      "status": "passed",
+      "summary_length": 116,
+      "seconds": 1.749
+    },
+    {
+      "check": "web-search",
+      "status": "passed",
+      "urls": [
+        "https://docs.python.org/3/library/asyncio.html",
+        "https://docs.python.org/3/howto/a-conceptual-overview-of-asyncio.html",
+        "https://realpython.com/async-io-python/",
+        "https://realpython.com/ref/stdlib/asyncio/",
+        "https://www.scribd.com/document/539821874/asyncio"
+      ],
+      "count": 5,
+      "seconds": 3.913
+    },
+    {
+      "check": "documentation-search",
+      "status": "passed",
+      "urls": [
+        "https://docs.firecrawl.dev/introduction",
+        "https://docs.firecrawl.dev/api-reference/introduction",
+        "https://www.firecrawl.dev/",
+        "https://github.com/firecrawl/firecrawl-docs",
+        "https://firecrawldocs.com/"
+      ],
+      "count": 5,
+      "seconds": 3.631
+    },
+    {
+      "check": "map-without-sitemap",
+      "status": "failed",
+      "error": "Map failed HTTP503",
+      "seconds": 3.736
+    },
+    {
+      "check": "public-docs.python.org",
+      "status": "passed",
+      "url": "https://docs.python.org/3/library/asyncio.html",
+      "markdown_length": 8988,
+      "title": "asyncio \u2014 Asynchronous I/O \u2014 Python 3.15.2 documentation",
+      "target_http_status": 200,
+      "seconds": 0.373
+    },
+    {
+      "check": "public-developer.mozilla.org",
+      "status": "passed",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "markdown_length": 59976,
+      "title": "Array - JavaScript | MDN",
+      "target_http_status": 200,
+      "seconds": 0.598
+    },
+    {
+      "check": "public-react.dev",
+      "status": "passed",
+      "url": "https://react.dev/reference/react/useState",
+      "markdown_length": 33678,
+      "title": "useState \u2013 React",
+      "target_http_status": 200,
+      "seconds": 0.676
+    },
+    {
+      "check": "public-en.wikipedia.org",
+      "status": "passed",
+      "url": "https://en.wikipedia.org/wiki/Web_scraping",
+      "markdown_length": 58791,
+      "title": "Web scraping - Wikipedia",
+      "target_http_status": 200,
+      "seconds": 0.866
+    }
+  ]
+}

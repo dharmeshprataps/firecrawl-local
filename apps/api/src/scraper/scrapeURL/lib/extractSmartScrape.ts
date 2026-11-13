@@ -1,4 +1,5 @@
 import { Logger } from "winston";
+import { config } from "../../../config";
 import { z } from "zod";
 import {
   generateCompletions,
@@ -256,6 +257,13 @@ export async function extractData({
   warning: any;
   costLimitExceededTokenUsage: number | null;
 }> {
+  // The local model extracts from already scraped content. It does not invoke
+  // Cloud SmartScrape, infer browser actions, or swallow provider/schema failures.
+  if (config.OLLAMA_BASE_URL) {
+    if (useAgent) throw new Error("Cloud SmartScrape agent extraction is unavailable in local-only mode; supply explicit browser actions instead");
+    const result = await generateCompletions(extractOptions);
+    return { extractedDataArray: [result.extract], warning: result.warning, costLimitExceededTokenUsage: null };
+  }
   let schema = extractOptions.options.schema;
   const logger = extractOptions.logger;
   const isSingleUrl = urls.length === 1;
