@@ -45,3 +45,4 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 0  # Keep this deployment pinned; update only after review
