@@ -1,0 +1,39 @@
+{
+  "run_id": "20261113T184256183906Z",
+  "suite": "smoke-v1",
+  "readiness": true,
+  "status": "passed",
+  "passed": 3,
+  "total": 3,
+  "results": [
+    {
+      "case_id": "static-markdown",
+      "kind": "scrape",
+      "content_length": 175,
+      "content_sha256": "f74b5d750c0b1922c8dfe0edbe2054bcab59b0466eb39f76772849f7f77c47e8",
+      "metadata_checks": [
+        "title",
+        "description"
+      ],
+      "status": "passed",
+      "duration_ms": 69
+    },
+    {
+      "case_id": "javascript-render",
+      "kind": "scrape",
+      "content_length": 81,
+      "content_sha256": "814c3227f7cca06b059486b728d38c54ba3843073e0b5d0c117cee8e4fdf401c",
+      "metadata_checks": [],
+      "status": "passed",
+      "duration_ms": 1266
+    },
+    {
+      "case_id": "sitemap-map-v2",
+      "kind": "map",
+      "url_count": 5,
+      "api_version": 2,
+      "status": "passed",
+      "duration_ms": 33
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+> **Private Mac deployment:** Firecrawl v2.11.162 with the verified local ARM64 overlay. Start with [LOCAL_DEPLOYMENT.md](LOCAL_DEPLOYMENT.md), [INSTALLATION_REPORT.md](INSTALLATION_REPORT.md), or [GitHub backup/restore notes](GITHUB_BACKUP.md). API: `http://127.0.0.1:3012`. The upstream README follows.
+
 <h3 align="center">
   <a name="readme-top"></a>
   <img

@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+ROOT="/Users/dharmesh/Projects/firecrawl-local"
+/opt/homebrew/bin/colima start firecrawl --activate=false
+for attempt in $(seq 1 90); do
+  if /opt/homebrew/bin/docker --context colima-firecrawl info >/dev/null 2>&1; then
+    exec "$ROOT/local-ops/firecrawl-local" start
+  fi
+  sleep 2
+done
+echo 'Dedicated Docker runtime did not become ready' >&2
+exit 1

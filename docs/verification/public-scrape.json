@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "target": "https://example.com",
+  "title": "Example Domain",
+  "markdown_length": 958,
+  "http_status": 200
+}

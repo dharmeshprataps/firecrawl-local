@@ -10,6 +10,7 @@ import {
 import dotenv from 'dotenv';
 import UserAgent from 'user-agents';
 import { getError } from './helpers/get_error';
+import { isLocalFixtureUrl } from './helpers/local_fixture';
 import { lookup } from 'dns/promises';
 import IPAddr from 'ipaddr.js';
 import { Server, RequestError } from 'proxy-chain';
@@ -77,7 +78,7 @@ const assertSafeTargetUrl = async (urlString: string): Promise<void> => {
       `unsupported protocol "${parsedUrl.protocol}"`,
     );
   }
-  if (!ALLOW_LOCAL_WEBHOOKS && (await isInternalHost(parsedUrl.hostname))) {
+  if (!ALLOW_LOCAL_WEBHOOKS && !isLocalFixtureUrl(parsedUrl) && (await isInternalHost(parsedUrl.hostname))) {
     throw new InsecureConnectionError(
       urlString,
       'resolves to a private/internal address',
@@ -100,8 +101,11 @@ const startSSRFProxy = async (): Promise<number> => {
   const server = new Server({
     port: 0,
     host: '127.0.0.1',
-    prepareRequestFunction: async ({ hostname }) => {
-      if (!ALLOW_LOCAL_WEBHOOKS && (await isInternalHost(hostname))) {
+    prepareRequestFunction: async ({ hostname, port, request }) => {
+      const fixtureAllowed = request.method !== 'CONNECT' &&
+        isLocalFixtureUrl(request.url ?? '') &&
+        isLocalFixtureUrl(`http://${hostname}:${port}`);
+      if (!ALLOW_LOCAL_WEBHOOKS && !fixtureAllowed && (await isInternalHost(hostname))) {
         throw new RequestError(
           'Blocked: target resolves to a private/internal address',
           403,

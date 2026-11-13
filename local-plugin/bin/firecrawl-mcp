@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+expected=http://127.0.0.1:3012
+if [ "${FIRECRAWL_API_URL-$expected}" != "$expected" ]; then
+  echo 'Refusing API endpoint other than http://127.0.0.1:3012' >&2; exit 64
+fi
+plugin_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+checkout=$(CDPATH= cd -- "$plugin_root/.." && pwd)
+runtime="$checkout/.local-state/mcp"
+entry="$runtime/node_modules/firecrawl-mcp/dist/index.js"
+[ -f "$entry" ] || { echo 'Pinned MCP runtime missing' >&2; exit 127; }
+[ ! -e "$runtime/.env" ] || { echo 'Refusing runtime .env file' >&2; exit 64; }
+export FIRECRAWL_API_URL="$expected"
+export CLOUD_SERVICE=false HTTP_STREAMABLE_SERVER=false SSE_LOCAL=false
+export FIRECRAWL_NO_SEARCH_FEEDBACK=1 FIRECRAWL_NO_ENDPOINT_FEEDBACK=1
+unset FIRECRAWL_API_KEY FIRECRAWL_OAUTH_TOKEN OPENAI_API_KEY ANTHROPIC_API_KEY GOOGLE_API_KEY GEMINI_API_KEY
+unset TAVILY_API_KEY BRAVE_API_KEY SERPAPI_KEY NODE_OPTIONS NODE_PATH NODE_TLS_REJECT_UNAUTHORIZED
+unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+cd "$runtime"
+exec /opt/homebrew/bin/node --import "$plugin_root/bin/local-api-guard.mjs" "$entry"

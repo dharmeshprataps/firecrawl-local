@@ -1,0 +1,18 @@
+name: Local overlay
+on:
+  push:
+    branches: [main, mac-local-installation]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Check source and committed overlay backup
+        run: python3 local-ops/check-source.py

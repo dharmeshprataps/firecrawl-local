@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "local-web-crawler",
+  "version": "0.1.0",
+  "description": "Private tools for scraping, mapping, and crawling the web through a loopback-only Firecrawl deployment.",
+  "license": "MIT",
+  "keywords": [
+    "firecrawl",
+    "scraping",
+    "crawling",
+    "local"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Local Web Crawler",
+        "shortDescription": "Local web crawling tools",
+        "longDescription": "Scrape webpages, discover site URLs, and run bounded crawls through a private Firecrawl API bound to this computer. The plugin starts the official Firecrawl MCP server locally and does not silently fall back to Firecrawl Cloud.",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Scrape this webpage into useful Markdown.",
+          "Map this site and identify its documentation pages.",
+          "Run a small bounded crawl and summarize the results."
+        ],
+        "logo": "./assets/local-web-crawler.svg",
+        "composerIcon": "./assets/local-web-crawler.svg"
+      }
+    }
+  }
+}

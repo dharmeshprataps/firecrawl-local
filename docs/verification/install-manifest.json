@@ -1,0 +1,96 @@
+{
+  "recorded_utc": "2026-11-13T18:58:46.316913+00:00",
+  "installation_root": "<INSTALL_ROOT>",
+  "api_url": "http://127.0.0.1:3012",
+  "archive_sha256": "b2a984f3acbac91ae61b638e0f55defd6b362e04e12dc86214af2226028571f8",
+  "firecrawl": {
+    "version": "2.11.162",
+    "commit": "7666c1f9ae8720a6bba271e0f60b6a217f8a5210"
+  },
+  "mcp": {
+    "version": "3.36.1",
+    "commit": "6bd077c69a0143f03de93687f5f8bb8477944845",
+    "live_status": "passed",
+    "enabled_tools": [
+      "firecrawl_scrape",
+      "firecrawl_crawl",
+      "firecrawl_check_crawl_status",
+      "firecrawl_map"
+    ],
+    "outage_result": "explicit local connection error; one local attempt, zero nonlocal"
+  },
+  "resource_summary": {
+    "active_samples": 7,
+    "idle_total_gib": 2.248322265625,
+    "peak_sample_total_gib": 2.3342031249999997,
+    "peak_aggregate_cpu_percent": 29.330000000000002,
+    "per_container_peak": {
+      "firecrawl-api-1": {
+        "memory_gib": 1.94,
+        "cpu_percent": 6.73
+      },
+      "firecrawl-fixtures-1": {
+        "memory_gib": 0.015517578125,
+        "cpu_percent": 0.11
+      },
+      "firecrawl-nuq-postgres-1": {
+        "memory_gib": 0.047275390625,
+        "cpu_percent": 6.63
+      },
+      "firecrawl-playwright-service-1": {
+        "memory_gib": 0.23671875,
+        "cpu_percent": 15.71
+      },
+      "firecrawl-rabbitmq-1": {
+        "memory_gib": 0.12470703125,
+        "cpu_percent": 26.46
+      },
+      "firecrawl-redis-1": {
+        "memory_gib": 0.0066142578125,
+        "cpu_percent": 0.54
+      }
+    },
+    "sample_duration_seconds": 24,
+    "host_disk": {
+      "available_gib": 38,
+      "used_percent": 80
+    },
+    "host_free_memory_percent_range": [
+      33,
+      35
+    ],
+    "all_containers_zero_restarts_and_no_oom": true
+  },
+  "working": [
+    "core services and readiness",
+    "static Markdown and metadata",
+    "delayed JavaScript",
+    "five-page completed crawl",
+    "v1/v2 sitemap maps",
+    "PostgreSQL/Redis/RabbitMQ persistence through stop/start and container recreation",
+    "narrow fixture origin security",
+    "official MCP local transport and API outage behavior",
+    "private PostgreSQL/source backup creation",
+    "launchd initial startup and smoke heartbeat"
+  ],
+  "blocked_targets": [
+    {
+      "target": "existing unrelated privacy site",
+      "observation": "Public endpoint returnedHTTP403; local site returnedHTTP200 and existing tunnel unchanged"
+    }
+  ],
+  "optional_providers": [
+    "LLM extraction",
+    "search/index discovery",
+    "paid proxy/premium browser"
+  ],
+  "untested": [
+    "real reboot/login",
+    "elapsed two-hour timer tick",
+    "Codex current-session tool discovery/reload",
+    "backup restore and full disaster recovery",
+    "long-duration load and saturation",
+    "disabled live corpus and prompt matrix",
+    "optional provider features"
+  ]
+}
