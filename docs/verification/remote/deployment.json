@@ -1,0 +1,15 @@
+{
+  "endpoint": "https://dharmeshprataps.world/firecrawl/mcp",
+  "plugin_url": "https://chatgpt.com/plugins/plugins_6af7b80fce20819192cc0148d752f62f",
+  "plugin_id": "plugins_6af7b80fce20819192cc0148d752f62f",
+  "release_id": "pluginrel_6af7b811d8c08191b5b7eb1c96721f90",
+  "scope": "USER",
+  "visibility": "PRIVATE",
+  "server_accepted": true,
+  "chatgpt_account_connection": "User sign-in still required; account UI not tested",
+  "public_acceptance": "12/12 passed",
+  "source_tests": "35/35 passed",
+  "raw_rest_public": false,
+  "other_tunnel_routes": "preserved",
+  "credentials": "generated and stored only in private Mac state, excluded from GitHub"
+}

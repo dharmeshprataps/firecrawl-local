@@ -1,6 +1,6 @@
 # Firecrawl Mac installation verification
 
-Installed in `/Users/dharmesh/Projects/firecrawl-local` and running at **http://127.0.0.1:3012**. The existing privacy site retains port 3002 and its existing tunnel mapping. No public Firecrawl tunnel, paid proxy, Cloud subscription or LLM key was configured.
+Installed in `/Users/dharmesh/Projects/firecrawl-local` and running at **http://127.0.0.1:3012**. The existing privacy site retains port 3002 and its existing tunnel mapping. The original baseline had no public Firecrawl route. Authenticated remote MCP is now available at `https://dharmeshprataps.world/firecrawl/mcp` through narrow routes in the existing tunnel; no paid proxy, Cloud subscription, or LLM key was added. See [remote setup and account linking](docs/REMOTE_ACCESS.md).
 
 ## Versions and machine
 
@@ -101,3 +101,9 @@ The installed package requires a local desktop executor. ChatGPT browser/mobile 
 Final follow-up: sitemap-free Python documentation mapping returned five useful scoped URLs after query normalization. Enhanced persistence passed through stop/start and full container recreation. The short resource sample measured a 2.866 GiB container peak and a separate 2.152 GiB native model peak; see [current capabilities](docs/CAPABILITIES.md) for scope and limits.
 
 Latest full combined enhancement run: **14/15**; sitemap-free map returned HTTP 503 amid consecutive public searches, despite a separate successful uncached five-URL map request. This remains an upstream-availability limitation. Current focused source tests are **48/48**.
+
+## Authenticated remote access — 14 November 2026
+
+The single-owner OAuth gateway on loopback 3013 now exposes the reviewed seventeen tools at `https://dharmeshprataps.world/firecrawl/mcp`. Public raw REST is blocked; the API stays on loopback 3012 and the privacy route on port 3002 is preserved. Local and public HTTPS OAuth/MCP verification each passed **12/12**, including owner consent, PKCE/resource binding, actual Python Markdown, private-URL rejection, refresh rotation/replay, and test-token revocation. [Sanitized remote evidence](docs/verification/remote/public-https.json). The private ChatGPT plugin is created; installing and linking the actual user account in ChatGPT remains pending.
+
+Production now disables the private fixture exception in both API and Playwright. The unchanged two-hour timer runs readiness, public Python content, and a private probe whose internal canary must remain zero; production heartbeat passed **3/3**. Historical fixture acceptance above describes isolated test mode. Manual deterministic suites must use `local-ops/remote/run-fixture-tests`, which stops the public gateway, reviews the narrow override, and restores production in `finally`. Review mode and eight mocked safety/restoration tests passed; a real maintenance cycle has not been run. [Remote operations and connection instructions](docs/REMOTE_ACCESS.md).

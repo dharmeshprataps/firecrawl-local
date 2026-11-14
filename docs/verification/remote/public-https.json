@@ -1,0 +1,95 @@
+{
+  "service": "local-firecrawl-authenticated-gateway",
+  "transport": "public-https",
+  "startedAt": "2026-11-14T01:22:39.511Z",
+  "checks": [
+    {
+      "check": "anonymous-mcp-denied",
+      "status": "passed",
+      "seconds": 0.379,
+      "httpStatus": 401
+    },
+    {
+      "check": "path-aware-oauth-discovery",
+      "status": "passed",
+      "seconds": 0.268,
+      "issuerMatches": true,
+      "resourceMatches": true,
+      "pkceS256": true
+    },
+    {
+      "check": "dynamic-public-client-registration",
+      "status": "passed",
+      "seconds": 0.168,
+      "registered": true,
+      "callbackExact": true
+    },
+    {
+      "check": "owner-consent-and-pkce-exchange",
+      "status": "passed",
+      "seconds": 0.687,
+      "explicitConsent": true,
+      "callbackFollowed": false,
+      "expiresInSeconds": 3600
+    },
+    {
+      "check": "authenticated-mcp-initialize",
+      "status": "passed",
+      "seconds": 0.161,
+      "server": "local-web-crawler-remote",
+      "protocol": "2025-11-25"
+    },
+    {
+      "check": "reviewed-tool-catalog",
+      "status": "passed",
+      "seconds": 0.149,
+      "tools": 17,
+      "oauthScoped": true
+    },
+    {
+      "check": "local-api-readiness-through-mcp",
+      "status": "passed",
+      "seconds": 0.172,
+      "ready": true
+    },
+    {
+      "check": "public-python-page-scrape",
+      "status": "passed",
+      "seconds": 0.388,
+      "markdownCharacters": 8988,
+      "expectedContent": true,
+      "sourceHost": "docs.python.org"
+    },
+    {
+      "check": "remote-private-url-denial",
+      "status": "passed",
+      "seconds": 0.275,
+      "rejectedCalls": 2
+    },
+    {
+      "check": "refresh-token-rotation",
+      "status": "passed",
+      "seconds": 0.301,
+      "rotated": true,
+      "accessAccepted": true
+    },
+    {
+      "check": "refresh-replay-revokes-token-family",
+      "status": "passed",
+      "seconds": 0.258,
+      "replayRejected": true,
+      "descendantAccessRevoked": true
+    },
+    {
+      "check": "explicit-token-revocation",
+      "status": "passed",
+      "seconds": 0.913,
+      "activeAccessRevoked": true
+    }
+  ],
+  "testCredentialsRevoked": true,
+  "finishedAt": "2026-11-14T01:22:44.059Z",
+  "passed": 12,
+  "failed": 0,
+  "status": "passed"
+}

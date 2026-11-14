@@ -5,6 +5,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parent.parent
 destination=Path(sys.argv[1]).resolve()
 raw=subprocess.check_output(["git","-C",str(root),"ls-files","--modified","--others","--exclude-standard","-z"])
+raw+=subprocess.check_output(["git","-C",str(root),"diff","--cached","--name-only","-z"])
 baseline=None
 for ref in ["7666c1f9ae8720a6bba271e0f60b6a217f8a5210","refs/tags/upstream-v2.11.162"]:
     if subprocess.run(["git","-C",str(root),"cat-file","-e",ref+"^{commit}"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0:

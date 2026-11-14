@@ -1,0 +1,32 @@
+{
+  "run_id": "20261114T011820787430Z",
+  "suite": "production-heartbeat-v1",
+  "readiness": true,
+  "status": "passed",
+  "passed": 3,
+  "total": 3,
+  "results": [
+    {
+      "case_id": "readiness",
+      "http_status": 200,
+      "status": "passed",
+      "duration_ms": 20
+    },
+    {
+      "case_id": "public-content",
+      "http_status": 200,
+      "characters": 8988,
+      "content_sha256": "1e7f2b3079b717069a3b0566aa91a1e1ae9dc5321e5ae085659b2535df118850",
+      "status": "passed",
+      "duration_ms": 370
+    },
+    {
+      "case_id": "private-fixture-denied",
+      "http_status": 500,
+      "canary_requests": 0,
+      "private_target_rejected": true,
+      "status": "passed",
+      "duration_ms": 408
+    }
+  ]
+}
