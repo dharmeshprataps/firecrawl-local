@@ -8,7 +8,7 @@ import {LocalBridge} from '../bridge.mjs';
 async function fixture(t, options = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'local-firecrawl-bridge-test-'));
   const launcher = join(dir, 'fake.mjs');
-  await writeFile(launcher, '#!/opt/homebrew/bin/node\n' + `
+  await writeFile(launcher, '#!' + process.execPath + '\n' + `
 import readline from 'node:readline';
 readline.createInterface({input:process.stdin}).on('line',line=>{
  const request=JSON.parse(line); if(!Object.hasOwn(request,'id'))return;
