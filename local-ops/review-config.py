@@ -19,8 +19,9 @@ assert a["PDF_RUST_EXTRACT_ENABLE"]=="true"
 assert a["SEARXNG_ENDPOINT"]=="http://searxng:8080" and a["OLLAMA_BASE_URL"]=="http://host.lima.internal:11435/api" and a["MODEL_NAME"]=="qwen2.5:3b"
 assert int(s["searxng"]["mem_limit"])==536870912 and not s["searxng"].get("ports")
 assert (r/".local-state/searxng/settings.yml").stat().st_mode&511==384
-assert a["ALLOW_LOCAL_WEBHOOKS"]=="false" and a["LOCAL_FIXTURE_ORIGIN"]=="http://fixtures.firecrawl.test:8765"
+for service in ("api","playwright-service"):
+ assert s[service]["environment"]["ALLOW_LOCAL_WEBHOOKS"]=="false" and not s[service]["environment"].get("LOCAL_FIXTURE_ORIGIN"),"Production must not permit private fixture access"
 assert (r/".env.local").stat().st_mode&511==384
 for k in ("POSTGRES_PASSWORD","BULL_AUTH_KEY"):
  assert len(a[k])>=32 and "generate" not in a[k].lower(),"Credential placeholder"
-print(json.dumps({"review":"passed","services":sorted(s),"endpoint":"http://127.0.0.1:3012","queue":"pg","api_bytes":int(s["api"]["mem_limit"]),"browser_bytes":int(s["playwright-service"]["mem_limit"]),"fixture_exception":"exact origin","secrets":"private, generated"},indent=2))
+print(json.dumps({"review":"passed","services":sorted(s),"endpoint":"http://127.0.0.1:3012","queue":"pg","api_bytes":int(s["api"]["mem_limit"]),"browser_bytes":int(s["playwright-service"]["mem_limit"]),"fixture_exception":"disabled in production","secrets":"private, generated"},indent=2))

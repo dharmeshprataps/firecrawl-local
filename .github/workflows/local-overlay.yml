@@ -14,5 +14,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
       - name: Check source and committed overlay backup
-        run: python3 local-ops/check-source.py
+        run: |
+          npm ci --ignore-scripts --prefix local-remote
+          mkdir -p .local-state/remote-gateway
+          mv local-remote/node_modules .local-state/remote-gateway/node_modules
+          python3 local-ops/check-source.py

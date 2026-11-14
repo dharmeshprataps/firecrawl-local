@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "local-web-crawler-remote",
+  "version": "0.1.0",
+  "description": "Private OAuth connection to Dharmesh\u2019s Mac for public-web research with local Firecrawl.",
+  "license": "MIT",
+  "keywords": [
+    "firecrawl",
+    "scraping",
+    "crawling",
+    "local"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Local Web Crawler",
+        "shortDescription": "Web research on your Mac",
+        "longDescription": "Search, scrape, render, extract and crawl public websites using Dharmesh\u2019s Mac. Connect with the private owner password through OAuth. The Mac must be awake and online. Remote crawls are limited to five pages. No Firecrawl Cloud fallback, premium proxy, hosted agent or paid provider. Saved monitors run manually.",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Scrape this webpage into useful Markdown.",
+          "Map this site and identify its documentation pages.",
+          "Run a small bounded crawl and summarize the results."
+        ],
+        "logo": "./assets/local-web-crawler.svg",
+        "composerIcon": "./assets/local-web-crawler.svg",
+        "developerName": "Dharmesh Pratap"
+      }
+    }
+  }
+}

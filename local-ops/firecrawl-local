@@ -141,12 +141,13 @@ cmd_build() {
   done
 }
 cmd_uninstall() {
-  for label in com.localcrawler.stack com.localcrawler.heartbeat com.localcrawler.inference; do
+  for label in com.localcrawler.remote com.localcrawler.stack com.localcrawler.heartbeat com.localcrawler.inference; do
     launchctl bootout "gui/$(id -u)/$label" >/dev/null 2>&1 || true
     launchctl disable "gui/$(id -u)/$label" >/dev/null 2>&1 || true
   done
   compose down --remove-orphans
   printf 'Containers and the project network were removed. Persistent volumes and backups were preserved.\n'
+  printf 'Remote OAuth state was preserved. Remove the public gateway routes separately with local-ops/remote/tunnel-route.py rollback after reviewing the shared tunnel configuration.\n'
   printf 'To delete data intentionally, inspect volumes with: docker volume ls --filter label=com.docker.compose.project=firecrawl\n'
 }
 

@@ -16,7 +16,7 @@ services:
       MAX_RAM: "0.75"
       USE_DB_AUTHENTICATION: "false"
       NUQ_RABBITMQ_URL: "amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672"
-      LOCAL_FIXTURE_ORIGIN: http://fixtures.firecrawl.test:8765
+      LOCAL_FIXTURE_ORIGIN: ""
       ALLOW_LOCAL_WEBHOOKS: "false"
       OPENAI_API_KEY: ""
       OPENAI_BASE_URL: ""
@@ -48,7 +48,7 @@ services:
     platform: linux/arm64
     restart: unless-stopped
     environment:
-      LOCAL_FIXTURE_ORIGIN: http://fixtures.firecrawl.test:8765
+      LOCAL_FIXTURE_ORIGIN: ""
       ALLOW_LOCAL_WEBHOOKS: "false"
       MAX_CONCURRENT_PAGES: "2"
       BLOCK_MEDIA: "true"
