@@ -139,9 +139,12 @@ test('owner consent requires secure cookie, same-origin request, CSRF, password 
   assert.match(flow.res.text, /&lt;script&gt;evil&lt;\/script&gt;/);
   assert.doesNotMatch(flow.res.text, /<script>/);
   assert.match(flow.res.headers['content-security-policy'], /frame-ancestors 'none'/);
+  assert.equal(flow.res.headers['referrer-policy'], 'same-origin');
   assert.equal((await f.approve(flow, {}, { Cookie: '' })).status, 403);
   assert.equal((await f.approve(flow, { csrf: verifier() })).status, 403);
   assert.equal((await f.approve(flow, {}, { Origin: 'https://evil.example' })).status, 403);
+  assert.equal((await f.approve(flow, {}, { Origin: 'null' })).status, 403);
+  assert.equal((await f.send('/firecrawl/oauth/authorize', { method: 'POST', data: { csrf: flow.csrf, decision: 'approve' }, headers: { Cookie: flow.cookie } })).status, 403);
   assert.equal((await f.approve(flow, {}, { 'sec-fetch-site': 'cross-site' })).status, 403);
   assert.equal((await f.approve(flow, { password: 'incorrect' })).status, 401);
   const approved = await f.approve(flow); assert.equal(approved.status, 302);

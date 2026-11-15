@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dev-6af9b813977881919922baecb2bdee22",
+  "version": "1.0.1",
+  "description": "Private connection to Firecrawl running on my Mac. Public-web research, scraping, extraction and bounded crawling; no Firecrawl Cloud fallback.",
+  "author": {
+    "name": "App developer"
+  },
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "capabilities": [],
+        "category": "Other",
+        "defaultPrompt": null,
+        "developerName": "App developer",
+        "displayName": "Dharmesh Firecrawl",
+        "longDescription": "Private connection to Firecrawl running on my Mac. Public-web research, scraping, extraction and bounded crawling; no Firecrawl Cloud fallback.",
+        "shortDescription": "Private connection to Firecrawl running on my Mac. Public-web research, scraping, extraction and bounded crawling; no Firecrawl Cloud fallback."
+      }
+    }
+  }
+}
