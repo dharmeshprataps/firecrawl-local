@@ -140,6 +140,7 @@ test('owner consent requires secure cookie, same-origin request, CSRF, password 
   assert.doesNotMatch(flow.res.text, /<script>/);
   assert.match(flow.res.headers['content-security-policy'], /frame-ancestors 'none'/);
   assert.equal(flow.res.headers['referrer-policy'], 'same-origin');
+  assert.match(flow.res.headers['content-security-policy'], /form-action 'self' https:\/\/chatgpt\.com\/connector_platform_oauth_redirect;/);
   assert.equal((await f.approve(flow, {}, { Cookie: '' })).status, 403);
   assert.equal((await f.approve(flow, { csrf: verifier() })).status, 403);
   assert.equal((await f.approve(flow, {}, { Origin: 'https://evil.example' })).status, 403);
