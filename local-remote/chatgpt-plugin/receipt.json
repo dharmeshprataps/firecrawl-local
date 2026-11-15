@@ -48,5 +48,16 @@
       "path": "skills/remote-web-research/SKILL.md",
       "size_bytes": 1559
     }
-  ]
+  ],
+  "account_connection": {
+    "verified_date": "2026-11-15",
+    "timezone": "Asia/Kolkata",
+    "actual_chatgpt_browser_ui_connected": true,
+    "primary_account": true,
+    "settings_link_present": true,
+    "continue_connecting_present": false,
+    "authorization_code_exchanged": true,
+    "research_skill_visible": true,
+    "tool_call_through_connected_account_tested": false
+  }
 }
