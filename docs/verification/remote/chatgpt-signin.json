@@ -1,0 +1,39 @@
+{
+  "verified_date": "2026-11-15",
+  "timezone": "Asia/Kolkata",
+  "endpoint": "https://dharmeshprataps.world/firecrawl/mcp",
+  "app_id": "asdk_app_6af9b813977881919922baecb2bdee22",
+  "plugin_id": "plugin_asdk_app_6af9b813977881919922baecb2bdee22",
+  "plugin_version": "1.0.1",
+  "plugin_release_id": "pluginrel_6af9bb563114819189e7f4e6177811c8",
+  "account_ui": {
+    "connected": true,
+    "primary": true,
+    "settings_link_present": true,
+    "continue_connecting_present": false,
+    "research_skill_visible": true
+  },
+  "server_coarse_state_after_connection": {
+    "authorization_codes": 0,
+    "access_tokens": 1,
+    "nonrevoked_refresh_families": 1
+  },
+  "authorization_code_exchanged": true,
+  "tool_call_through_chatgpt_account_tested": false,
+  "browser_fixes": [
+    "Same-origin referrer policy preserves the browser POST Origin header",
+    "CSP form-action permits self and the exact stable ChatGPT callback"
+  ],
+  "strict_callback_origin_csrf_pkce_resource_scope_guards_preserved": true,
+  "tests": {
+    "node_auth_gateway_bridge": 35,
+    "python_local_plugin": 16,
+    "python_fixture_runner": 8
+  },
+  "secrets_included": false,
+  "limitations": [
+    "The Mac must be awake and online with its stack and gateway running",
+    "Connected account tool execution has not been tested",
+    "OAuth connection can expire or be revoked and may require reauthorization"
+  ]
+}

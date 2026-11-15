@@ -1,0 +1,63 @@
+{
+  "plugin_id": "plugin_asdk_app_6af9b813977881919922baecb2bdee22",
+  "app_id": "asdk_app_6af9b813977881919922baecb2bdee22",
+  "plugin_url": "https://chatgpt.com/plugins/plugin_asdk_app_6af9b813977881919922baecb2bdee22",
+  "scope": "USER",
+  "discoverability": "PRIVATE",
+  "version": "1.0.1",
+  "previous_release_id": "PluginRelease_74ef305b3ff4819190a9bfd4a41f51bb",
+  "current_release_id": "pluginrel_6af9bb563114819189e7f4e6177811c8",
+  "archive": "dharmesh-firecrawl-plugin-1.0.1.zip",
+  "archive_sha256": "ddbcef5db10be6e4a2ed890b182d3a5fda4bf0286128798fb149ed2ad071bf89",
+  "changes": [
+    "Added existing remote-web-research skill with connected tool label adapted to Dharmesh Firecrawl",
+    "Losslessly migrated legacy metadata to Agent Plugins 1.0 root manifest",
+    "Bumped version to 1.0.1"
+  ],
+  "preserved": [
+    "App binding",
+    "plugin ID",
+    "name",
+    "all presentation values including null defaultPrompt",
+    "USER scope",
+    "PRIVATE audience",
+    "OAuth connection configuration"
+  ],
+  "verification": {
+    "readback_release_matches": true,
+    "skill_present": true,
+    "app_binding_matches": true,
+    "presentation_matches": true,
+    "server_normalized_compatibility_manifest": true,
+    "host_behavior_tested": false
+  },
+  "files": [
+    {
+      "path": ".app.json",
+      "size_bytes": 128
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "size_bytes": 870
+    },
+    {
+      "path": "plugin.json",
+      "size_bytes": 991
+    },
+    {
+      "path": "skills/remote-web-research/SKILL.md",
+      "size_bytes": 1559
+    }
+  ],
+  "account_connection": {
+    "verified_date": "2026-11-15",
+    "timezone": "Asia/Kolkata",
+    "actual_chatgpt_browser_ui_connected": true,
+    "primary_account": true,
+    "settings_link_present": true,
+    "continue_connecting_present": false,
+    "authorization_code_exchanged": true,
+    "research_skill_visible": true,
+    "tool_call_through_connected_account_tested": false
+  }
+}
