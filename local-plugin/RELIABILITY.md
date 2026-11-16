@@ -1,6 +1,6 @@
 # Local retrieval checks and execution bounds
 
-The reviewed tool catalog still contains seventeen tools and never falls back to Cloud.
+The reviewed tool catalog still contains eighteen tools and never falls back to Cloud.
 
 `firecrawl_scrape` adds `metadata.localContentCheck` to its returned document. It checks target HTTP error status, empty Markdown, obvious loading-only tables, and short not-found pages. A failed/incomplete check sets the MCP result's `isError` and retains the source plus an explicit warning. The API transport can still be HTTP 200: this adapter check distinguishes transport success from content readiness. A `checked` heuristic result is not proof that the requested facts are correct; `accuracyVerified` remains false. JSON-only responses without Markdown are `not_assessed` unless the caller explicitly requested expected content, which cannot pass without source Markdown.
 

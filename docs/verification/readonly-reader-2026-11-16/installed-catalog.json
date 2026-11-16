@@ -1,0 +1,41 @@
+{
+  "launcher": "/Users/dharmesh/.codex/plugins/cache/dharmesh-local/local-web-crawler/0.3.3/bin/firecrawl-mcp",
+  "version": "0.3.3",
+  "toolCount": 18,
+  "reader": {
+    "annotations": {
+      "title": "Local web read",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "properties": [
+      "url",
+      "formats",
+      "jsonOptions",
+      "queryOptions",
+      "screenshotOptions",
+      "parsers",
+      "pdfOptions",
+      "onlyMainContent",
+      "redactPII",
+      "includeTags",
+      "excludeTags",
+      "waitFor",
+      "mobile",
+      "skipTlsVerification",
+      "removeBase64Images",
+      "location",
+      "storeInCache",
+      "maxAge",
+      "lockdown",
+      "timeout",
+      "expectedContent"
+    ],
+    "required": [
+      "url"
+    ],
+    "additionalProperties": false
+  },
+  "interactiveToolPreserved": true
+}

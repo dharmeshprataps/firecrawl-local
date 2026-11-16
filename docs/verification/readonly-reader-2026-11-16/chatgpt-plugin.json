@@ -1,0 +1,11 @@
+{
+  "plugin_id": "plugin_asdk_app_6af9b813977881919922baecb2bdee22",
+  "version": "1.0.4",
+  "release_id": "pluginrel_6afb47fbab9c819193062aeb6f15a5ba",
+  "current_release_id": "pluginrel_6afb47fbab9c819193062aeb6f15a5ba",
+  "scope": "USER",
+  "discoverability": "PRIVATE",
+  "plugin_url": "https://chatgpt.com/plugins/plugin_asdk_app_6af9b813977881919922baecb2bdee22",
+  "source_readback_verified": true,
+  "App_binding_preserved": true
+}

@@ -1,7 +1,7 @@
 // Bounded timing records only: no URLs, arguments, tokens, page bodies or OAuth data.
 import {mkdirSync,appendFileSync,existsSync,statSync,renameSync,unlinkSync,chmodSync,lstatSync} from 'node:fs';
 import {join} from 'node:path';
-const names=new Set(['firecrawl_scrape','firecrawl_map','firecrawl_crawl','firecrawl_check_crawl_status','firecrawl_search','local_web_capabilities','local_web_status','local_web_attributes','local_web_batch_scrape','local_web_monitor_create','local_web_monitor_list','local_web_monitor_get','local_web_monitor_update','local_web_monitor_run','local_web_monitor_delete','local_web_monitor_checks','local_web_monitor_check']);
+const names=new Set(['firecrawl_scrape','firecrawl_map','firecrawl_crawl','firecrawl_check_crawl_status','firecrawl_search','local_web_capabilities','local_web_status','local_web_attributes','local_web_batch_scrape','local_web_monitor_create','local_web_monitor_list','local_web_monitor_get','local_web_monitor_update','local_web_monitor_run','local_web_monitor_delete','local_web_monitor_checks','local_web_monitor_check','local_web_read']);
 const durations=['queueMs','bridgeMs','totalMs','proxyQueueMs','proxyServiceMs'];
 export function timingRecord(input){
   if(!names.has(input?.tool)||!Number.isFinite(Date.parse(input.receivedAt)))throw new Error('Invalid timing record');

@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-11-16T18:21:25.058660+00:00",
+  "adapter_tests": {
+    "passed": 51,
+    "old_cases": 40,
+    "new_readonly_cases": 11
+  },
+  "node_regression_tests": {
+    "passed": 44
+  },
+  "required_source_checks": "passed after final verifier/source changes",
+  "independent_adapter_review": "passed, no blocking findings",
+  "installed_stdio_acceptance": {
+    "passed": 9,
+    "total": 9
+  },
+  "public_oauth_acceptance": {
+    "passed": 12,
+    "total": 12
+  },
+  "desktop_version": "0.3.3",
+  "chatgpt_plugin_version": "1.0.4",
+  "chatgpt_catalog_refresh": "pending: Mac locked, browser control unavailable",
+  "new_reader_calls_through_connected_app": "not yet verified",
+  "raw_api_loopback": "127.0.0.1:3012",
+  "gateway_tools": 18,
+  "configured_active_calls": 2,
+  "cloud_fallback": false,
+  "native_containers_rebuilt": false,
+  "source_checker_sha256": "7f3a19f08c42bc24941c6fe69b7fdf611d731a9a3ff45bb6c28f65148924bfeb"
+}

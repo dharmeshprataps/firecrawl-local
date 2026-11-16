@@ -1,0 +1,263 @@
+{
+  "kind": "installed-readonly-stdio-acceptance",
+  "startedAt": "2026-11-16T18:15:39.627Z",
+  "launcher": "/Users/dharmesh/.codex/plugins/cache/dharmesh-local/local-web-crawler/0.3.3/bin/firecrawl-mcp",
+  "cloudFallback": false,
+  "checks": [
+    {
+      "check": "catalog18-readonly-and-interactive-contract",
+      "status": "passed",
+      "elapsedMs": 621,
+      "evidence": {
+        "tools": 18,
+        "readonlyAnnotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": true
+        },
+        "forbiddenOptionsAbsent": [
+          "actions",
+          "profile",
+          "session",
+          "headers",
+          "proxy",
+          "alexandria",
+          "requestId",
+          "zeroDataRetention"
+        ],
+        "interactiveActionsRetained": true
+      }
+    },
+    {
+      "check": "local-readiness",
+      "status": "passed",
+      "elapsedMs": 52,
+      "evidence": {
+        "ready": true,
+        "cloudFallback": false
+      }
+    },
+    {
+      "check": "four-independent-original-read-calls",
+      "status": "passed",
+      "elapsedMs": 2430,
+      "evidence": {
+        "independentCalls": 4,
+        "launchedTogether": true,
+        "totalMs": 2430,
+        "results": [
+          {
+            "requestId": "Q061",
+            "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+            "elapsedMs": 971,
+            "targetHttpStatus": 200,
+            "markdownCharacters": 7635,
+            "markdownSha256": "2349edc413158eab21e0040afbf2d2b0bf9784d61f345fd33902da354138aaac",
+            "contentStatus": "checked",
+            "localExecution": {
+              "tool": "local_web_read",
+              "queueMs": 0,
+              "serviceMs": 970
+            }
+          },
+          {
+            "requestId": "Q062",
+            "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+            "elapsedMs": 943,
+            "targetHttpStatus": 200,
+            "markdownCharacters": 19751,
+            "markdownSha256": "855552afbfa2947ea8d928015a9b83def8b84641a4e9eb599258ced939df1c39",
+            "contentStatus": "checked",
+            "localExecution": {
+              "tool": "local_web_read",
+              "queueMs": 0,
+              "serviceMs": 942
+            }
+          },
+          {
+            "requestId": "Q063",
+            "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+            "elapsedMs": 1666,
+            "targetHttpStatus": 200,
+            "markdownCharacters": 33290,
+            "markdownSha256": "f7905868128d4931b3a4dafc16d811911a0233f560c614c012fafea8b1f69e5e",
+            "contentStatus": "checked",
+            "localExecution": {
+              "tool": "local_web_read",
+              "queueMs": 0,
+              "serviceMs": 1665
+            }
+          },
+          {
+            "requestId": "Q064",
+            "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+            "elapsedMs": 2429,
+            "targetHttpStatus": 200,
+            "markdownCharacters": 15488,
+            "markdownSha256": "e67903d61e8fe80b5f384733af15ed06349385e9f7df1de4cf38b47c2e0bbfd9",
+            "contentStatus": "checked",
+            "localExecution": {
+              "tool": "local_web_read",
+              "queueMs": 0,
+              "serviceMs": 2428
+            }
+          }
+        ]
+      }
+    },
+    {
+      "check": "read-formats-and-content-readiness",
+      "status": "passed",
+      "elapsedMs": 421,
+      "evidence": {
+        "targetHttpStatus": 200,
+        "markdownCharacters": 7635,
+        "markdownSha256": "2349edc413158eab21e0040afbf2d2b0bf9784d61f345fd33902da354138aaac",
+        "contentStatus": "checked",
+        "htmlCharacters": 14558,
+        "htmlSha256": "4ffff3b6e16de48b82eb7f9dd52034549df4f71137d3dabe1f18cec05d540c13",
+        "rawHtmlCharacters": 24214,
+        "rawHtmlSha256": "b0ed712e2c7a991d1b689bc4093269d176135852b10de87a3568a182a70ae423",
+        "links": 11,
+        "images": 1,
+        "argumentsSha256": "007ca1b388c8c79870b7a3b9d8af9d844c5a25281a840aa22c8d7ece620403b2"
+      }
+    },
+    {
+      "check": "bitcoin-pdf-two-page-limit",
+      "status": "passed",
+      "elapsedMs": 2048,
+      "evidence": {
+        "targetHttpStatus": 200,
+        "markdownCharacters": 5947,
+        "markdownSha256": "c5b14f281244fd2020aa760470d12183ec35d652dbe358632fda7830be2c7f7e",
+        "contentStatus": "checked",
+        "numPages": 2,
+        "totalPages": 9,
+        "laterSectionHeadingsAbsent": true,
+        "argumentsSha256": "38b89867b3a72d62e3e39afcf1c99c33630182632e5b341184889b98c1239c06"
+      }
+    },
+    {
+      "check": "original-Q084-rupees-with-source-proof",
+      "status": "passed",
+      "elapsedMs": 1839,
+      "evidence": {
+        "targetHttpStatus": 200,
+        "markdownCharacters": 38708,
+        "markdownSha256": "b8581893e4ef8dfad92f96962924fce3837fcce49fca3be104bfb97bce173915",
+        "contentStatus": "checked",
+        "requestId": "Q084",
+        "originalArgumentsSha256": "ae9e1096695d795c63329747b8596a67147654538fbbb50f5d4300c4abccf90e",
+        "toolNameOnlyChanged": true,
+        "sourceFacts": [
+          {
+            "period": "Sep 2026",
+            "column": 13,
+            "sales_inr_crore": 21794,
+            "net_profit_inr_crore": 411
+          },
+          {
+            "period": "Jun 2026",
+            "column": 12,
+            "sales_inr_crore": 15548,
+            "net_profit_inr_crore": 718
+          }
+        ],
+        "output": {
+          "quarters": [
+            {
+              "period": "Sep 2026",
+              "sales_inr": 217940000000,
+              "net_profit_inr": 4110000000
+            },
+            {
+              "period": "Jun 2026",
+              "sales_inr": 155480000000,
+              "net_profit_inr": 7180000000
+            }
+          ]
+        },
+        "groundingStatus": "row-column-and-unit-verified",
+        "convertedFieldsVerified": 4
+      }
+    },
+    {
+      "check": "readonly-screenshot-jpeg-image-block",
+      "status": "passed",
+      "elapsedMs": 664,
+      "evidence": {
+        "targetHttpStatus": 200,
+        "markdownCharacters": 7635,
+        "markdownSha256": "2349edc413158eab21e0040afbf2d2b0bf9784d61f345fd33902da354138aaac",
+        "contentStatus": "checked",
+        "imageMimeType": "image/jpeg",
+        "imageBytes": 104236,
+        "imageSha256": "2978397437dff8bd6d1bd91b54ef49614e4c53b998af44e50e99c1e5a64734a8",
+        "privateImagePath": "/Users/dharmesh/Documents/Codex/2026-11-13-let-s-do-a-major-research/firecrawl-readonly-deploy/acceptance/readonly-screenshot.jpg",
+        "visualReview": "pending-parent-inspection",
+        "argumentsSha256": "49bef82c343e3c7656b890a3ad92cb4fe2b86ab34ea0afb0247fe756b8ba724f"
+      }
+    },
+    {
+      "check": "readonly-actions-profile-headers-private-url-denied",
+      "status": "passed",
+      "elapsedMs": 1,
+      "evidence": {
+        "outcomes": [
+          {
+            "case": "actions",
+            "rejected": true,
+            "responseCode": "INVALID_ARGUMENT"
+          },
+          {
+            "case": "profile",
+            "rejected": true,
+            "responseCode": "INVALID_ARGUMENT"
+          },
+          {
+            "case": "headers",
+            "rejected": true,
+            "responseCode": "INVALID_ARGUMENT"
+          },
+          {
+            "case": "private-url",
+            "rejected": true,
+            "responseCode": "LOCAL_TOOL_ERROR"
+          }
+        ],
+        "localApiDispatchesObserved": 0,
+        "traceObservationAvailable": true
+      }
+    },
+    {
+      "check": "existing-interactive-click-next-retained",
+      "status": "passed",
+      "elapsedMs": 1104,
+      "evidence": {
+        "targetHttpStatus": 200,
+        "markdownCharacters": 11612,
+        "markdownSha256": "8f84909e51ed1d2aa309bdc861f0a8b5a8b444188dbf8d557ce85ca696218753",
+        "contentStatus": "checked",
+        "finalUrl": "https://docs.python.org/3/tutorial/interpreter.html",
+        "actionScrapeUrlVerified": true,
+        "argumentsSha256": "e71e1e76b84fe13f78db5814dd8a7b70fc67ab0b5c2d1cb06476cdb8f1643ed2"
+      }
+    }
+  ],
+  "notes": [
+    "Public pages only; no private fixture exception or native build. Caller must isolate this acceptance from other MCP traffic for negative-dispatch counting.",
+    "Four independent original requests are launched together; local capacity remains bounded. This is not a hosted comparison or general speed/capacity guarantee.",
+    "Original Q084 prompt/schema/options are preserved; only the tool name changes to local_web_read. Financial facts are checked against returned source cells, not independently audited filings.",
+    "Evidence contains hashes/counts/typed checks and bounded financial facts, never raw page bodies, headers, environment values or free-form errors. Screenshot is a private JPEG artifact for visual review."
+  ],
+  "finishedAt": "2026-11-16T18:15:48.807Z",
+  "passed": 9,
+  "total": 9,
+  "status": "passed",
+  "visualReview": {
+    "screenshot": "readonly-screenshot.jpg",
+    "status": "passed",
+    "observation": "Visible Python tutorial title, body text and navigation render legibly in a real JPEG screenshot"
+  }
+}

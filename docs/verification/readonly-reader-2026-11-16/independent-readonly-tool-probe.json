@@ -1,0 +1,215 @@
+{
+  "kind": "readonly-independent-app-calls",
+  "tool": "local_web_batch_scrape",
+  "startedAt": "2026-11-16T12:48:49.328Z",
+  "finishedAt": "2026-11-16T12:48:53.205Z",
+  "elapsedMs": 3877,
+  "launched": 4,
+  "urlsPerCall": 1,
+  "readOnlyHint": true,
+  "results": [
+    {
+      "url": "https://docs.python.org/3/tutorial/appetite.html",
+      "args": {
+        "urls": [
+          "https://docs.python.org/3/tutorial/appetite.html"
+        ],
+        "maxAge": 0,
+        "storeInCache": false,
+        "timeout": 20000,
+        "onlyMainContent": true,
+        "expectedContent": [
+          "Whetting Your Appetite",
+          "Python"
+        ]
+      },
+      "startedAt": "2026-11-16T12:48:49.329Z",
+      "elapsedMs": 2457,
+      "passed": true,
+      "completed": 1,
+      "failed": 0,
+      "incomplete": 0,
+      "httpStatus": 200,
+      "characters": 7635,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "expected_content_and_heuristics",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "status": "completed",
+      "scrapeOptions": {
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 20000,
+        "storeInCache": false
+      }
+    },
+    {
+      "url": "https://react.dev/learn",
+      "args": {
+        "urls": [
+          "https://react.dev/learn"
+        ],
+        "maxAge": 0,
+        "storeInCache": false,
+        "timeout": 20000,
+        "onlyMainContent": true,
+        "expectedContent": [
+          "Quick Start",
+          "components"
+        ]
+      },
+      "startedAt": "2026-11-16T12:48:49.329Z",
+      "elapsedMs": 3876,
+      "passed": true,
+      "completed": 1,
+      "failed": 0,
+      "incomplete": 0,
+      "httpStatus": 200,
+      "characters": 19791,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "expected_content_and_heuristics",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "status": "completed",
+      "scrapeOptions": {
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 20000,
+        "storeInCache": false
+      }
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "args": {
+        "urls": [
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        ],
+        "maxAge": 0,
+        "storeInCache": false,
+        "timeout": 20000,
+        "onlyMainContent": true,
+        "expectedContent": [
+          "Promise",
+          "fulfilled"
+        ]
+      },
+      "startedAt": "2026-11-16T12:48:49.329Z",
+      "elapsedMs": 3350,
+      "passed": true,
+      "completed": 1,
+      "failed": 0,
+      "incomplete": 0,
+      "httpStatus": 200,
+      "characters": 40152,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "expected_content_and_heuristics",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "status": "completed",
+      "scrapeOptions": {
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 20000,
+        "storeInCache": false
+      }
+    },
+    {
+      "url": "https://docs.firecrawl.dev/contributing/self-host",
+      "args": {
+        "urls": [
+          "https://docs.firecrawl.dev/contributing/self-host"
+        ],
+        "maxAge": 0,
+        "storeInCache": false,
+        "timeout": 20000,
+        "onlyMainContent": true,
+        "expectedContent": [
+          "Self",
+          "Docker"
+        ]
+      },
+      "startedAt": "2026-11-16T12:48:49.329Z",
+      "elapsedMs": 3221,
+      "passed": true,
+      "completed": 1,
+      "failed": 0,
+      "incomplete": 0,
+      "httpStatus": 200,
+      "characters": 15488,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "expected_content_and_heuristics",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "status": "completed",
+      "scrapeOptions": {
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 20000,
+        "storeInCache": false
+      }
+    }
+  ],
+  "gateway": {
+    "records": [
+      {
+        "receivedAt": "2026-11-16T12:48:50.936Z",
+        "tool": "local_web_batch_scrape",
+        "isError": false,
+        "queueMs": 1,
+        "bridgeMs": 597,
+        "totalMs": 599,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 596
+      },
+      {
+        "receivedAt": "2026-11-16T12:48:50.983Z",
+        "tool": "local_web_batch_scrape",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 1302,
+        "totalMs": 1303,
+        "activeCalls": 2,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 1297
+      },
+      {
+        "receivedAt": "2026-11-16T12:48:51.018Z",
+        "tool": "local_web_batch_scrape",
+        "isError": false,
+        "queueMs": 516,
+        "bridgeMs": 845,
+        "totalMs": 1362,
+        "activeCalls": 2,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 843
+      },
+      {
+        "receivedAt": "2026-11-16T12:48:51.395Z",
+        "tool": "local_web_batch_scrape",
+        "isError": false,
+        "queueMs": 891,
+        "bridgeMs": 632,
+        "totalMs": 1523,
+        "activeCalls": 2,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 630
+      }
+    ],
+    "correlated_count": 4,
+    "peak_ingress_intervals": 4,
+    "peak_active_calls": 2
+  }
+}

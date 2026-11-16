@@ -1,5 +1,7 @@
 # Concurrent-call boundary — 16 November 2026
 
+Latest reader rollout: [read-only deployment](READ_ONLY_READER_2026-11-16.md). Local Web Crawler0.3.3 and Dharmesh Firecrawl1.0.4 default to `local_web_read`; interactive actions retain `firecrawl_scrape`. The earlier serialization finding is specific to the action-capable scrape path; separate calls to the existing read-only tool have demonstrated overlap. New-reader ChatGPT catalogue activation is pending while the Mac is locked.
+
 The remaining serialization is specific to the connected-app dispatch path. The approved public HTTPS route, Mac gateway and local Firecrawl stack support concurrent individual calls. Increasing Firecrawl worker counts would not address the observed one-at-a-time arrival pattern.
 
 This diagnostic completes a missing comparison from the earlier reports: direct authenticated public HTTPS versus loopback, bypassing the connected-tool dispatcher, followed by a fresh connected-tool wave on the same deployed build.

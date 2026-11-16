@@ -112,6 +112,11 @@
     "content_readiness": {
       "status": "local-alternative",
       "summary": "Conservative loading-table/HTTP checks and optional expectedContent assertions; these do not verify numerical accuracy."
+    },
+    "read_only_scrape": {
+      "status": "available-for-verification",
+      "tool": "local_web_read",
+      "summary": "Full-format read-only public-page retrieval through the pinned official scraper. Supports the reviewed read formats, JSON, PDF page limits, screenshots, cache and content checks. Rejects all browser actions, saved profiles, sessions and provider options; use firecrawl_scrape for explicit interactions. Independent calls share existing local concurrency limits."
     }
   }
 }
