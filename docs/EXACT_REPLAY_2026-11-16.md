@@ -1,5 +1,6 @@
 # Exact report replay and repairs — 16 November 2026
 
+Later concurrency isolation: [direct HTTPS versus connected-app diagnostic](CONCURRENCY_BOUNDARY_2026-11-16.md) verifies concurrent public arrivals and isolates the remaining serialization to the connected-app dispatch path.
 This follow-up uses the user's supplied 72-page report and complete request ledger. It supersedes broad financial-prompt acceptance claims and the upstream-only latency attribution in earlier reports. Historical results remain preserved as historical evidence.
 
 ## Inputs and method

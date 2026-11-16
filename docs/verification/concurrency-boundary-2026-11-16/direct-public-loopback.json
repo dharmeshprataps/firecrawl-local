@@ -1,0 +1,939 @@
+{
+  "kind": "direct-authenticated-public-versus-loopback-overlap",
+  "startedAt": "2026-11-16T10:16:41.757Z",
+  "sourceLedgerSha256": "536f96390f80d99bcc3a6c67a90a5977f8b3b11d04033589dde8cfbd95e170c9",
+  "originalArgumentsVerified": true,
+  "plannedScrapes": 16,
+  "clientConcurrency": 4,
+  "localGatewayConcurrencyUnchanged": 2,
+  "roundOrder": [
+    [
+      "public-https",
+      "loopback-http"
+    ],
+    [
+      "loopback-http",
+      "public-https"
+    ]
+  ],
+  "phases": [
+    {
+      "round": 1,
+      "transport": "public-https",
+      "startedAt": "2026-11-16T10:16:43.165Z",
+      "requestedConcurrency": 4,
+      "calls": [
+        {
+          "requestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T10:16:43.165Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 7635,
+          "markdownSha256": "2349edc413158eab21e0040afbf2d2b0bf9784d61f345fd33902da354138aaac",
+          "anchors": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 0,
+            "bridgeMs": 962,
+            "totalMs": 964,
+            "activeCalls": 1
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 957
+          },
+          "elapsedMs": 1115
+        },
+        {
+          "requestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T10:16:43.166Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 19751,
+          "markdownSha256": "855552afbfa2947ea8d928015a9b83def8b84641a4e9eb599258ced939df1c39",
+          "anchors": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 0,
+            "bridgeMs": 1002,
+            "totalMs": 1003,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 1001
+          },
+          "elapsedMs": 1302
+        },
+        {
+          "requestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T10:16:43.167Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 40152,
+          "markdownSha256": "4dbe02b9ded8c36800d76c1a2f0622cbb29775b8bc1fd1057cfbda77beb94694",
+          "anchors": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 760,
+            "bridgeMs": 1380,
+            "totalMs": 2141,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 1374
+          },
+          "elapsedMs": 2533
+        },
+        {
+          "requestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T10:16:43.168Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 15488,
+          "markdownSha256": "e67903d61e8fe80b5f384733af15ed06349385e9f7df1de4cf38b47c2e0bbfd9",
+          "anchors": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 953,
+            "bridgeMs": 1971,
+            "totalMs": 2924,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 1969
+          },
+          "elapsedMs": 3269
+        }
+      ],
+      "finishedAt": "2026-11-16T10:16:46.437Z",
+      "elapsedMs": 3272,
+      "passed": 4,
+      "gatewayIngress": {
+        "records": 4,
+        "maxIngressIntervalsInFlight": 4,
+        "maxActiveCalls": 2,
+        "maxGatewayQueueMs": 953,
+        "recordsSanitized": [
+          {
+            "receivedAt": "2026-11-16T10:16:43.246Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 0,
+            "bridgeMs": 962,
+            "totalMs": 964,
+            "activeCalls": 1,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 957
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:43.402Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 0,
+            "bridgeMs": 1002,
+            "totalMs": 1003,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 1001
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:43.450Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 760,
+            "bridgeMs": 1380,
+            "totalMs": 2141,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 1374
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:43.452Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 953,
+            "bridgeMs": 1971,
+            "totalMs": 2924,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 1969
+          }
+        ]
+      },
+      "gatewayCorrelationCountMatches": true
+    },
+    {
+      "round": 1,
+      "transport": "loopback-http",
+      "startedAt": "2026-11-16T10:16:46.441Z",
+      "requestedConcurrency": 4,
+      "calls": [
+        {
+          "requestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T10:16:46.441Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 7635,
+          "markdownSha256": "2349edc413158eab21e0040afbf2d2b0bf9784d61f345fd33902da354138aaac",
+          "anchors": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 0,
+            "bridgeMs": 628,
+            "totalMs": 629,
+            "activeCalls": 1
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 627
+          },
+          "elapsedMs": 634
+        },
+        {
+          "requestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T10:16:46.442Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 19783,
+          "markdownSha256": "ad85f6d2203cd710ec6e04478ac74b991cee0761f7d943b127a3a7716554b9c7",
+          "anchors": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 0,
+            "bridgeMs": 1141,
+            "totalMs": 1142,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 1140
+          },
+          "elapsedMs": 1148
+        },
+        {
+          "requestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T10:16:46.442Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 40152,
+          "markdownSha256": "4dbe02b9ded8c36800d76c1a2f0622cbb29775b8bc1fd1057cfbda77beb94694",
+          "anchors": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 625,
+            "bridgeMs": 816,
+            "totalMs": 1442,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 815
+          },
+          "elapsedMs": 1448
+        },
+        {
+          "requestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T10:16:46.442Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 15488,
+          "markdownSha256": "e67903d61e8fe80b5f384733af15ed06349385e9f7df1de4cf38b47c2e0bbfd9",
+          "anchors": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 1140,
+            "bridgeMs": 1731,
+            "totalMs": 2871,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 1730
+          },
+          "elapsedMs": 2878
+        }
+      ],
+      "finishedAt": "2026-11-16T10:16:49.320Z",
+      "elapsedMs": 2879,
+      "passed": 4,
+      "gatewayIngress": {
+        "records": 4,
+        "maxIngressIntervalsInFlight": 4,
+        "maxActiveCalls": 2,
+        "maxGatewayQueueMs": 1140,
+        "recordsSanitized": [
+          {
+            "receivedAt": "2026-11-16T10:16:46.443Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 0,
+            "bridgeMs": 628,
+            "totalMs": 629,
+            "activeCalls": 1,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 627
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:46.446Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 0,
+            "bridgeMs": 1141,
+            "totalMs": 1142,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 1140
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:46.447Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 625,
+            "bridgeMs": 816,
+            "totalMs": 1442,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 815
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:46.448Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 1140,
+            "bridgeMs": 1731,
+            "totalMs": 2871,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 1730
+          }
+        ]
+      },
+      "gatewayCorrelationCountMatches": true
+    },
+    {
+      "round": 2,
+      "transport": "loopback-http",
+      "startedAt": "2026-11-16T10:16:49.322Z",
+      "requestedConcurrency": 4,
+      "calls": [
+        {
+          "requestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T10:16:49.322Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 7635,
+          "markdownSha256": "2349edc413158eab21e0040afbf2d2b0bf9784d61f345fd33902da354138aaac",
+          "anchors": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 0,
+            "bridgeMs": 505,
+            "totalMs": 505,
+            "activeCalls": 1
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 505
+          },
+          "elapsedMs": 508
+        },
+        {
+          "requestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T10:16:49.322Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 19791,
+          "markdownSha256": "86d24a0f1f947f82117e1539bbb5fe656e69e4ca751d71fdd2a4e44f064d4a38",
+          "anchors": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 0,
+            "bridgeMs": 712,
+            "totalMs": 712,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 711
+          },
+          "elapsedMs": 714
+        },
+        {
+          "requestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T10:16:49.322Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 40152,
+          "markdownSha256": "4dbe02b9ded8c36800d76c1a2f0622cbb29775b8bc1fd1057cfbda77beb94694",
+          "anchors": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 506,
+            "bridgeMs": 508,
+            "totalMs": 1014,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 508
+          },
+          "elapsedMs": 1017
+        },
+        {
+          "requestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T10:16:49.322Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 15488,
+          "markdownSha256": "e67903d61e8fe80b5f384733af15ed06349385e9f7df1de4cf38b47c2e0bbfd9",
+          "anchors": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 711,
+            "bridgeMs": 1144,
+            "totalMs": 1855,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 1143
+          },
+          "elapsedMs": 1858
+        }
+      ],
+      "finishedAt": "2026-11-16T10:16:51.180Z",
+      "elapsedMs": 1858,
+      "passed": 4,
+      "gatewayIngress": {
+        "records": 4,
+        "maxIngressIntervalsInFlight": 4,
+        "maxActiveCalls": 2,
+        "maxGatewayQueueMs": 711,
+        "recordsSanitized": [
+          {
+            "receivedAt": "2026-11-16T10:16:49.323Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 0,
+            "bridgeMs": 505,
+            "totalMs": 505,
+            "activeCalls": 1,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 505
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:49.323Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 0,
+            "bridgeMs": 712,
+            "totalMs": 712,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 711
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:49.323Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 506,
+            "bridgeMs": 508,
+            "totalMs": 1014,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 508
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:49.324Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 711,
+            "bridgeMs": 1144,
+            "totalMs": 1855,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 1143
+          }
+        ]
+      },
+      "gatewayCorrelationCountMatches": true
+    },
+    {
+      "round": 2,
+      "transport": "public-https",
+      "startedAt": "2026-11-16T10:16:51.181Z",
+      "requestedConcurrency": 4,
+      "calls": [
+        {
+          "requestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T10:16:51.181Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 7635,
+          "markdownSha256": "2349edc413158eab21e0040afbf2d2b0bf9784d61f345fd33902da354138aaac",
+          "anchors": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 0,
+            "bridgeMs": 641,
+            "totalMs": 642,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 640
+          },
+          "elapsedMs": 945
+        },
+        {
+          "requestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T10:16:51.181Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 19791,
+          "markdownSha256": "86d24a0f1f947f82117e1539bbb5fe656e69e4ca751d71fdd2a4e44f064d4a38",
+          "anchors": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 630,
+            "bridgeMs": 934,
+            "totalMs": 1565,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 933
+          },
+          "elapsedMs": 1705
+        },
+        {
+          "requestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T10:16:51.181Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 40152,
+          "markdownSha256": "4dbe02b9ded8c36800d76c1a2f0622cbb29775b8bc1fd1057cfbda77beb94694",
+          "anchors": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 0,
+            "bridgeMs": 646,
+            "totalMs": 648,
+            "activeCalls": 1
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 645
+          },
+          "elapsedMs": 953
+        },
+        {
+          "requestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T10:16:51.182Z",
+          "status": "passed",
+          "targetHttpStatus": 200,
+          "markdownCharacters": 15488,
+          "markdownSha256": "e67903d61e8fe80b5f384733af15ed06349385e9f7df1de4cf38b47c2e0bbfd9",
+          "anchors": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "gateway": {
+            "queueMs": 634,
+            "bridgeMs": 1412,
+            "totalMs": 2047,
+            "activeCalls": 2
+          },
+          "proxy": {
+            "queueMs": 0,
+            "serviceMs": 1412
+          },
+          "elapsedMs": 2208
+        }
+      ],
+      "finishedAt": "2026-11-16T10:16:53.390Z",
+      "elapsedMs": 2209,
+      "passed": 4,
+      "gatewayIngress": {
+        "records": 4,
+        "maxIngressIntervalsInFlight": 4,
+        "maxActiveCalls": 2,
+        "maxGatewayQueueMs": 634,
+        "recordsSanitized": [
+          {
+            "receivedAt": "2026-11-16T10:16:51.246Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 0,
+            "bridgeMs": 646,
+            "totalMs": 648,
+            "activeCalls": 1,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 645
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:51.259Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 0,
+            "bridgeMs": 641,
+            "totalMs": 642,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 640
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:51.263Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 630,
+            "bridgeMs": 934,
+            "totalMs": 1565,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 933
+          },
+          {
+            "receivedAt": "2026-11-16T10:16:51.266Z",
+            "tool": "firecrawl_scrape",
+            "isError": false,
+            "queueMs": 634,
+            "bridgeMs": 1412,
+            "totalMs": 2047,
+            "activeCalls": 2,
+            "proxyQueueMs": 0,
+            "proxyServiceMs": 1412
+          }
+        ]
+      },
+      "gatewayCorrelationCountMatches": true
+    }
+  ],
+  "notes": [
+    "Direct Node HTTP clients bypass the connected-tool dispatcher. Public traffic still uses the existing approved Cloudflare route.",
+    "HTTP client maxSockets8; no source/tunnel/limits/provider changes.",
+    "Original four arguments including maxAge0/timeout45000/storeInCache omission are preserved; no retries.",
+    "Each phase launches all four individual calls concurrently and awaits the whole wave.",
+    "Timing-log correlation is phase-window aggregate, not a URL/job-ID correlation. Another scraper can contaminate a phase; count mismatch is explicit.",
+    "Content anchors and HTTP status are checks of useful content, not numerical or general factual accuracy.",
+    "Credentials, cookies, headers, authorization codes and raw response bodies are never persisted or printed."
+  ],
+  "auth": {
+    "freshTestClient": true,
+    "scope": "firecrawl:use",
+    "pkceS256": true,
+    "ownerConsent": true,
+    "callbackFollowed": false,
+    "existingAccountConnectionChanged": false
+  },
+  "testCredentialsRevoked": true,
+  "finishedAt": "2026-11-16T10:16:53.402Z",
+  "scrapesCompleted": 16,
+  "contentChecksPassed": 16,
+  "status": "passed"
+}

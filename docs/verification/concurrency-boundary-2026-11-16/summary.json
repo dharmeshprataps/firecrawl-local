@@ -1,0 +1,255 @@
+{
+  "kind": "concurrency-transport-boundary",
+  "direct_content_checks": {
+    "passed": 16,
+    "total": 16
+  },
+  "public_four_page_ms": [
+    3272,
+    2209
+  ],
+  "loopback_four_page_ms": [
+    2879,
+    1858
+  ],
+  "direct_max_ingress": 4,
+  "direct_max_active": 2,
+  "connected_four_page_ms": 27527,
+  "connected_content_checks": {
+    "passed": 4,
+    "total": 4
+  },
+  "connected_max_ingress": 1,
+  "connected_max_active": 1,
+  "connected_gateway_queue_ms": 0,
+  "direct_test_credentials_revoked": true,
+  "resources": {
+    "sampling_scope": "point samples overlapping direct request phases, not exhaustive peaks",
+    "samples_overlapping": 4,
+    "host_ram_bytes": 17179869184,
+    "vm_vcpus": 4,
+    "vm_memory_gib": 10,
+    "pretest_host_swap_used_mib": 10506.12,
+    "pretest_host_memory_free_percentage_reported": 36,
+    "overlapping_samples": [
+      {
+        "timestamp": "2026-11-16T10:16:43.814928+00:00",
+        "containers": [
+          {
+            "Name": "firecrawl-api-1",
+            "CPUPerc": "11.86%",
+            "MemUsage": "1.98GiB / 5GiB",
+            "MemPerc": "39.60%",
+            "PIDs": "107"
+          },
+          {
+            "Name": "firecrawl-playwright-service-1",
+            "CPUPerc": "53.29%",
+            "MemUsage": "294.3MiB / 3GiB",
+            "MemPerc": "9.58%",
+            "PIDs": "90"
+          },
+          {
+            "Name": "firecrawl-fixtures-1",
+            "CPUPerc": "0.03%",
+            "MemUsage": "170.6MiB / 9.69GiB",
+            "MemPerc": "1.72%",
+            "PIDs": "3"
+          },
+          {
+            "Name": "firecrawl-searxng-1",
+            "CPUPerc": "0.42%",
+            "MemUsage": "124.2MiB / 512MiB",
+            "MemPerc": "24.25%",
+            "PIDs": "9"
+          },
+          {
+            "Name": "firecrawl-redis-1",
+            "CPUPerc": "1.16%",
+            "MemUsage": "6.969MiB / 9.69GiB",
+            "MemPerc": "0.07%",
+            "PIDs": "6"
+          },
+          {
+            "Name": "firecrawl-rabbitmq-1",
+            "CPUPerc": "0.67%",
+            "MemUsage": "393MiB / 9.69GiB",
+            "MemPerc": "3.96%",
+            "PIDs": "32"
+          },
+          {
+            "Name": "firecrawl-nuq-postgres-1",
+            "CPUPerc": "0.80%",
+            "MemUsage": "82.45MiB / 9.69GiB",
+            "MemPerc": "0.83%",
+            "PIDs": "9"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-11-16T10:16:47.034159+00:00",
+        "containers": [
+          {
+            "Name": "firecrawl-api-1",
+            "CPUPerc": "11.79%",
+            "MemUsage": "1.984GiB / 5GiB",
+            "MemPerc": "39.68%",
+            "PIDs": "109"
+          },
+          {
+            "Name": "firecrawl-playwright-service-1",
+            "CPUPerc": "78.63%",
+            "MemUsage": "316.6MiB / 3GiB",
+            "MemPerc": "10.31%",
+            "PIDs": "93"
+          },
+          {
+            "Name": "firecrawl-fixtures-1",
+            "CPUPerc": "0.02%",
+            "MemUsage": "170.6MiB / 9.69GiB",
+            "MemPerc": "1.72%",
+            "PIDs": "3"
+          },
+          {
+            "Name": "firecrawl-searxng-1",
+            "CPUPerc": "0.33%",
+            "MemUsage": "124.2MiB / 512MiB",
+            "MemPerc": "24.25%",
+            "PIDs": "9"
+          },
+          {
+            "Name": "firecrawl-redis-1",
+            "CPUPerc": "0.22%",
+            "MemUsage": "6.969MiB / 9.69GiB",
+            "MemPerc": "0.07%",
+            "PIDs": "6"
+          },
+          {
+            "Name": "firecrawl-rabbitmq-1",
+            "CPUPerc": "29.16%",
+            "MemUsage": "393.1MiB / 9.69GiB",
+            "MemPerc": "3.96%",
+            "PIDs": "32"
+          },
+          {
+            "Name": "firecrawl-nuq-postgres-1",
+            "CPUPerc": "0.73%",
+            "MemUsage": "82.45MiB / 9.69GiB",
+            "MemPerc": "0.83%",
+            "PIDs": "9"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-11-16T10:16:50.152255+00:00",
+        "containers": [
+          {
+            "Name": "firecrawl-api-1",
+            "CPUPerc": "20.50%",
+            "MemUsage": "1.991GiB / 5GiB",
+            "MemPerc": "39.83%",
+            "PIDs": "109"
+          },
+          {
+            "Name": "firecrawl-playwright-service-1",
+            "CPUPerc": "121.57%",
+            "MemUsage": "317.2MiB / 3GiB",
+            "MemPerc": "10.33%",
+            "PIDs": "88"
+          },
+          {
+            "Name": "firecrawl-fixtures-1",
+            "CPUPerc": "0.07%",
+            "MemUsage": "170.6MiB / 9.69GiB",
+            "MemPerc": "1.72%",
+            "PIDs": "3"
+          },
+          {
+            "Name": "firecrawl-searxng-1",
+            "CPUPerc": "0.43%",
+            "MemUsage": "124.2MiB / 512MiB",
+            "MemPerc": "24.25%",
+            "PIDs": "9"
+          },
+          {
+            "Name": "firecrawl-redis-1",
+            "CPUPerc": "0.37%",
+            "MemUsage": "6.969MiB / 9.69GiB",
+            "MemPerc": "0.07%",
+            "PIDs": "6"
+          },
+          {
+            "Name": "firecrawl-rabbitmq-1",
+            "CPUPerc": "0.58%",
+            "MemUsage": "393.1MiB / 9.69GiB",
+            "MemPerc": "3.96%",
+            "PIDs": "32"
+          },
+          {
+            "Name": "firecrawl-nuq-postgres-1",
+            "CPUPerc": "1.14%",
+            "MemUsage": "82.45MiB / 9.69GiB",
+            "MemPerc": "0.83%",
+            "PIDs": "9"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-11-16T10:16:53.259537+00:00",
+        "containers": [
+          {
+            "Name": "firecrawl-api-1",
+            "CPUPerc": "12.37%",
+            "MemUsage": "1.997GiB / 5GiB",
+            "MemPerc": "39.94%",
+            "PIDs": "109"
+          },
+          {
+            "Name": "firecrawl-playwright-service-1",
+            "CPUPerc": "101.88%",
+            "MemUsage": "349MiB / 3GiB",
+            "MemPerc": "11.36%",
+            "PIDs": "73"
+          },
+          {
+            "Name": "firecrawl-fixtures-1",
+            "CPUPerc": "0.02%",
+            "MemUsage": "170.7MiB / 9.69GiB",
+            "MemPerc": "1.72%",
+            "PIDs": "3"
+          },
+          {
+            "Name": "firecrawl-searxng-1",
+            "CPUPerc": "0.24%",
+            "MemUsage": "124.2MiB / 512MiB",
+            "MemPerc": "24.25%",
+            "PIDs": "9"
+          },
+          {
+            "Name": "firecrawl-redis-1",
+            "CPUPerc": "0.17%",
+            "MemUsage": "6.969MiB / 9.69GiB",
+            "MemPerc": "0.07%",
+            "PIDs": "6"
+          },
+          {
+            "Name": "firecrawl-rabbitmq-1",
+            "CPUPerc": "0.81%",
+            "MemUsage": "393.1MiB / 9.69GiB",
+            "MemPerc": "3.96%",
+            "PIDs": "32"
+          },
+          {
+            "Name": "firecrawl-nuq-postgres-1",
+            "CPUPerc": "0.27%",
+            "MemUsage": "82.46MiB / 9.69GiB",
+            "MemPerc": "0.83%",
+            "PIDs": "9"
+          }
+        ]
+      }
+    ]
+  },
+  "conclusion": "The existing public route and local stack support overlapping requests; observed serialization is specific to the connected-app dispatch path. Exact internal scheduler/setting is not exposed. No container exhaustion observed; whole-host swap pressure can affect latency but is not shown to explain this dispatch pattern.",
+  "scope": "Two direct waves per route and one connected wave; same original arguments, no retries, no cache-miss guarantee, no universal ChatGPT platform limit claimed"
+}
