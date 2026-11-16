@@ -1,0 +1,397 @@
+{
+  "source_ledger_sha256": "536f96390f80d99bcc3a6c67a90a5977f8b3b11d04033589dde8cfbd95e170c9",
+  "execution": "Dharmesh Firecrawl connected tools; unchanged arguments; serial replay; no hosted calls",
+  "requests_replayed": 11,
+  "financial_extractions_replayed": 10,
+  "fresh_dixon_source_facts": [
+    {
+      "period": "Sep 2026",
+      "sales_inr_crore": 21794,
+      "net_profit_inr_crore": 411,
+      "column": 13
+    },
+    {
+      "period": "Jun 2026",
+      "sales_inr_crore": 15548,
+      "net_profit_inr_crore": 718,
+      "column": 12
+    }
+  ],
+  "results": [
+    {
+      "request_id": "Q009",
+      "title": "09 screener dixon",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "cd63e28dd2dbe0b3e8025c9eb3a7b4245f1e13d4ce5fffb41954e584f39b292e",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "markdown",
+        "links"
+      ],
+      "selectors": null,
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 10040,
+      "is_error": false,
+      "error": null,
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 38695,
+      "markdown_sha256": "077076997852b3d587e35cf8a3c7c5bcc53340fd72635553eeee4fff07656ac1",
+      "response_artifact_sha256": "51dd0c0417a10794e579de63f497a5e3180bda7c1bfd925530cc9416856e2ea4"
+    },
+    {
+      "request_id": "Q056",
+      "title": "14 json financial table",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "964f8d4a6c614da05789aa0fdf56beb608283f40c386fed4c611134cdd2a03de",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "json"
+      ],
+      "selectors": null,
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 6545,
+      "is_error": true,
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "Quarter labels must retain source text"
+      },
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 0,
+      "markdown_sha256": null,
+      "response_artifact_sha256": "4464969abd2a9fab4ac5787055a06577481180340bf04dc8a4a59e8060714bf8"
+    },
+    {
+      "request_id": "Q060",
+      "title": "15 json financial table scoped",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "697681e36167c6651f40ff3b3e442296152dabbc46c041462596656564a2f7ea",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "json"
+      ],
+      "selectors": [
+        "section#quarters"
+      ],
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 5311,
+      "is_error": true,
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "Quarter labels must retain source text"
+      },
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 0,
+      "markdown_sha256": null,
+      "response_artifact_sha256": "507f7e44e3cdebe9c61955cf263d077c89b1a70025185e8a9fc0d206f209a37d"
+    },
+    {
+      "request_id": "Q078",
+      "title": "14 json financial table",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "6a5759664ea6a9cc145332e8f38545c89716ddc246373c718ad318691e29761f",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "markdown",
+        "json"
+      ],
+      "selectors": null,
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 5580,
+      "is_error": true,
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "Quarter labels must retain source text"
+      },
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 0,
+      "markdown_sha256": null,
+      "response_artifact_sha256": "11f635ddd3a4cb34f95f05a6b372ae32b9425912f056ca578ab9f90c3b05e5a7"
+    },
+    {
+      "request_id": "Q079",
+      "title": "15 json financial table scoped",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "824a02c97b95b260b77cc37bdb3de3010cc0eb47a7e1d30eee299d5780c964ed",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "markdown",
+        "json"
+      ],
+      "selectors": [
+        "section#quarters"
+      ],
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 6208,
+      "is_error": true,
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "Quarter labels must retain source text"
+      },
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 0,
+      "markdown_sha256": null,
+      "response_artifact_sha256": "4b51ebee7ae2e1ba62c012008dd8610c10910fbc3febc40c40f34f51db08cbe6"
+    },
+    {
+      "request_id": "Q080",
+      "title": "16 financial other company",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "63914720e439a2f7be1f4cc24b927ba759dec51fea8e27624bcdd3e110ffcfbd",
+      "url": "https://www.screener.in/company/TCS/consolidated/",
+      "formats": [
+        "markdown",
+        "json"
+      ],
+      "selectors": null,
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 6258,
+      "is_error": true,
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "Quarter labels must retain source text"
+      },
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 0,
+      "markdown_sha256": null,
+      "response_artifact_sha256": "e162466aef5a17bb3b48a2705c2d1ad4b57ef2b3b32ac9281c70cd95ddf19aeb"
+    },
+    {
+      "request_id": "Q081",
+      "title": "17 financial renamed keys",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "8dc63c0975c893d86acec5322a09f95423688794b15cb4b45e0a3f8a7cb306cc",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "markdown",
+        "json"
+      ],
+      "selectors": null,
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 5356,
+      "is_error": true,
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "An unrelated array cannot be interpreted as two financial periods"
+      },
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 0,
+      "markdown_sha256": null,
+      "response_artifact_sha256": "b792c8dedaee430956a9fcad40e1826b539daba6912d8bb0510fe5ede4007d0f"
+    },
+    {
+      "request_id": "Q082",
+      "title": "18 financial missing required",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "a972b9fdea131ab1c70eb70042635cd0d6c5573f99113456b32156aaa23039f3",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "markdown",
+        "json"
+      ],
+      "selectors": null,
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 5333,
+      "is_error": true,
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "Unsupported financial calculation; only exact source cells and INR crore-to-rupee scaling can be grounded"
+      },
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 0,
+      "markdown_sha256": null,
+      "response_artifact_sha256": "8e715ca70afcf77fd72ff2031caeae7d0cc52259ad205ef617de3e063714fa7e"
+    },
+    {
+      "request_id": "Q083",
+      "title": "19 financial unit conversion",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "b575b425d93c4e0b8659d22d9211b33941f60a4188d67a34395400c66971ec53",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "markdown",
+        "json"
+      ],
+      "selectors": null,
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 6843,
+      "is_error": true,
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "Unit conversion: ambiguous or conflicting source/target scales"
+      },
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 0,
+      "markdown_sha256": null,
+      "response_artifact_sha256": "c89b60ee8c96d8e151ce93196ae3e3a8244aa0b91b53e948448a6338f9d9af7b"
+    },
+    {
+      "request_id": "Q084",
+      "title": "20 unit conversion explicit example",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "ae9e1096695d795c63329747b8596a67147654538fbbb50f5d4300c4abccf90e",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "markdown",
+        "json"
+      ],
+      "selectors": null,
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 5697,
+      "is_error": true,
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "Unit conversion: negated or ambiguous unit instructions require an explicit target"
+      },
+      "extracted_json": null,
+      "grounding": null,
+      "markdown_characters": 0,
+      "markdown_sha256": null,
+      "response_artifact_sha256": "f0e4c979e686302fec783ae2d6a8d5653b54cef1345b1abd5dfac14182716cb8"
+    },
+    {
+      "request_id": "Q085",
+      "title": "21 financial minimal supported schema",
+      "argument_hash_matches_ledger": true,
+      "arguments_sha256_canonical": "a9d8bd3473e6be2ddce93d5462c8bdc3d3013e34d367da113c7da96c22544134",
+      "url": "https://www.screener.in/company/DIXON/consolidated/",
+      "formats": [
+        "markdown",
+        "json"
+      ],
+      "selectors": null,
+      "maxAge": 0,
+      "timeout": 45000,
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "elapsed_ms": 5571,
+      "is_error": false,
+      "error": null,
+      "extracted_json": {
+        "quarters": [
+          {
+            "period": "Sep 2026",
+            "sales_inr_crore": 21794,
+            "net_profit_inr_crore": 411
+          },
+          {
+            "period": "Jun 2026",
+            "sales_inr_crore": 15548,
+            "net_profit_inr_crore": 718
+          }
+        ]
+      },
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 1,
+        "fields": [
+          {
+            "path": "quarters.0.period",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "quarters.0.sales_inr_crore",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 21794,
+            "sourceValue": 21794,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.0.net_profit_inr_crore",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 411,
+            "sourceValue": 411,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.period",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "quarters.1.sales_inr_crore",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 15548,
+            "sourceValue": 15548,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.net_profit_inr_crore",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 718,
+            "sourceValue": 718,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          }
+        ],
+        "inputTruncated": false
+      },
+      "markdown_characters": 38695,
+      "markdown_sha256": "bd65fbdc63541734faea612c2123a6d02aaf80b1ced23d2f1c531623af7976e1",
+      "response_artifact_sha256": "2858a52db235625eb2383636d3e7df1194e6582b1b329301842a6e8eb4e89b8c"
+    }
+  ]
+}

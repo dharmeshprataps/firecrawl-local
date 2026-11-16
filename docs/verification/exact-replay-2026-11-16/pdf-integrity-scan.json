@@ -1,0 +1,13 @@
+{
+  "sha256": "53fe04ead74297443c2fa1d6107af5e2c73b72f8b4a80bbcf0ffa9a5382c8edf",
+  "pages": 72,
+  "extracted_text_characters": 146773,
+  "credential_pattern_counts": {
+    "firecrawl_key": 0,
+    "openai_key": 0,
+    "github_token": 0,
+    "pem_private": 0,
+    "bearer_value": 0
+  },
+  "text_matches_original_conversion_prompts": true
+}

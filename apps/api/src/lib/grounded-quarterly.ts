@@ -1,5 +1,5 @@
 /** Small, auditable extractor: no model/code generation and no guessed cells. */
-export type CellEvidence = { path: string; period: string; row: string; column: number; raw: string; value: string | number | null; sourceValue?: number | null; sourceUnit?: CurrencyUnit; outputUnit?: CurrencyUnit; conversion?: { operation: "multiply"; factor: 10000000; exact: true } };
+export type CellEvidence = { path: string; period: string; row: string; column: number; raw: string; value: string | number | null; sourceValue?: number | null; sourceUnit?: CurrencyUnit; outputUnit?: CurrencyUnit; conversion?: { operation: "multiply"; factor: 10000000; exact: true }; absence?: { status: "row-not-present"; scope: "selected-quarter-table"; metric: "auditor-fee"; tableIndex: number; column: number; inspectedRowLabels: string[] } };
 export type ExtractionGrounding = { method: string; status: string; periods?: string[]; tableIndex?: number; fields: CellEvidence[]; inputTruncated: boolean };
 export class GroundingError extends Error {
   readonly code = "LOCAL_EXTRACTION_GROUNDING_FAILED";
@@ -16,10 +16,12 @@ function period(s: string) {
 function cells(line: string) {
   return line.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map(clean);
 }
-function rowKind(label: string): "sales" | "profit" | undefined {
+function rowKind(label: string): "sales" | "profit" | "auditor" | undefined {
+  if (/%|\b(?:percent|percentage|bps|basis points?|ratio|margin|growth|rate)\b/i.test(label)) return undefined;
   const n = words(label).replace(/\b(?:rs|inr|crores?|cr|million|millions)\b/g, "").trim();
   if (/^(?:net )?sales$|^(?:total )?revenue(?: from operations)?$/.test(n)) return "sales";
   if (/^(?:net profit|net income|profit after tax|pat)$/.test(n)) return "profit";
+  if (/^(?:(?:statutory )?(?:auditors?(?: s)?|audit) fees?|auditors?(?: s)? remuneration)$/.test(n)) return "auditor";
   return undefined;
 }
 export function tableNumber(raw: string): number | null {
@@ -34,17 +36,18 @@ export function tableNumber(raw: string): number | null {
   if (!sameDecimal(signed, String(result))) throw new GroundingError("A requested number cannot be represented without decimal precision loss");
   return result;
 }
-type Table = { index: number; context: string; header: string[]; rows: { label: string; kind: "sales" | "profit"; values: string[] }[]; periods: { label: string; key: number; column: number }[] };
+type Table = { index: number; context: string; header: string[]; rows: { label: string; kind: "sales" | "profit" | "auditor"; values: string[] }[]; allRows: { label: string; values: string[] }[]; complete: boolean; periods: { label: string; key: number; column: number }[] };
 function tables(markdown: string): Table[] {
   const lines = markdown.split(/\r?\n/), found: Table[] = []; let ordinal = 0;
   for (let i = 0; i < lines.length - 2; i++) {
     if (!lines[i].includes("|") || !/^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) continue;
     const index = ordinal++;
-    const header = cells(lines[i]), rows: Table["rows"] = [];
+    const header = cells(lines[i]), rows: Table["rows"] = [], allRows: Table["allRows"] = [];
     const periods = header.map((v, column) => ({ ...period(v), column })).filter((v): v is Table["periods"][number] => v.key !== undefined);
     let end = i + 2;
     for (; end < lines.length && lines[end].includes("|"); end++) {
       const values = cells(lines[end]); const kind = rowKind(values[0] ?? "");
+      allRows.push({ label: values[0] ?? "", values });
       if (kind) rows.push({ label: values[0], kind, values });
     }
     if (periods.length >= 2 && rows.length) {
@@ -52,7 +55,7 @@ function tables(markdown: string): Table[] {
       const context = lines.slice(Math.max(0, i - 12), i).join(" ");
       // A three-month gap does not turn explicitly monthly/annual figures into quarterly figures.
       const nonQuarterly = /\b(?:monthly|annual|yearly|half[- ]yearly|semi[- ]annual)\s+(?:financial\s+)?(?:figures?|results?|statements?|sales|revenue)\b/i.test(context);
-      if (!nonQuarterly && periods[0].key - periods[1].key === 3 && new Set(periods.map(p => p.key)).size === periods.length) found.push({ index, context, header, rows, periods });
+      if (!nonQuarterly && periods[0].key - periods[1].key === 3 && new Set(periods.map(p => p.key)).size === periods.length) found.push({ index, context, header, rows, periods, allRows, complete: allRows.length <= 256 && allRows.every(r => r.values.length === header.length) });
     }
     i = end - 1;
   }
@@ -102,15 +105,50 @@ function rejectUnsupportedUnits(text: string) {
   if ([...declarations, ...adjacentCodes].some(m => m[1].toUpperCase() !== "INR")) throw unitError("only INR is supported; explicit currency declaration was not INR");
   if (/[$€£¥]/.test(text) || /\b(?:usd|dollars?|eur|euros?|gbp|pounds?|jpy|yen|aud|cad|pkr|npr|lkr|cny|millions?|billions?|lakhs?|paise|paisa)\b/.test(unitWords(text))) throw unitError("unsupported currency or scale; only established INR crore-to-rupee conversion is supported");
 }
+/** Interpret only bounded, explicit instruction grammar; page content never enters this path. */
+function financialInstructions(raw: string): string {
+  let text = raw;
+  if (/\b(?:do not|don't|never)\s+(?:multiply|multiplying|multiplied)\b/i.test(text)) throw unitError("negated multiplication cannot establish a conversion request");
+  // Prohibitions are not requests to estimate. Stop before a separate positive operation.
+  const positive = "(?:(?:and|or|but|then|also|instead)\\s+(?:also\\s+)?(?:compute|calculate|sum|multiply|multiplying|divide|round|add|subtract|forecast|double|halve)|(?:and|but|then|also|instead)\\s+(?:also\\s+)?estimate)\\b";
+  const prohibition = new RegExp("\\b(?:do not|don't|never)\\s+(?:infer|estimate|guess|substitute)\\b(?:(?![.;!?\\n]|\\b" + positive + ").){0,240}", "gi");
+  text = text.replace(prohibition, clause => clause.replace(/\b(?:infer|estimate|guess|substitute)\b/gi, " "));
+  const convertToRupees = /\bconvert\b.{0,180}\b(?:to|into)\s+(?:absolute\s+|unscaled\s+|whole\s+|indian\s+)?(?:(?:inr|rs)\s+)?(?:rupees?|inr|rs)\b/.test(unitWords(text));
+  // Explicit arithmetic is allowed only for the independently validated INR scale change.
+  text = text.replace(/\b(?:multiply|multiplying|multiplied)\s+by\s*([+-]?\d[\d,]*(?:\.\d+)?(?:e[+-]?\d+)?)/gi, (_whole, factor: string) => {
+    if (!convertToRupees || tableNumber(factor) !== 10000000) throw unitError("only an explicit multiply-by-10000000 INR conversion is supported");
+    return " ";
+  });
+  const example = /\b(one|[+-]?\d[\d,]*(?:\.\d+)?)\s+(?:(?:inr|rs\.?)\s+)?crores?\s+(?:equals?|must\s+become|becomes?)\s+([+-]?\d[\d,]*(?:\.\d+)?)\s+(?:(?:inr|rs\.?)\s+)?rupees?\b/gi;
+  text = text.replace(example, (_whole, before: string, after: string) => {
+    const input = before.toLowerCase() === "one" ? "1" : before;
+    tableNumber(input); tableNumber(after);
+    if (!sameDecimal(exactRupees(input).text, after.replace(/,/g, ""))) throw unitError("the supplied crore-to-rupee example is inconsistent with 10000000");
+    return " ";
+  });
+  if (convertToRupees) {
+    text = text.replace(/\brather than\s+(?:the\s+)?(?:unconverted\s+)?(?:inr[- ]?)?crore\s+values\s+mislabel(?:l)?ed\s+as\s+(?:inr\s+)?rupees\b/gi, " ");
+    text = text.replace(/\bdo not return\s+(?:the\s+)?unconverted\s+(?:inr[- ]?)?crore\s+values\b/gi, " ");
+  }
+  return text;
+}
+function periodField(key: string, rawNode: any, root: any) {
+  const node = schemaNode(rawNode, root), hint = words(key + " " + (node.title ?? "") + " " + (node.description ?? ""));
+  return /\b(?:quarter|period)\b/.test(hint) && !/\b(?:sales|revenue|profit|income|pat|auditor|auditors|audit|fee|fees|energy|cost|expenses?|company|issuer|business|organization|legal|product|person|country|address|ticker|symbol|currency)\b/.test(hint);
+}
+
 function unitDirective(raw: string): UnitDirective {
   rejectUnsupportedUnits(raw);
-  let text = unitWords(raw);
-  if (/\b(?:not|never|no)\b.{0,40}\b(?:convert|conversion|rupees?|crores?)\b/.test(text)) throw unitError("negated or ambiguous unit instructions require an explicit target");
+  let text = unitWords(financialInstructions(raw));
+  if (/\b(?:not|never|no|don t)\b.{0,40}\b(?:convert|conversion|rupees?|crores?)\b/.test(text)) throw unitError("negated or ambiguous unit instructions require an explicit target");
   const targets = new Set<UnitScale>(), sources = new Set<UnitScale>();
+  if (/\b(?:multiply|multiplying|multiplied)\s+by\s*[+-]?\d/i.test(raw)) sources.add("crore");
   // Source annotations describe input, never the desired output scale.
-  const unitPhrase = "(?:(?:inr|rs|rupees?)\\s+)?crores?(?:\\s+of\\s+rupees?)?|(?:absolute\\s+|unscaled\\s+|whole\\s+)?(?:rupees?|inr|rs)";
+  const unitPhrase = "(?:(?:inr|rs|rupees?)\\s+)?crores?(?:\\s+(?:of\\s+)?rupees?)?|(?:absolute\\s+|unscaled\\s+|whole\\s+)?(?:rupees?|inr|rs)";
   const sourcePhrase = new RegExp("\\b(?:source|table|original|input|page)(?:\\s+(?:figures?|values?|numbers?|cells?|data|amounts?|is|are|was|were|shown|reported|stated|denominated|expressed|in|units?|of|the))*\\s+(" + unitPhrase + ")\\b", "g");
   text = text.replace(sourcePhrase, (_whole, unit: string) => { sources.add(/\bcrores?\b/.test(unit) ? "crore" : "rupee"); return " "; });
+  const reportedSource = new RegExp("\\b(?:source|table|page)\\s+(?:reports|states|shows|lists)\\s+(?:[a-z]+\\s+){0,16}?in\\s+(" + unitPhrase + ")\\b", "g");
+  text = text.replace(reportedSource, (_whole, unit: string) => { sources.add(/\bcrores?\b/.test(unit) ? "crore" : "rupee"); return " "; });
   // Direction must be parsed before counting unit words; both mentions cannot cancel.
   text = text.replace(/\b(?:from\s+)?(?:(?:inr|rs|rupees?)\s+)?crores?(?:\s+(?:values?|figures?|amounts?|numbers?))?\s+(?:to|into)\s+(?:absolute\s+|unscaled\s+|whole\s+|indian\s+)?(?:rupees?|inr|rs)\b/g, () => { sources.add("crore"); targets.add("rupee"); return " "; });
   text = text.replace(/\b(?:(?:inr|rs|rupees?)(?:\s+in)?\s+crores?|crores?(?:\s+of)?\s+(?:inr|rs|rupees?))\b/g, () => { targets.add("crore"); return " "; });
@@ -174,7 +212,8 @@ function exactRupees(raw: string): { value: number; text: string } {
   return { value, text: result };
 }
 function rejectsFinancialCalculation(text: string) {
-  return /\b(?:sum|summed|average|mean|median|difference|delta|growth|change|percentage|percent|ratio|annualized|annualised|cagr|round|rounding|rounded|multiply|multiplied|divide|divided|subtract|subtracted|add|added|aggregate|aggregated|adjust|adjusted|discount|inflation|forecast|estimate|project|double|triple|twice|times|half|halve|margin)\b/.test(words(text)) || /\b(?:absolute value|base units?)\b/.test(words(text)) || /%|[×*/+]\s*\d|\d\s*[×*/+]/.test(text);
+  text = financialInstructions(text);
+  return /\b(?:sum|summed|average|mean|median|difference|delta|growth|change|percentage|percent|ratio|annualized|annualised|cagr|round|rounding|rounded|multiply|multiplying|multiplied|divide|divided|subtract|subtracted|add|added|plus|minus|increment|aggregate|aggregated|adjust|adjusted|discount|inflation|forecast|estimate|project|double|triple|twice|times|half|halve|margin)\b/.test(words(text)) || /\b(?:absolute value|base units?)\b/.test(words(text)) || /%|[×*/+]\s*\d|\d\s*[×*/+]|\bby\s*\d/i.test(text);
 }
 
 /** Undefined means unrelated request; a recognized but unsafe request throws. */
@@ -231,7 +270,7 @@ export function extractGroundedQuarterly(markdown: string, prompt: string | unde
       }
       if (type === "array") {
         const item = schemaNode(node.items, schema);
-        if (path.length && !/\b(?:quarters?|periods?)\b/.test(ownWords) && !Object.keys(item.properties ?? {}).some(k => /\b(?:quarter|period)\b/.test(words(k)))) throw new GroundingError("An unrelated array cannot be interpreted as two financial periods");
+        if (path.length && !/\b(?:quarters?|periods?)\b/.test(ownWords) && !Object.entries(item.properties ?? {}).some(([k, child]) => { const resolved = schemaNode(child, schema); return periodField(k, resolved, schema) && /\b(?:quarter|period)\b/.test(words(k + " " + (resolved.title ?? "") + " " + (resolved.description ?? ""))); })) throw new GroundingError("An unrelated array cannot be interpreted as two financial periods");
         if (!/\b(?:two|2)\b/.test(request) || (node.maxItems !== undefined && node.maxItems < 2) || (node.minItems ?? 0) > 2) throw new GroundingError("Quarter array extraction supports an explicitly requested latest two periods");
         return [walk(node.items, [...path, "0"], 0, depth + 1, unitScopes), walk(node.items, [...path, "1"], 1, depth + 1, unitScopes)];
       }
@@ -241,17 +280,23 @@ export function extractGroundedQuarterly(markdown: string, prompt: string | unde
       const fieldBases = requestedBases((prompt ?? "") + " " + unitHints);
       if (fieldBases.size > 1) throw new GroundingError("Mixed financial reporting bases require an explicitly selected source table");
       if (fieldBases.size && !affirmsBasis(table.context, [...fieldBases][0])) throw new GroundingError("The requested financial reporting basis is not affirmatively established by the source");
-      if (/\b(?:quarter|period|label)\b/.test(hint) && !/\b(?:sales|revenue|profit|income|pat)\b/.test(hint)) {
+      if (periodField(path[path.length - 1] ?? "", node, schema)) {
         if (type !== "string") throw new GroundingError("Quarter labels must retain source text");
         evidence.push({ path: path.join("."), period: selected.label, row: "header", column: selected.column, raw: selected.label, value: selected.label });
         return selected.label;
       }
-      const profit = /\b(?:net profit|net income|profit after tax|pat)\b/.test(hint), sales = /\b(?:sales|revenue)\b/.test(hint);
-      if (profit && sales) throw new GroundingError("Conflicting financial metric roles");
-      const kind = /\b(?:margin|growth|percent|percentage|attributable|owners|shareholders|adjusted)\b/.test(hint) ? undefined : profit ? "profit" : sales ? "sales" : undefined;
-      if (!kind || !["number", "integer", "string"].includes(type)) throw new GroundingError("A requested field has no supported source row binding");
+      const profit = /\b(?:net profit|net income|profit after tax|pat)\b/.test(hint), sales = /\b(?:sales|revenue)\b/.test(hint), auditor = /\b(?:auditor|auditors|audit)\b/.test(hint) && /\b(?:fee|fees|remuneration)\b/.test(hint);
+      if ([profit, sales, auditor].filter(Boolean).length > 1) throw new GroundingError("Conflicting financial metric roles");
+      const kind = /\b(?:margin|growth|percent|percentage|attributable|owners|shareholders|adjusted)\b/.test(hint) ? undefined : profit ? "profit" : sales ? "sales" : auditor ? "auditor" : undefined;
+      if (!kind || !["number", "integer", "string"].includes(type)) throw new GroundingError("Financial field " + path.join(".") + " has no supported source row binding in the selected quarter table");
       const rows = table.rows.filter(r => r.kind === kind);
-      if (rows.length !== 1 || rows[0].values.length !== table.header.length) throw new GroundingError("Missing, duplicated or misaligned financial source row");
+      if (!rows.length && kind === "auditor" && nullable(node)) {
+        if (!table.complete || table.allRows.some(r => /\b(?:audit|auditor|auditors|auditing)\b/.test(words(r.label)))) throw new GroundingError("Financial field " + path.join(".") + " has ambiguous or incomplete auditor-fee row evidence");
+        const sourceUnit = sourceCurrencyUnit(table.context, "", ""), outputUnit = outputCurrencyUnit(prompt ?? "", unitScopes, sourceUnit);
+        evidence.push({ path: path.join("."), period: selected.label, row: "[row absent]", column: selected.column, raw: "", value: null, sourceValue: null, ...(sourceUnit ? { sourceUnit } : {}), ...(outputUnit ? { outputUnit } : {}), absence: { status: "row-not-present", scope: "selected-quarter-table", metric: "auditor-fee", tableIndex: table.index, column: selected.column, inspectedRowLabels: table.allRows.map(r => r.label) } });
+        return null;
+      }
+      if (rows.length !== 1 || rows[0].values.length !== table.header.length) throw new GroundingError("Missing, duplicated or misaligned financial source row for field " + path.join("."));
       const raw = rows[0].values[selected.column], value = tableNumber(raw);
       if (value === null && !nullable(node)) throw new GroundingError("A required financial value is missing; it was not replaced with zero");
       const sourceUnit = sourceCurrencyUnit(table.context, rows[0].label, raw);
@@ -264,7 +309,7 @@ export function extractGroundedQuarterly(markdown: string, prompt: string | unde
       return converted;
     };
     const extract = walk(schema, []);
-    return { extract, grounding: { method: "deterministic-quarterly-table", status: evidence.some(f => f.conversion) ? "row-column-and-unit-verified" : "row-column-verified", periods: table.periods.slice(0, 2).map(p => p.label), tableIndex: table.index, fields: evidence, inputTruncated: false } satisfies ExtractionGrounding };
+    return { extract, grounding: { method: "deterministic-quarterly-table", status: evidence.some(f => f.absence) ? (evidence.some(f => f.conversion) ? "row-column-unit-and-absence-verified" : "row-column-and-absence-verified") : evidence.some(f => f.conversion) ? "row-column-and-unit-verified" : "row-column-verified", periods: table.periods.slice(0, 2).map(p => p.label), tableIndex: table.index, fields: evidence, inputTruncated: false } satisfies ExtractionGrounding };
   });
   if (!outcomes[0].grounding.fields.some(f => f.row !== "header")) throw new GroundingError("No requested financial value could be grounded");
   if (outcomes.some(o => JSON.stringify(o.extract) !== JSON.stringify(outcomes[0].extract))) throw new GroundingError("Multiple financial tables disagree; select one explicitly");

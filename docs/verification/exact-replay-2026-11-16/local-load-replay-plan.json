@@ -1,0 +1,669 @@
+{
+  "kind": "exact-local-load-replay-plan",
+  "ledgerSha256": "536f96390f80d99bcc3a6c67a90a5977f8b3b11d04033589dde8cfbd95e170c9",
+  "selectedHistoricalRun": "rerun",
+  "executionStatus": "not started; wait for root isolation signal",
+  "maximumLogicalToolCalls": 24,
+  "maximumLogicalPageReads": 24,
+  "maximumClientConcurrency": 4,
+  "rollingWorkers": false,
+  "maximumRetries": 0,
+  "scheduling": "Await every call in a wave before launching the next wave. Await the phase before the next phase. URL order is retained in both rounds.",
+  "provider": "local",
+  "hostedCallsAllowed": false,
+  "quotaProbesAllowed": false,
+  "runtimeChangesAllowed": false,
+  "existingGatewayConstraints": {
+    "activePerOwner": 2,
+    "waitingPerOwner": 4,
+    "queueWaitMs": 5000,
+    "executionDeadlineMs": 90000
+  },
+  "bounds": [
+    "Stop launching work if the root cancels isolation or the local gateway becomes unavailable.",
+    "Do not retry a failure or alter timeout/cache options to turn it into a pass.",
+    "At most24 logical tool calls. Treat a ten-minute launch budget plus completion of an already-launched bounded wave as the outer wall-time bound."
+  ],
+  "scopeNotes": [
+    "One24-call replay covers the original repeated load protocol; it is not a claim to replay both historical48 local attempts.",
+    "Exact decoded JSON arguments and omissions are preserved; historical network wire bytes/tie ordering are unavailable.",
+    "The38.370-second observed round gap is included; phase timings exclude this pause.",
+    "Do not append default-workflow, missing readiness, hosted or feedback inputs to this run."
+  ],
+  "corpus": [
+    {
+      "id": "python",
+      "url": "https://docs.python.org/3/tutorial/appetite.html",
+      "anchors": [
+        "Whetting Your Appetite",
+        "Python"
+      ]
+    },
+    {
+      "id": "react",
+      "url": "https://react.dev/learn",
+      "anchors": [
+        "Quick Start",
+        "components"
+      ]
+    },
+    {
+      "id": "mdn",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "anchors": [
+        "Promise",
+        "fulfilled"
+      ]
+    },
+    {
+      "id": "firecrawl_docs",
+      "url": "https://docs.firecrawl.dev/contributing/self-host",
+      "anchors": [
+        "Self",
+        "Docker"
+      ]
+    }
+  ],
+  "commonOptions": {
+    "formats": [
+      "markdown"
+    ],
+    "onlyMainContent": true,
+    "maxAge": 0,
+    "timeout": 45000
+  },
+  "phases": [
+    {
+      "round": 1,
+      "concurrency": 1,
+      "delayBeforePhaseMs": 0,
+      "delayProvenance": "Observed gap after the previous recorded phase; not an asserted normative requirement.",
+      "historicalPhaseStartedAt": "2026-11-16T06:41:14.440Z",
+      "historicalElapsedMs": 62547,
+      "waves": [
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c1_python",
+            "historicalAttemptId": "T177",
+            "historicalRequestId": "Q061",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.python.org/3/tutorial/appetite.html"
+            },
+            "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+            "expectedContentAnchors": [
+              "Whetting Your Appetite",
+              "Python"
+            ],
+            "sourceLocator": "$.phases[0].requests[0].args"
+          }
+        ],
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c1_react",
+            "historicalAttemptId": "T178",
+            "historicalRequestId": "Q062",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://react.dev/learn"
+            },
+            "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+            "expectedContentAnchors": [
+              "Quick Start",
+              "components"
+            ],
+            "sourceLocator": "$.phases[0].requests[1].args"
+          }
+        ],
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c1_mdn",
+            "historicalAttemptId": "T179",
+            "historicalRequestId": "Q063",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+            },
+            "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+            "expectedContentAnchors": [
+              "Promise",
+              "fulfilled"
+            ],
+            "sourceLocator": "$.phases[0].requests[2].args"
+          }
+        ],
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c1_firecrawl_docs",
+            "historicalAttemptId": "T180",
+            "historicalRequestId": "Q064",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.firecrawl.dev/contributing/self-host"
+            },
+            "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+            "expectedContentAnchors": [
+              "Self",
+              "Docker"
+            ],
+            "sourceLocator": "$.phases[0].requests[3].args"
+          }
+        ]
+      ]
+    },
+    {
+      "round": 1,
+      "concurrency": 2,
+      "delayBeforePhaseMs": 1,
+      "delayProvenance": "Observed gap after the previous recorded phase; not an asserted normative requirement.",
+      "historicalPhaseStartedAt": "2026-11-16T06:42:16.988Z",
+      "historicalElapsedMs": 26385,
+      "waves": [
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c2_python",
+            "historicalAttemptId": "T181",
+            "historicalRequestId": "Q061",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.python.org/3/tutorial/appetite.html"
+            },
+            "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+            "expectedContentAnchors": [
+              "Whetting Your Appetite",
+              "Python"
+            ],
+            "sourceLocator": "$.phases[1].requests[0].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c2_react",
+            "historicalAttemptId": "T182",
+            "historicalRequestId": "Q062",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://react.dev/learn"
+            },
+            "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+            "expectedContentAnchors": [
+              "Quick Start",
+              "components"
+            ],
+            "sourceLocator": "$.phases[1].requests[1].args"
+          }
+        ],
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c2_mdn",
+            "historicalAttemptId": "T184",
+            "historicalRequestId": "Q063",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+            },
+            "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+            "expectedContentAnchors": [
+              "Promise",
+              "fulfilled"
+            ],
+            "sourceLocator": "$.phases[1].requests[2].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c2_firecrawl_docs",
+            "historicalAttemptId": "T183",
+            "historicalRequestId": "Q064",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.firecrawl.dev/contributing/self-host"
+            },
+            "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+            "expectedContentAnchors": [
+              "Self",
+              "Docker"
+            ],
+            "sourceLocator": "$.phases[1].requests[3].args"
+          }
+        ]
+      ]
+    },
+    {
+      "round": 1,
+      "concurrency": 4,
+      "delayBeforePhaseMs": 3,
+      "delayProvenance": "Observed gap after the previous recorded phase; not an asserted normative requirement.",
+      "historicalPhaseStartedAt": "2026-11-16T06:42:43.376Z",
+      "historicalElapsedMs": 29923,
+      "waves": [
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c4_python",
+            "historicalAttemptId": "T187",
+            "historicalRequestId": "Q061",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.python.org/3/tutorial/appetite.html"
+            },
+            "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+            "expectedContentAnchors": [
+              "Whetting Your Appetite",
+              "Python"
+            ],
+            "sourceLocator": "$.phases[2].requests[0].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c4_react",
+            "historicalAttemptId": "T188",
+            "historicalRequestId": "Q062",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://react.dev/learn"
+            },
+            "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+            "expectedContentAnchors": [
+              "Quick Start",
+              "components"
+            ],
+            "sourceLocator": "$.phases[2].requests[1].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c4_mdn",
+            "historicalAttemptId": "T186",
+            "historicalRequestId": "Q063",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+            },
+            "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+            "expectedContentAnchors": [
+              "Promise",
+              "fulfilled"
+            ],
+            "sourceLocator": "$.phases[2].requests[2].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r1_c4_firecrawl_docs",
+            "historicalAttemptId": "T185",
+            "historicalRequestId": "Q064",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.firecrawl.dev/contributing/self-host"
+            },
+            "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+            "expectedContentAnchors": [
+              "Self",
+              "Docker"
+            ],
+            "sourceLocator": "$.phases[2].requests[3].args"
+          }
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "concurrency": 4,
+      "delayBeforePhaseMs": 38370,
+      "delayProvenance": "Observed gap after the previous recorded phase; not an asserted normative requirement.",
+      "historicalPhaseStartedAt": "2026-11-16T06:43:51.669Z",
+      "historicalElapsedMs": 31760,
+      "waves": [
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c4_python",
+            "historicalAttemptId": "T191",
+            "historicalRequestId": "Q061",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.python.org/3/tutorial/appetite.html"
+            },
+            "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+            "expectedContentAnchors": [
+              "Whetting Your Appetite",
+              "Python"
+            ],
+            "sourceLocator": "$.phases[0].requests[0].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c4_react",
+            "historicalAttemptId": "T192",
+            "historicalRequestId": "Q062",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://react.dev/learn"
+            },
+            "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+            "expectedContentAnchors": [
+              "Quick Start",
+              "components"
+            ],
+            "sourceLocator": "$.phases[0].requests[1].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c4_mdn",
+            "historicalAttemptId": "T190",
+            "historicalRequestId": "Q063",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+            },
+            "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+            "expectedContentAnchors": [
+              "Promise",
+              "fulfilled"
+            ],
+            "sourceLocator": "$.phases[0].requests[2].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c4_firecrawl_docs",
+            "historicalAttemptId": "T189",
+            "historicalRequestId": "Q064",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.firecrawl.dev/contributing/self-host"
+            },
+            "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+            "expectedContentAnchors": [
+              "Self",
+              "Docker"
+            ],
+            "sourceLocator": "$.phases[0].requests[3].args"
+          }
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "concurrency": 2,
+      "delayBeforePhaseMs": 2,
+      "delayProvenance": "Observed gap after the previous recorded phase; not an asserted normative requirement.",
+      "historicalPhaseStartedAt": "2026-11-16T06:44:23.431Z",
+      "historicalElapsedMs": 29869,
+      "waves": [
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c2_python",
+            "historicalAttemptId": "T193",
+            "historicalRequestId": "Q061",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.python.org/3/tutorial/appetite.html"
+            },
+            "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+            "expectedContentAnchors": [
+              "Whetting Your Appetite",
+              "Python"
+            ],
+            "sourceLocator": "$.phases[1].requests[0].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c2_react",
+            "historicalAttemptId": "T194",
+            "historicalRequestId": "Q062",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://react.dev/learn"
+            },
+            "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+            "expectedContentAnchors": [
+              "Quick Start",
+              "components"
+            ],
+            "sourceLocator": "$.phases[1].requests[1].args"
+          }
+        ],
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c2_mdn",
+            "historicalAttemptId": "T196",
+            "historicalRequestId": "Q063",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+            },
+            "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+            "expectedContentAnchors": [
+              "Promise",
+              "fulfilled"
+            ],
+            "sourceLocator": "$.phases[1].requests[2].args"
+          },
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c2_firecrawl_docs",
+            "historicalAttemptId": "T195",
+            "historicalRequestId": "Q064",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.firecrawl.dev/contributing/self-host"
+            },
+            "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+            "expectedContentAnchors": [
+              "Self",
+              "Docker"
+            ],
+            "sourceLocator": "$.phases[1].requests[3].args"
+          }
+        ]
+      ]
+    },
+    {
+      "round": 2,
+      "concurrency": 1,
+      "delayBeforePhaseMs": 3,
+      "delayProvenance": "Observed gap after the previous recorded phase; not an asserted normative requirement.",
+      "historicalPhaseStartedAt": "2026-11-16T06:44:53.303Z",
+      "historicalElapsedMs": 29831,
+      "waves": [
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c1_python",
+            "historicalAttemptId": "T197",
+            "historicalRequestId": "Q061",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.python.org/3/tutorial/appetite.html"
+            },
+            "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+            "expectedContentAnchors": [
+              "Whetting Your Appetite",
+              "Python"
+            ],
+            "sourceLocator": "$.phases[2].requests[0].args"
+          }
+        ],
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c1_react",
+            "historicalAttemptId": "T198",
+            "historicalRequestId": "Q062",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://react.dev/learn"
+            },
+            "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+            "expectedContentAnchors": [
+              "Quick Start",
+              "components"
+            ],
+            "sourceLocator": "$.phases[2].requests[1].args"
+          }
+        ],
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c1_mdn",
+            "historicalAttemptId": "T199",
+            "historicalRequestId": "Q063",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+            },
+            "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+            "expectedContentAnchors": [
+              "Promise",
+              "fulfilled"
+            ],
+            "sourceLocator": "$.phases[2].requests[2].args"
+          }
+        ],
+        [
+          {
+            "historicalRecordId": "rerun/local/load/local_r2_c1_firecrawl_docs",
+            "historicalAttemptId": "T200",
+            "historicalRequestId": "Q064",
+            "tool": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+            "arguments": {
+              "formats": [
+                "markdown"
+              ],
+              "onlyMainContent": true,
+              "maxAge": 0,
+              "timeout": 45000,
+              "url": "https://docs.firecrawl.dev/contributing/self-host"
+            },
+            "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+            "expectedContentAnchors": [
+              "Self",
+              "Docker"
+            ],
+            "sourceLocator": "$.phases[2].requests[3].args"
+          }
+        ]
+      ]
+    }
+  ]
+}

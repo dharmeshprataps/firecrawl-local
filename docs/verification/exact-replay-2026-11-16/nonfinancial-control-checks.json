@@ -1,0 +1,42 @@
+{
+  "Q049": {
+    "final_url": "https://docs.python.org/3/tutorial/interpreter.html",
+    "action_url": "https://docs.python.org/3/tutorial/interpreter.html",
+    "html_pre_count": 6,
+    "markdown_fenced_count": 6,
+    "exact_pairs": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "all_code_exact": true,
+    "source_code_sha256": [
+      "3e54542f5682c9aaaaa5bf59a13a3e2c6bd8b5577f9661955d19a66210e2c5fc",
+      "b8db5a453583881374c145cfd43a661a9d1b30087f4e4aa9e5d82199246371af",
+      "dc0036f7d3ffeb0df5a30a27e8b1baf563863801b6d66723952940fa1014865b",
+      "684d9b47978007b1a47f1443c8db75f05e92db696a711a94da80765b45fb6086",
+      "045ecb98e99a90cf6eae9e96120910e211a4fd8e6cbc2ae346039236e50da665",
+      "afc8e037279c99ab9c6002b7d893ac3392a5a6e1b995dd31642c9293e1f6a81a"
+    ],
+    "markdown_code_sha256": [
+      "3e54542f5682c9aaaaa5bf59a13a3e2c6bd8b5577f9661955d19a66210e2c5fc",
+      "b8db5a453583881374c145cfd43a661a9d1b30087f4e4aa9e5d82199246371af",
+      "dc0036f7d3ffeb0df5a30a27e8b1baf563863801b6d66723952940fa1014865b",
+      "684d9b47978007b1a47f1443c8db75f05e92db696a711a94da80765b45fb6086",
+      "045ecb98e99a90cf6eae9e96120910e211a4fd8e6cbc2ae346039236e50da665",
+      "afc8e037279c99ab9c6002b7d893ac3392a5a6e1b995dd31642c9293e1f6a81a"
+    ]
+  },
+  "Q053": {
+    "markdown_chars": 5947,
+    "sha256": "c5b14f281244fd2020aa760470d12183ec35d652dbe358632fda7830be2c7f7e",
+    "matches_recorded_two_page_sha256": true,
+    "numPages": 2,
+    "totalPages": 9,
+    "contains_references_heading": false,
+    "contains_proof_of_work_section_heading": false
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "execution": "Original remote MCP tool calls; no API translation.",
+  "network_used_by_this_utility": false,
+  "calls": [
+    {
+      "request_id": "Q048",
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_local_web_attributes",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "selectors": [
+          {
+            "selector": "html",
+            "attribute": "lang"
+          },
+          {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content"
+          },
+          {
+            "selector": "link[rel=\"canonical\"]",
+            "attribute": "href"
+          }
+        ]
+      },
+      "arguments_sha256_canonical": "c0939ea67f6ee6890fb2105a49768c4849f2a2b693ae5fbecda95dc03853b49a"
+    },
+    {
+      "request_id": "Q050",
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_local_web_attributes",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "selectors": [
+          {
+            "selector": "html",
+            "attribute": "lang"
+          },
+          {
+            "selector": "a[accesskey=\"N\"]",
+            "attribute": "href"
+          },
+          {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content"
+          }
+        ]
+      },
+      "arguments_sha256_canonical": "723f09160e07ee6e8d2f3901f888be66e81c8a69459c8d32adccd11b0cb3f28e"
+    }
+  ]
+}

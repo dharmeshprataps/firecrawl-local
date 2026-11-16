@@ -1,10 +1,10 @@
 # Local Firecrawl capabilities
 
-Current correctness and execution results are in the [16 November repair report](REPAIR_2026-11-16.md). Its findings supersede the older sequential-batch and extraction-confidence statements below.
+Current report-driven correctness and execution results are in the [exact request replay](EXACT_REPLAY_2026-11-16.md), following the [initial repair](REPAIR_2026-11-16.md) and [unit/batch follow-up](FOLLOWUP_2026-11-16.md). The exact replay supersedes earlier broad financial-prompt and upstream-only latency claims. Historical counts below describe their original runs.
 
 The Mac setup now supports useful local research across scraping, crawling, web search, structured extraction, summaries, browser actions, screenshots, PDF text, attributes, small batch reads, and manual change checks. It remains a partial replacement for the hosted integration: public search coverage, difficult targets, hosted agents, commercial datasets, and premium scraping infrastructure have different limits.
 
-Firecrawl remains pinned to **v2.11.162** (`7666c1f9ae8720a6bba271e0f60b6a217f8a5210`), with official MCP **3.36.1**. **Local Web Crawler 0.2.1** is installed and enabled from the personal `dharmesh-local` marketplace. Its installed cached launcher passed catalog and functional acceptance. The duplicate direct MCP entry is disabled. A fresh desktop conversation invoking the installed tools remains untested.
+Firecrawl remains pinned to **v2.11.162** (`7666c1f9ae8720a6bba271e0f60b6a217f8a5210`), with official MCP **3.36.1**. **Local Web Crawler 0.3.2** is installed from the personal `dharmesh-local` marketplace; **Dharmesh Firecrawl 1.0.3** is connected in ChatGPT through the existing OAuth gateway. Installed-launcher and connected-tool calls have been exercised. The duplicate direct MCP entry is disabled.
 
 ## What was actually verified
 

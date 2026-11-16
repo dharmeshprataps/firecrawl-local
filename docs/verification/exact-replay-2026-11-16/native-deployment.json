@@ -1,0 +1,10 @@
+{
+  "built_image": "sha256:401e5208b522a1cf1afbe6d001078d8f9b6ee835da5f59e33249d2b3e4a5b015",
+  "running_image": "sha256:401e5208b522a1cf1afbe6d001078d8f9b6ee835da5f59e33249d2b3e4a5b015",
+  "native_architecture": "arm64",
+  "running": true,
+  "same_image": true,
+  "fixture_origin_disabled": true,
+  "raw_api_loopback_only": true,
+  "timestamp": "2026-11-16T09:23:34.028097+00:00"
+}
