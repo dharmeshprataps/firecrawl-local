@@ -1,0 +1,1037 @@
+{
+  "kind": "exact-original-local-load-replay",
+  "startedAt": "2026-11-16T08:54:49.938Z",
+  "ledgerSha256": "536f96390f80d99bcc3a6c67a90a5977f8b3b11d04033589dde8cfbd95e170c9",
+  "selectedHistoricalRun": "rerun",
+  "isolationAuthorization": "Root authorized one isolated24-call local replay after all functional lanes stopped.",
+  "notes": [
+    "Only the approved Dharmesh Firecrawl authenticated connector; no hosted calls, quota probes, retries, runtime changes or option substitutions.",
+    "Original decoded arguments and omissions preserved, including timeout45000, maxAge0 and omitted storeInCache.",
+    "Original wave barriers and phase order1/2/4 then4/2/1; URL order retained in both rounds.",
+    "Observed historical phase gaps are retained, including38.370s between rounds.",
+    "Content grading uses original literal anchors and targetHTTP status. This does not establish identical live page bytes or general capacity."
+  ],
+  "phases": [
+    {
+      "round": 1,
+      "concurrency": 1,
+      "delayBeforePhaseMs": 0,
+      "historicalElapsedMs": 62547,
+      "startedAt": "2026-11-16T08:54:49.938Z",
+      "finishedAt": "2026-11-16T08:55:18.448Z",
+      "elapsedMs": 28510,
+      "waves": [
+        {
+          "startedAt": "2026-11-16T08:54:49.938Z",
+          "elapsedMs": 8751,
+          "requests": 1
+        },
+        {
+          "startedAt": "2026-11-16T08:54:58.689Z",
+          "elapsedMs": 6910,
+          "requests": 1
+        },
+        {
+          "startedAt": "2026-11-16T08:55:05.599Z",
+          "elapsedMs": 6771,
+          "requests": 1
+        },
+        {
+          "startedAt": "2026-11-16T08:55:12.370Z",
+          "elapsedMs": 6078,
+          "requests": 1
+        }
+      ],
+      "responses": [
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c1_python",
+          "historicalAttemptId": "T177",
+          "historicalRequestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T08:54:49.938Z",
+          "elapsedMs": 8750,
+          "finishedAt": "2026-11-16T08:54:58.688Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 7635,
+          "anchorChecks": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c1_react",
+          "historicalAttemptId": "T178",
+          "historicalRequestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T08:54:58.689Z",
+          "elapsedMs": 6910,
+          "finishedAt": "2026-11-16T08:55:05.599Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 19751,
+          "anchorChecks": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c1_mdn",
+          "historicalAttemptId": "T179",
+          "historicalRequestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T08:55:05.599Z",
+          "elapsedMs": 6770,
+          "finishedAt": "2026-11-16T08:55:12.369Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 40152,
+          "anchorChecks": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c1_firecrawl_docs",
+          "historicalAttemptId": "T180",
+          "historicalRequestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T08:55:12.370Z",
+          "elapsedMs": 6078,
+          "finishedAt": "2026-11-16T08:55:18.448Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 15488,
+          "anchorChecks": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        }
+      ],
+      "success": true
+    },
+    {
+      "round": 1,
+      "concurrency": 2,
+      "delayBeforePhaseMs": 1,
+      "historicalElapsedMs": 26385,
+      "startedAt": "2026-11-16T08:55:18.451Z",
+      "finishedAt": "2026-11-16T08:55:42.169Z",
+      "elapsedMs": 23718,
+      "waves": [
+        {
+          "startedAt": "2026-11-16T08:55:18.451Z",
+          "elapsedMs": 11202,
+          "requests": 2
+        },
+        {
+          "startedAt": "2026-11-16T08:55:29.653Z",
+          "elapsedMs": 12516,
+          "requests": 2
+        }
+      ],
+      "responses": [
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c2_python",
+          "historicalAttemptId": "T181",
+          "historicalRequestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T08:55:18.451Z",
+          "elapsedMs": 6189,
+          "finishedAt": "2026-11-16T08:55:24.640Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 7635,
+          "anchorChecks": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c2_react",
+          "historicalAttemptId": "T182",
+          "historicalRequestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T08:55:18.451Z",
+          "elapsedMs": 11202,
+          "finishedAt": "2026-11-16T08:55:29.653Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 19791,
+          "anchorChecks": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c2_mdn",
+          "historicalAttemptId": "T184",
+          "historicalRequestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T08:55:29.653Z",
+          "elapsedMs": 5607,
+          "finishedAt": "2026-11-16T08:55:35.260Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 40152,
+          "anchorChecks": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c2_firecrawl_docs",
+          "historicalAttemptId": "T183",
+          "historicalRequestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T08:55:29.653Z",
+          "elapsedMs": 12516,
+          "finishedAt": "2026-11-16T08:55:42.169Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 15488,
+          "anchorChecks": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        }
+      ],
+      "success": true
+    },
+    {
+      "round": 1,
+      "concurrency": 4,
+      "delayBeforePhaseMs": 3,
+      "historicalElapsedMs": 29923,
+      "startedAt": "2026-11-16T08:55:42.175Z",
+      "finishedAt": "2026-11-16T08:56:04.518Z",
+      "elapsedMs": 22343,
+      "waves": [
+        {
+          "startedAt": "2026-11-16T08:55:42.175Z",
+          "elapsedMs": 22343,
+          "requests": 4
+        }
+      ],
+      "responses": [
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c4_python",
+          "historicalAttemptId": "T187",
+          "historicalRequestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T08:55:42.175Z",
+          "elapsedMs": 22343,
+          "finishedAt": "2026-11-16T08:56:04.518Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 7635,
+          "anchorChecks": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c4_react",
+          "historicalAttemptId": "T188",
+          "historicalRequestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T08:55:42.175Z",
+          "elapsedMs": 11478,
+          "finishedAt": "2026-11-16T08:55:53.653Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 19791,
+          "anchorChecks": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c4_mdn",
+          "historicalAttemptId": "T186",
+          "historicalRequestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T08:55:42.175Z",
+          "elapsedMs": 16506,
+          "finishedAt": "2026-11-16T08:55:58.681Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 40152,
+          "anchorChecks": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r1_c4_firecrawl_docs",
+          "historicalAttemptId": "T185",
+          "historicalRequestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T08:55:42.175Z",
+          "elapsedMs": 5910,
+          "finishedAt": "2026-11-16T08:55:48.085Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 15488,
+          "anchorChecks": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        }
+      ],
+      "success": true
+    },
+    {
+      "round": 2,
+      "concurrency": 4,
+      "delayBeforePhaseMs": 38370,
+      "historicalElapsedMs": 31760,
+      "startedAt": "2026-11-16T08:56:42.891Z",
+      "finishedAt": "2026-11-16T08:57:05.730Z",
+      "elapsedMs": 22839,
+      "waves": [
+        {
+          "startedAt": "2026-11-16T08:56:42.891Z",
+          "elapsedMs": 22839,
+          "requests": 4
+        }
+      ],
+      "responses": [
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c4_python",
+          "historicalAttemptId": "T191",
+          "historicalRequestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T08:56:42.891Z",
+          "elapsedMs": 22839,
+          "finishedAt": "2026-11-16T08:57:05.730Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 7635,
+          "anchorChecks": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c4_react",
+          "historicalAttemptId": "T192",
+          "historicalRequestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T08:56:42.892Z",
+          "elapsedMs": 17982,
+          "finishedAt": "2026-11-16T08:57:00.874Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 19751,
+          "anchorChecks": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c4_mdn",
+          "historicalAttemptId": "T190",
+          "historicalRequestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T08:56:42.892Z",
+          "elapsedMs": 6785,
+          "finishedAt": "2026-11-16T08:56:49.677Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 40152,
+          "anchorChecks": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c4_firecrawl_docs",
+          "historicalAttemptId": "T189",
+          "historicalRequestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T08:56:42.892Z",
+          "elapsedMs": 12121,
+          "finishedAt": "2026-11-16T08:56:55.013Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 15488,
+          "anchorChecks": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        }
+      ],
+      "success": true
+    },
+    {
+      "round": 2,
+      "concurrency": 2,
+      "delayBeforePhaseMs": 2,
+      "historicalElapsedMs": 29869,
+      "startedAt": "2026-11-16T08:57:05.735Z",
+      "finishedAt": "2026-11-16T08:57:28.272Z",
+      "elapsedMs": 22537,
+      "waves": [
+        {
+          "startedAt": "2026-11-16T08:57:05.735Z",
+          "elapsedMs": 11917,
+          "requests": 2
+        },
+        {
+          "startedAt": "2026-11-16T08:57:17.652Z",
+          "elapsedMs": 10620,
+          "requests": 2
+        }
+      ],
+      "responses": [
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c2_python",
+          "historicalAttemptId": "T193",
+          "historicalRequestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T08:57:05.735Z",
+          "elapsedMs": 11917,
+          "finishedAt": "2026-11-16T08:57:17.652Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 7635,
+          "anchorChecks": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c2_react",
+          "historicalAttemptId": "T194",
+          "historicalRequestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T08:57:05.735Z",
+          "elapsedMs": 6034,
+          "finishedAt": "2026-11-16T08:57:11.769Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 19751,
+          "anchorChecks": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c2_mdn",
+          "historicalAttemptId": "T196",
+          "historicalRequestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T08:57:17.652Z",
+          "elapsedMs": 4843,
+          "finishedAt": "2026-11-16T08:57:22.495Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 40152,
+          "anchorChecks": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c2_firecrawl_docs",
+          "historicalAttemptId": "T195",
+          "historicalRequestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T08:57:17.652Z",
+          "elapsedMs": 10620,
+          "finishedAt": "2026-11-16T08:57:28.272Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 15488,
+          "anchorChecks": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        }
+      ],
+      "success": true
+    },
+    {
+      "round": 2,
+      "concurrency": 1,
+      "delayBeforePhaseMs": 3,
+      "historicalElapsedMs": 29831,
+      "startedAt": "2026-11-16T08:57:28.278Z",
+      "finishedAt": "2026-11-16T08:57:49.957Z",
+      "elapsedMs": 21679,
+      "waves": [
+        {
+          "startedAt": "2026-11-16T08:57:28.278Z",
+          "elapsedMs": 4930,
+          "requests": 1
+        },
+        {
+          "startedAt": "2026-11-16T08:57:33.208Z",
+          "elapsedMs": 5639,
+          "requests": 1
+        },
+        {
+          "startedAt": "2026-11-16T08:57:38.847Z",
+          "elapsedMs": 5138,
+          "requests": 1
+        },
+        {
+          "startedAt": "2026-11-16T08:57:43.985Z",
+          "elapsedMs": 5972,
+          "requests": 1
+        }
+      ],
+      "responses": [
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c1_python",
+          "historicalAttemptId": "T197",
+          "historicalRequestId": "Q061",
+          "url": "https://docs.python.org/3/tutorial/appetite.html",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.python.org/3/tutorial/appetite.html"
+          },
+          "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+          "startedAt": "2026-11-16T08:57:28.278Z",
+          "elapsedMs": 4929,
+          "finishedAt": "2026-11-16T08:57:33.207Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 7635,
+          "anchorChecks": [
+            {
+              "anchor": "Whetting Your Appetite",
+              "present": true
+            },
+            {
+              "anchor": "Python",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c1_react",
+          "historicalAttemptId": "T198",
+          "historicalRequestId": "Q062",
+          "url": "https://react.dev/learn",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://react.dev/learn"
+          },
+          "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+          "startedAt": "2026-11-16T08:57:33.208Z",
+          "elapsedMs": 5639,
+          "finishedAt": "2026-11-16T08:57:38.847Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 19791,
+          "anchorChecks": [
+            {
+              "anchor": "Quick Start",
+              "present": true
+            },
+            {
+              "anchor": "components",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c1_mdn",
+          "historicalAttemptId": "T199",
+          "historicalRequestId": "Q063",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+          },
+          "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+          "startedAt": "2026-11-16T08:57:38.847Z",
+          "elapsedMs": 5137,
+          "finishedAt": "2026-11-16T08:57:43.984Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 40152,
+          "anchorChecks": [
+            {
+              "anchor": "Promise",
+              "present": true
+            },
+            {
+              "anchor": "fulfilled",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        },
+        {
+          "historicalRecordId": "rerun/local/load/local_r2_c1_firecrawl_docs",
+          "historicalAttemptId": "T200",
+          "historicalRequestId": "Q064",
+          "url": "https://docs.firecrawl.dev/contributing/self-host",
+          "arguments": {
+            "formats": [
+              "markdown"
+            ],
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 45000,
+            "url": "https://docs.firecrawl.dev/contributing/self-host"
+          },
+          "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+          "startedAt": "2026-11-16T08:57:43.985Z",
+          "elapsedMs": 5972,
+          "finishedAt": "2026-11-16T08:57:49.957Z",
+          "httpStatus": 200,
+          "isError": false,
+          "markdownCharacters": 15488,
+          "anchorChecks": [
+            {
+              "anchor": "Self",
+              "present": true
+            },
+            {
+              "anchor": "Docker",
+              "present": true
+            }
+          ],
+          "contentStatus": "checked",
+          "truncated": false,
+          "cacheState": "not_reported",
+          "success": true
+        }
+      ],
+      "success": true
+    }
+  ],
+  "launched": 24,
+  "finishedAt": "2026-11-16T08:57:49.958Z",
+  "success": true
+}

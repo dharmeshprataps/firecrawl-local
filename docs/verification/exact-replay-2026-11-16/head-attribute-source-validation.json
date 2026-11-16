@@ -1,0 +1,42 @@
+{
+  "scope": "Focused source regression validation, not live endpoint acceptance",
+  "runtime": "existing ARM64 firecrawl-api:test image",
+  "network": "none",
+  "resourceLimits": {
+    "memoryMiB": 1024,
+    "cpus": 0.75
+  },
+  "testsPassed": 7,
+  "testsFailed": 0,
+  "nativeComponents": [
+    "transformHtml",
+    "extractAttributes"
+  ],
+  "verified": [
+    "source head og:title and canonical lookup",
+    "cleaned html attributes retained",
+    "absolute body next href retained",
+    "filtered body nodes remain excluded",
+    "source head literal relative URL and entities preserved",
+    "head replacement has no duplicates",
+    "repeated lookup is idempotent",
+    "document.html/rawHtml/markdown not mutated",
+    "undefined/empty/whitespace rawHtml retain original lookup",
+    "existing missing-format/ordering behavior"
+  ],
+  "sourceFiles": [
+    "apps/api/src/scraper/scrapeURL/lib/attributeLookupHtml.ts",
+    "apps/api/src/scraper/scrapeURL/transformers/performAttributes.ts",
+    "apps/api/src/scraper/scrapeURL/transformers/performAttributes.local.test.ts"
+  ],
+  "pendingLiveAcceptance": {
+    "exactMcpRequests": [
+      "Q048",
+      "Q050"
+    ],
+    "argumentHashesPreservedIn": "firecrawl-exact-replay/nonfinancial-exact-audit.json",
+    "translatedApiSuite": "apps/api/src/__tests__/snips/v2/local-attributes.test.ts",
+    "explicitGate": "TEST_SUITE_SELF_HOSTED and LOCAL_ATTRIBUTE_ACCEPTANCE_URL=https://docs.python.org/3/tutorial/appetite.html"
+  },
+  "buildOrServicesChanged": false
+}

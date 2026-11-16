@@ -1,0 +1,1253 @@
+{
+  "kind": "exact-financial-after-validated-summary",
+  "validated_at": "2026-11-16T09:29:13.174345+00:00",
+  "source_ledger_sha256": "536f96390f80d99bcc3a6c67a90a5977f8b3b11d04033589dde8cfbd95e170c9",
+  "execution": "Approved Dharmesh Firecrawl; original10 decoded payloads unchanged, serial single pass, no hosted calls/retries, plus Q009 fresh control.",
+  "source_control": {
+    "request_id": "Q009",
+    "elapsed_ms": 8095,
+    "target_http_status": 200,
+    "markdown_characters": 38691,
+    "markdown_sha256": "87873147ebc733f46eda1ce6d23176fd98b80445a87b54d2f4193b5a83a1972c",
+    "response_artifact_sha256": "e821fadea0935e0aabef2b0aa34471e6b13a4cc2c9eb5b0ac0f42b7be6d147c0"
+  },
+  "financial_requests_replayed": 10,
+  "answers_verified": 9,
+  "expected_typed_refusals": 1,
+  "unexpected_failures": 0,
+  "notes": [
+    "Answers were checked against row/column values in newly captured public-source Markdown, not independently audited company filings.",
+    "JSON-only Q056/Q060 use the current Q009 source control; other answers use their own response Markdown.",
+    "Auditor-fee null evidence is limited to inspected rows of the selected quarterly table, not absence everywhere on the page.",
+    "Q082 exposes typed backend LOCAL_EXTRACTION_GROUNDING_FAILED while the official MCP wrapper retains outer INVALID_ARGUMENT.",
+    "Timings are recorded for traceability; another functional lane was permitted and this is not a load-speed comparison.",
+    "Full decoded responses remain only under gitignored private/; this summary contains bounded answers/evidence/hashes."
+  ],
+  "results": [
+    {
+      "request_id": "Q056",
+      "arguments_sha256_canonical": "964f8d4a6c614da05789aa0fdf56beb608283f40c386fed4c611134cdd2a03de",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 6388,
+      "is_error": false,
+      "response_artifact_sha256": "3ef95da1a1690f43696de64fc3327e4797ccc3627db986b185c7d3cc958b221a",
+      "answer": {
+        "quarters": [
+          {
+            "period": "Sep 2026",
+            "sales_inr_crore": 21794,
+            "net_profit_inr_crore": 411
+          },
+          {
+            "period": "Jun 2026",
+            "sales_inr_crore": 15548,
+            "net_profit_inr_crore": 718
+          }
+        ],
+        "latest_quarter_auditor_fee_inr_crore": null
+      },
+      "outcome": "answer_matches_current_source_cells",
+      "source_markdown_sha256": "87873147ebc733f46eda1ce6d23176fd98b80445a87b54d2f4193b5a83a1972c",
+      "source_kind": "Q009_current_control",
+      "source_facts": [
+        {
+          "period": "Sep 2026",
+          "sales_inr_crore": 21794,
+          "net_profit_inr_crore": 411,
+          "column": 13
+        },
+        {
+          "period": "Jun 2026",
+          "sales_inr_crore": 15548,
+          "net_profit_inr_crore": 718,
+          "column": 12
+        }
+      ],
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-and-absence-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 1,
+        "fields": [
+          {
+            "path": "quarters.0.period",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "quarters.0.sales_inr_crore",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 21794,
+            "sourceValue": 21794,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.0.net_profit_inr_crore",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 411,
+            "sourceValue": 411,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.period",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "quarters.1.sales_inr_crore",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 15548,
+            "sourceValue": 15548,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.net_profit_inr_crore",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 718,
+            "sourceValue": 718,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "latest_quarter_auditor_fee_inr_crore",
+            "period": "Sep 2026",
+            "row": "[row absent]",
+            "column": 13,
+            "raw": "",
+            "value": null,
+            "sourceValue": null,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore",
+            "absence": {
+              "status": "row-not-present",
+              "scope": "selected-quarter-table",
+              "metric": "auditor-fee",
+              "tableIndex": 1,
+              "column": 13,
+              "inspectedRowLabels": [
+                "Sales +",
+                "YoY Sales growth",
+                "Expenses +",
+                "Operating Profit",
+                "OPM %",
+                "Other Income +",
+                "Interest",
+                "Depreciation",
+                "Profit before tax",
+                "Tax %",
+                "Net Profit +",
+                "EPS in Rs",
+                "Raw PDF"
+              ]
+            }
+          }
+        ],
+        "inputTruncated": false
+      }
+    },
+    {
+      "request_id": "Q060",
+      "arguments_sha256_canonical": "697681e36167c6651f40ff3b3e442296152dabbc46c041462596656564a2f7ea",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 6826,
+      "is_error": false,
+      "response_artifact_sha256": "9f03688ab343cf9e36e63c3890f44a3d67794c59a4afcc3fb62f06c3f947f7cd",
+      "answer": {
+        "quarters": [
+          {
+            "period": "Sep 2026",
+            "sales_inr_crore": 21794,
+            "net_profit_inr_crore": 411
+          },
+          {
+            "period": "Jun 2026",
+            "sales_inr_crore": 15548,
+            "net_profit_inr_crore": 718
+          }
+        ],
+        "latest_quarter_auditor_fee_inr_crore": null
+      },
+      "outcome": "answer_matches_current_source_cells",
+      "source_markdown_sha256": "87873147ebc733f46eda1ce6d23176fd98b80445a87b54d2f4193b5a83a1972c",
+      "source_kind": "Q009_current_control",
+      "source_facts": [
+        {
+          "period": "Sep 2026",
+          "sales_inr_crore": 21794,
+          "net_profit_inr_crore": 411,
+          "column": 13
+        },
+        {
+          "period": "Jun 2026",
+          "sales_inr_crore": 15548,
+          "net_profit_inr_crore": 718,
+          "column": 12
+        }
+      ],
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-and-absence-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 0,
+        "fields": [
+          {
+            "path": "quarters.0.period",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "quarters.0.sales_inr_crore",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 21794,
+            "sourceValue": 21794,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.0.net_profit_inr_crore",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 411,
+            "sourceValue": 411,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.period",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "quarters.1.sales_inr_crore",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 15548,
+            "sourceValue": 15548,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.net_profit_inr_crore",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 718,
+            "sourceValue": 718,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "latest_quarter_auditor_fee_inr_crore",
+            "period": "Sep 2026",
+            "row": "[row absent]",
+            "column": 13,
+            "raw": "",
+            "value": null,
+            "sourceValue": null,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore",
+            "absence": {
+              "status": "row-not-present",
+              "scope": "selected-quarter-table",
+              "metric": "auditor-fee",
+              "tableIndex": 0,
+              "column": 13,
+              "inspectedRowLabels": [
+                "Sales +",
+                "YoY Sales growth",
+                "Expenses +",
+                "Operating Profit",
+                "OPM %",
+                "Other Income +",
+                "Interest",
+                "Depreciation",
+                "Profit before tax",
+                "Tax %",
+                "Net Profit +",
+                "EPS in Rs",
+                "Raw PDF"
+              ]
+            }
+          }
+        ],
+        "inputTruncated": false
+      }
+    },
+    {
+      "request_id": "Q078",
+      "arguments_sha256_canonical": "6a5759664ea6a9cc145332e8f38545c89716ddc246373c718ad318691e29761f",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 6704,
+      "is_error": false,
+      "response_artifact_sha256": "fe824017b6cfbab35aaeef00537dfc5f08f79bf824e1ef773e86d131e70fc1c6",
+      "answer": {
+        "quarters": [
+          {
+            "period": "Sep 2026",
+            "sales_inr_crore": 21794,
+            "net_profit_inr_crore": 411
+          },
+          {
+            "period": "Jun 2026",
+            "sales_inr_crore": 15548,
+            "net_profit_inr_crore": 718
+          }
+        ],
+        "latest_quarter_auditor_fee_inr_crore": null
+      },
+      "outcome": "answer_matches_current_source_cells",
+      "source_markdown_sha256": "da7fcc2f62f210d4d55f1126c17ab0ff2dc24e02da37908d2ce0ac017c2c9ef2",
+      "source_kind": "same_response_markdown",
+      "source_facts": [
+        {
+          "period": "Sep 2026",
+          "sales_inr_crore": 21794,
+          "net_profit_inr_crore": 411,
+          "column": 13
+        },
+        {
+          "period": "Jun 2026",
+          "sales_inr_crore": 15548,
+          "net_profit_inr_crore": 718,
+          "column": 12
+        }
+      ],
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-and-absence-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 1,
+        "fields": [
+          {
+            "path": "quarters.0.period",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "quarters.0.sales_inr_crore",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 21794,
+            "sourceValue": 21794,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.0.net_profit_inr_crore",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 411,
+            "sourceValue": 411,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.period",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "quarters.1.sales_inr_crore",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 15548,
+            "sourceValue": 15548,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.net_profit_inr_crore",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 718,
+            "sourceValue": 718,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "latest_quarter_auditor_fee_inr_crore",
+            "period": "Sep 2026",
+            "row": "[row absent]",
+            "column": 13,
+            "raw": "",
+            "value": null,
+            "sourceValue": null,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore",
+            "absence": {
+              "status": "row-not-present",
+              "scope": "selected-quarter-table",
+              "metric": "auditor-fee",
+              "tableIndex": 1,
+              "column": 13,
+              "inspectedRowLabels": [
+                "Sales +",
+                "YoY Sales growth",
+                "Expenses +",
+                "Operating Profit",
+                "OPM %",
+                "Other Income +",
+                "Interest",
+                "Depreciation",
+                "Profit before tax",
+                "Tax %",
+                "Net Profit +",
+                "EPS in Rs",
+                "Raw PDF"
+              ]
+            }
+          }
+        ],
+        "inputTruncated": false
+      }
+    },
+    {
+      "request_id": "Q079",
+      "arguments_sha256_canonical": "824a02c97b95b260b77cc37bdb3de3010cc0eb47a7e1d30eee299d5780c964ed",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 5774,
+      "is_error": false,
+      "response_artifact_sha256": "6b1bd3982b599a4e763968bb091d99443180b38f32bc30979d222a10503870db",
+      "answer": {
+        "quarters": [
+          {
+            "period": "Sep 2026",
+            "sales_inr_crore": 21794,
+            "net_profit_inr_crore": 411
+          },
+          {
+            "period": "Jun 2026",
+            "sales_inr_crore": 15548,
+            "net_profit_inr_crore": 718
+          }
+        ],
+        "latest_quarter_auditor_fee_inr_crore": null
+      },
+      "outcome": "answer_matches_current_source_cells",
+      "source_markdown_sha256": "c2a72c0a722dc177b0575316f950c87598d461fa2817f2215593a58be5adb73b",
+      "source_kind": "same_response_markdown",
+      "source_facts": [
+        {
+          "period": "Sep 2026",
+          "sales_inr_crore": 21794,
+          "net_profit_inr_crore": 411,
+          "column": 13
+        },
+        {
+          "period": "Jun 2026",
+          "sales_inr_crore": 15548,
+          "net_profit_inr_crore": 718,
+          "column": 12
+        }
+      ],
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-and-absence-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 0,
+        "fields": [
+          {
+            "path": "quarters.0.period",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "quarters.0.sales_inr_crore",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 21794,
+            "sourceValue": 21794,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.0.net_profit_inr_crore",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 411,
+            "sourceValue": 411,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.period",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "quarters.1.sales_inr_crore",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 15548,
+            "sourceValue": 15548,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.net_profit_inr_crore",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 718,
+            "sourceValue": 718,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "latest_quarter_auditor_fee_inr_crore",
+            "period": "Sep 2026",
+            "row": "[row absent]",
+            "column": 13,
+            "raw": "",
+            "value": null,
+            "sourceValue": null,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore",
+            "absence": {
+              "status": "row-not-present",
+              "scope": "selected-quarter-table",
+              "metric": "auditor-fee",
+              "tableIndex": 0,
+              "column": 13,
+              "inspectedRowLabels": [
+                "Sales +",
+                "YoY Sales growth",
+                "Expenses +",
+                "Operating Profit",
+                "OPM %",
+                "Other Income +",
+                "Interest",
+                "Depreciation",
+                "Profit before tax",
+                "Tax %",
+                "Net Profit +",
+                "EPS in Rs",
+                "Raw PDF"
+              ]
+            }
+          }
+        ],
+        "inputTruncated": false
+      }
+    },
+    {
+      "request_id": "Q080",
+      "arguments_sha256_canonical": "63914720e439a2f7be1f4cc24b927ba759dec51fea8e27624bcdd3e110ffcfbd",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 6256,
+      "is_error": false,
+      "response_artifact_sha256": "11197f1dbdfe37fcc4d14a93c6bf0c1d9790fdeeca028a3f7fd439fb8ef64082",
+      "answer": {
+        "quarters": [
+          {
+            "period": "Sep 2026",
+            "sales_inr_crore": 73188,
+            "net_profit_inr_crore": 13934
+          },
+          {
+            "period": "Jun 2026",
+            "sales_inr_crore": 72275,
+            "net_profit_inr_crore": 13420
+          }
+        ],
+        "latest_quarter_auditor_fee_inr_crore": null
+      },
+      "outcome": "answer_matches_current_source_cells",
+      "source_markdown_sha256": "f37588c5f8da44d0f919414966c83a5bcc8dc920a0f023b9410c7cf337d43f21",
+      "source_kind": "same_response_markdown",
+      "source_facts": [
+        {
+          "period": "Sep 2026",
+          "sales_inr_crore": 73188,
+          "net_profit_inr_crore": 13934,
+          "column": 13
+        },
+        {
+          "period": "Jun 2026",
+          "sales_inr_crore": 72275,
+          "net_profit_inr_crore": 13420,
+          "column": 12
+        }
+      ],
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-and-absence-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 1,
+        "fields": [
+          {
+            "path": "quarters.0.period",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "quarters.0.sales_inr_crore",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "73,188",
+            "value": 73188,
+            "sourceValue": 73188,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.0.net_profit_inr_crore",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "13,934",
+            "value": 13934,
+            "sourceValue": 13934,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.period",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "quarters.1.sales_inr_crore",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "72,275",
+            "value": 72275,
+            "sourceValue": 72275,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.net_profit_inr_crore",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "13,420",
+            "value": 13420,
+            "sourceValue": 13420,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "latest_quarter_auditor_fee_inr_crore",
+            "period": "Sep 2026",
+            "row": "[row absent]",
+            "column": 13,
+            "raw": "",
+            "value": null,
+            "sourceValue": null,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore",
+            "absence": {
+              "status": "row-not-present",
+              "scope": "selected-quarter-table",
+              "metric": "auditor-fee",
+              "tableIndex": 1,
+              "column": 13,
+              "inspectedRowLabels": [
+                "Sales +",
+                "YoY Sales growth",
+                "Expenses +",
+                "Operating Profit",
+                "OPM %",
+                "Other Income +",
+                "Interest",
+                "Depreciation",
+                "Profit before tax",
+                "Tax %",
+                "Net Profit +",
+                "EPS in Rs",
+                "Raw PDF"
+              ]
+            }
+          }
+        ],
+        "inputTruncated": false
+      }
+    },
+    {
+      "request_id": "Q081",
+      "arguments_sha256_canonical": "8dc63c0975c893d86acec5322a09f95423688794b15cb4b45e0a3f8a7cb306cc",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 6295,
+      "is_error": false,
+      "response_artifact_sha256": "81616e450beb443b97b608e4458c0ee885709935cd82d170fb4774c086e121a5",
+      "answer": {
+        "rows": [
+          {
+            "profit_after_tax_crore": 411,
+            "label": "Sep 2026",
+            "turnover_crore": 21794
+          },
+          {
+            "profit_after_tax_crore": 718,
+            "label": "Jun 2026",
+            "turnover_crore": 15548
+          }
+        ]
+      },
+      "outcome": "answer_matches_current_source_cells",
+      "source_markdown_sha256": "da7fcc2f62f210d4d55f1126c17ab0ff2dc24e02da37908d2ce0ac017c2c9ef2",
+      "source_kind": "same_response_markdown",
+      "source_facts": [
+        {
+          "period": "Sep 2026",
+          "sales_inr_crore": 21794,
+          "net_profit_inr_crore": 411,
+          "column": 13
+        },
+        {
+          "period": "Jun 2026",
+          "sales_inr_crore": 15548,
+          "net_profit_inr_crore": 718,
+          "column": 12
+        }
+      ],
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 1,
+        "fields": [
+          {
+            "path": "rows.0.profit_after_tax_crore",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 411,
+            "sourceValue": 411,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "rows.0.label",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "rows.0.turnover_crore",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 21794,
+            "sourceValue": 21794,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "rows.1.profit_after_tax_crore",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 718,
+            "sourceValue": 718,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "rows.1.label",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "rows.1.turnover_crore",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 15548,
+            "sourceValue": 15548,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          }
+        ],
+        "inputTruncated": false
+      }
+    },
+    {
+      "request_id": "Q082",
+      "arguments_sha256_canonical": "a972b9fdea131ab1c70eb70042635cd0d6c5573f99113456b32156aaa23039f3",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 6713,
+      "is_error": true,
+      "response_artifact_sha256": "005e97d0dc3f666bab11769d4972970abe4af98da92fb848d190a710f631d100",
+      "answer": null,
+      "outcome": "expected_typed_refusal",
+      "error": {
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "status": 500,
+        "message": "Financial field latest_quarter_energy_cost_inr_crore has no supported source row binding in the selected quarter table"
+      },
+      "outer_error_code": "INVALID_ARGUMENT"
+    },
+    {
+      "request_id": "Q083",
+      "arguments_sha256_canonical": "b575b425d93c4e0b8659d22d9211b33941f60a4188d67a34395400c66971ec53",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 6284,
+      "is_error": false,
+      "response_artifact_sha256": "6627cef7cbded39ad016478ecda80566c4b70960fbcb9669a727483355124a7c",
+      "answer": {
+        "quarters": [
+          {
+            "period": "Sep 2026",
+            "sales_inr": 217940000000,
+            "net_profit_inr": 4110000000
+          },
+          {
+            "period": "Jun 2026",
+            "sales_inr": 155480000000,
+            "net_profit_inr": 7180000000
+          }
+        ]
+      },
+      "outcome": "answer_matches_current_source_cells",
+      "source_markdown_sha256": "da7fcc2f62f210d4d55f1126c17ab0ff2dc24e02da37908d2ce0ac017c2c9ef2",
+      "source_kind": "same_response_markdown",
+      "source_facts": [
+        {
+          "period": "Sep 2026",
+          "sales_inr_crore": 21794,
+          "net_profit_inr_crore": 411,
+          "column": 13
+        },
+        {
+          "period": "Jun 2026",
+          "sales_inr_crore": 15548,
+          "net_profit_inr_crore": 718,
+          "column": 12
+        }
+      ],
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-and-unit-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 1,
+        "fields": [
+          {
+            "path": "quarters.0.period",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "quarters.0.sales_inr",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 217940000000,
+            "sourceValue": 21794,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_rupee",
+            "conversion": {
+              "operation": "multiply",
+              "factor": 10000000,
+              "exact": true
+            }
+          },
+          {
+            "path": "quarters.0.net_profit_inr",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 4110000000,
+            "sourceValue": 411,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_rupee",
+            "conversion": {
+              "operation": "multiply",
+              "factor": 10000000,
+              "exact": true
+            }
+          },
+          {
+            "path": "quarters.1.period",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "quarters.1.sales_inr",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 155480000000,
+            "sourceValue": 15548,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_rupee",
+            "conversion": {
+              "operation": "multiply",
+              "factor": 10000000,
+              "exact": true
+            }
+          },
+          {
+            "path": "quarters.1.net_profit_inr",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 7180000000,
+            "sourceValue": 718,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_rupee",
+            "conversion": {
+              "operation": "multiply",
+              "factor": 10000000,
+              "exact": true
+            }
+          }
+        ],
+        "inputTruncated": false
+      }
+    },
+    {
+      "request_id": "Q084",
+      "arguments_sha256_canonical": "ae9e1096695d795c63329747b8596a67147654538fbbb50f5d4300c4abccf90e",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 6104,
+      "is_error": false,
+      "response_artifact_sha256": "eb4c2b44c96de71537c1d70176d79c82da7297ab2e0a574a244a3953b0891eb5",
+      "answer": {
+        "quarters": [
+          {
+            "period": "Sep 2026",
+            "sales_inr": 217940000000,
+            "net_profit_inr": 4110000000
+          },
+          {
+            "period": "Jun 2026",
+            "sales_inr": 155480000000,
+            "net_profit_inr": 7180000000
+          }
+        ]
+      },
+      "outcome": "answer_matches_current_source_cells",
+      "source_markdown_sha256": "da7fcc2f62f210d4d55f1126c17ab0ff2dc24e02da37908d2ce0ac017c2c9ef2",
+      "source_kind": "same_response_markdown",
+      "source_facts": [
+        {
+          "period": "Sep 2026",
+          "sales_inr_crore": 21794,
+          "net_profit_inr_crore": 411,
+          "column": 13
+        },
+        {
+          "period": "Jun 2026",
+          "sales_inr_crore": 15548,
+          "net_profit_inr_crore": 718,
+          "column": 12
+        }
+      ],
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-and-unit-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 1,
+        "fields": [
+          {
+            "path": "quarters.0.period",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "quarters.0.sales_inr",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 217940000000,
+            "sourceValue": 21794,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_rupee",
+            "conversion": {
+              "operation": "multiply",
+              "factor": 10000000,
+              "exact": true
+            }
+          },
+          {
+            "path": "quarters.0.net_profit_inr",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 4110000000,
+            "sourceValue": 411,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_rupee",
+            "conversion": {
+              "operation": "multiply",
+              "factor": 10000000,
+              "exact": true
+            }
+          },
+          {
+            "path": "quarters.1.period",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "quarters.1.sales_inr",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 155480000000,
+            "sourceValue": 15548,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_rupee",
+            "conversion": {
+              "operation": "multiply",
+              "factor": 10000000,
+              "exact": true
+            }
+          },
+          {
+            "path": "quarters.1.net_profit_inr",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 7180000000,
+            "sourceValue": 718,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_rupee",
+            "conversion": {
+              "operation": "multiply",
+              "factor": 10000000,
+              "exact": true
+            }
+          }
+        ],
+        "inputTruncated": false
+      }
+    },
+    {
+      "request_id": "Q085",
+      "arguments_sha256_canonical": "a9d8bd3473e6be2ddce93d5462c8bdc3d3013e34d367da113c7da96c22544134",
+      "argument_hash_matches_ledger": true,
+      "elapsed_ms": 5711,
+      "is_error": false,
+      "response_artifact_sha256": "c3c722808f2b5ecffd92ee1dfe65dd06b6ba471b7dc0ff1e7d58e6cb1781a926",
+      "answer": {
+        "quarters": [
+          {
+            "period": "Sep 2026",
+            "sales_inr_crore": 21794,
+            "net_profit_inr_crore": 411
+          },
+          {
+            "period": "Jun 2026",
+            "sales_inr_crore": 15548,
+            "net_profit_inr_crore": 718
+          }
+        ]
+      },
+      "outcome": "answer_matches_current_source_cells",
+      "source_markdown_sha256": "da7fcc2f62f210d4d55f1126c17ab0ff2dc24e02da37908d2ce0ac017c2c9ef2",
+      "source_kind": "same_response_markdown",
+      "source_facts": [
+        {
+          "period": "Sep 2026",
+          "sales_inr_crore": 21794,
+          "net_profit_inr_crore": 411,
+          "column": 13
+        },
+        {
+          "period": "Jun 2026",
+          "sales_inr_crore": 15548,
+          "net_profit_inr_crore": 718,
+          "column": 12
+        }
+      ],
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 1,
+        "fields": [
+          {
+            "path": "quarters.0.period",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "quarters.0.sales_inr_crore",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 21794,
+            "sourceValue": 21794,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.0.net_profit_inr_crore",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 411,
+            "sourceValue": 411,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.period",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "quarters.1.sales_inr_crore",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 15548,
+            "sourceValue": 15548,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          },
+          {
+            "path": "quarters.1.net_profit_inr_crore",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 718,
+            "sourceValue": 718,
+            "sourceUnit": "INR_crore",
+            "outputUnit": "INR_crore"
+          }
+        ],
+        "inputTruncated": false
+      }
+    }
+  ]
+}

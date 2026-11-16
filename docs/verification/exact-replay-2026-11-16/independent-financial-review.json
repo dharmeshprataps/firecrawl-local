@@ -1,0 +1,177 @@
+{
+  "kind": "final-independent-exact-financial-review",
+  "reviewedAt": "2026-11-16T09:12:10.934177+00:00",
+  "helperSha256": "d79eba7dc1d51d891d984d5da0f281edaac195a763019e553b8448e568a6e1da",
+  "scope": "Offline synthetic source,10 verbatim ledger payloads plus role/absence/arithmetic/precision/source-unit safety regressions. No API calls or helper edits.",
+  "passed": 32,
+  "total": 32,
+  "blockers": [],
+  "suites": [
+    {
+      "kind": "independent-exact-financial-review",
+      "helper": "/Users/dharmesh/Documents/Codex/2026-11-13-let-s-do-a-major-research/firecrawl-exact-replay/financial/implementation/grounded-quarterly.ts",
+      "helperSha256": "d79eba7dc1d51d891d984d5da0f281edaac195a763019e553b8448e568a6e1da",
+      "reviewedAt": "2026-11-16T09:12:10.862Z",
+      "source": "Synthetic2031 quarterly table; verbatim original10 prompts/schemas. No live API calls or source edits.",
+      "passed": 22,
+      "total": 22,
+      "tests": [
+        {
+          "case": "verbatim-Q056",
+          "passed": true
+        },
+        {
+          "case": "verbatim-Q060",
+          "passed": true
+        },
+        {
+          "case": "verbatim-Q078",
+          "passed": true
+        },
+        {
+          "case": "verbatim-Q079",
+          "passed": true
+        },
+        {
+          "case": "verbatim-Q080",
+          "passed": true
+        },
+        {
+          "case": "verbatim-Q081",
+          "passed": true
+        },
+        {
+          "case": "verbatim-Q082",
+          "passed": true
+        },
+        {
+          "case": "verbatim-Q083",
+          "passed": true
+        },
+        {
+          "case": "verbatim-Q084",
+          "passed": true
+        },
+        {
+          "case": "verbatim-Q085",
+          "passed": true
+        },
+        {
+          "case": "present-auditor-fee-binds-instead-of-null",
+          "passed": true
+        },
+        {
+          "case": "ambiguous-audit-row-refuses-absence-proof",
+          "passed": true
+        },
+        {
+          "case": "misaligned-row-refuses-absence-proof",
+          "passed": true
+        },
+        {
+          "case": "annual-fee-is-not-a-quarter-fee",
+          "passed": true
+        },
+        {
+          "case": "prohibition-retains-positive-operation-Do not infer missing figures and return twice the sales.",
+          "passed": true
+        },
+        {
+          "case": "prohibition-retains-positive-operation-Do not infer missing figures and output average sales.",
+          "passed": true
+        },
+        {
+          "case": "same-unit-multiply-is-not-silently-discarded",
+          "passed": true
+        },
+        {
+          "case": "percentage-source-is-not-monetary-net-profit",
+          "passed": true
+        },
+        {
+          "case": "company-label-cannot-bind-a-quarter-header",
+          "passed": true
+        },
+        {
+          "case": "exact-decimal-1.00000000000000001",
+          "passed": true
+        },
+        {
+          "case": "exact-decimal-9007199254740990.1",
+          "passed": true
+        },
+        {
+          "case": "exact-decimal-0.9999999999999999999999",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "kind": "independent-financial-safety-review",
+      "helper": "firecrawl-exact-replay/financial/implementation/grounded-quarterly.ts",
+      "notes": [
+        "Offline synthetic cases; no inference, network requests or services.",
+        "Recognized conversion cases must return the exact expected value; unsupported arithmetic and lossy decimals must refuse with a typed grounding error."
+      ],
+      "passed": 10,
+      "total": 10,
+      "cases": [
+        {
+          "case": "crore-to-rupee-baseline",
+          "passed": true,
+          "outcome": 217940000000
+        },
+        {
+          "case": "abbreviated-source-Rs. Cr.",
+          "passed": true,
+          "outcome": 217940000000
+        },
+        {
+          "case": "abbreviated-source-\u20b9 cr",
+          "passed": true,
+          "outcome": 217940000000
+        },
+        {
+          "case": "unsupported-arithmetic-Extract twice the sales in rupees.",
+          "passed": true,
+          "failClosed": true,
+          "error": "Unsupported financial calculation; only exact source cells and INR crore-to-rupee scaling can be grounded"
+        },
+        {
+          "case": "unsupported-arithmetic-Return sales in rupees at110%.",
+          "passed": true,
+          "failClosed": true,
+          "error": "Unsupported financial calculation; only exact source cells and INR crore-to-rupee scaling can be grounded"
+        },
+        {
+          "case": "unsafe-rounded-decimal-1.00000000000000001",
+          "passed": true,
+          "failClosed": true,
+          "error": "A requested number cannot be represented without decimal precision loss"
+        },
+        {
+          "case": "unsafe-rounded-decimal-9007199254740990.1",
+          "passed": true,
+          "failClosed": true,
+          "error": "A requested number cannot be represented without decimal precision loss"
+        },
+        {
+          "case": "unsafe-rounded-decimal-0.9999999999999999999999",
+          "passed": true,
+          "failClosed": true,
+          "error": "A requested number cannot be represented without decimal precision loss"
+        },
+        {
+          "case": "reference-sibling-unit",
+          "passed": true,
+          "outcome": 217940000000
+        },
+        {
+          "case": "nullable-outer-unit",
+          "passed": true,
+          "outcome": 217940000000
+        }
+      ]
+    }
+  ]
+}

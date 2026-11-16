@@ -29,6 +29,7 @@ with tempfile.TemporaryDirectory() as folder:
   names=set(f.getnames())
   assert {"compose.override.yaml","local-ops/firecrawl-local","local-ops/backup-overlay.py","local-plugin/bin/firecrawl-mcp","apps/api/src/scraper/scrapeURL/engines/utils/localFixture.ts","INSTALLATION_REPORT.md","local-remote/gateway.mjs","local-remote/auth.mjs","local-ops/remote/tunnel-route.py"}<=names
   assert all(not ({".git",".local-state","backups","node_modules"}.intersection(Path(p).parts)) and p!=".env.local" and Path(p).parts[:2]!=("local-bench","var") for p in names)
+subprocess.run(["python3","-m","unittest","discover","-s",str(r/"local-bench/exact-report"),"-v"],check=True)
 subprocess.run(["python3","-m","unittest","discover","-s",str(r/"local-plugin/tests"),"-v"],check=True)
 subprocess.run(["python3","-m","unittest","discover","-s",str(r/"local-ops/remote/tests"),"-v"],check=True)
 subprocess.run(["node","--test",str(r/"local-remote/auth.test.mjs"),*[str(p) for p in sorted((r/"local-remote/tests").glob("*.test.mjs"))]],check=True)

@@ -1,0 +1,134 @@
+{
+  "kind": "historical-local-load-outlier-analysis",
+  "ledgerSha256": "536f96390f80d99bcc3a6c67a90a5977f8b3b11d04033589dde8cfbd95e170c9",
+  "recordId": "rerun/local/load/local_r1_c1_firecrawl_docs",
+  "requestId": "Q064",
+  "attemptId": "T180",
+  "url": "https://docs.firecrawl.dev/contributing/self-host",
+  "originalArguments": {
+    "formats": [
+      "markdown"
+    ],
+    "onlyMainContent": true,
+    "maxAge": 0,
+    "timeout": 45000,
+    "url": "https://docs.firecrawl.dev/contributing/self-host"
+  },
+  "jobId": null,
+  "jobIdStatus": "Not recorded in supplied ledger or timing/dispatch logs; no job identifier reconstructed.",
+  "client": {
+    "startedAt": "2026-11-16T06:41:40.167Z",
+    "elapsedMs": 36820,
+    "targetHttpStatus": 200,
+    "anchors": [
+      {
+        "anchor": "Self",
+        "present": true
+      },
+      {
+        "anchor": "Docker",
+        "present": true
+      }
+    ]
+  },
+  "gateway": {
+    "receivedAt": "2026-11-16T06:41:46.554Z",
+    "tool": "firecrawl_scrape",
+    "isError": false,
+    "queueMs": 0,
+    "bridgeMs": 30299,
+    "totalMs": 30300,
+    "proxyQueueMs": 0,
+    "proxyServiceMs": 30296,
+    "activeCalls": 1
+  },
+  "decompositionMs": {
+    "beforeGatewayArrival": 6387,
+    "gatewayTotal": 30300,
+    "afterGatewayCompletion": 133,
+    "proxyService": 30296,
+    "gatewayQueue": 0,
+    "proxyQueue": 0
+  },
+  "localApiDispatches": [
+    {
+      "time": "2026-11-16T06:41:46.582Z",
+      "transport": "node-http",
+      "url": "http://127.0.0.1:3012/v2/scrape"
+    }
+  ],
+  "retainedCurrentApiLogCheck": {
+    "kind": "outlier-retained-current-container-log-check",
+    "requestedIntervalUTC": [
+      "2026-11-16T06:41:35Z",
+      "2026-11-16T06:42:20Z"
+    ],
+    "currentContainerStartedAt": "2026-11-16T08:20:32.821781881Z",
+    "logDriver": "json-file",
+    "linesInRequestedInterval": 0,
+    "rawLogsPersisted": false,
+    "rawLogsPrinted": false
+  },
+  "retainedApiContainerCheck": {
+    "matchingApiContainersRetained": 1,
+    "startedAtUTC": [
+      "2026-11-16T08:20:32.821781881Z"
+    ],
+    "hasContainerStartedBeforeOutlier": false
+  },
+  "retainedSideLogCheck": {
+    "kind": "outlier-retained-side-log-check",
+    "intervalUTC": [
+      "2026-11-16T06:41:35Z",
+      "2026-11-16T06:42:20Z"
+    ],
+    "files": [
+      {
+        "source": ".local-state/mcp/stderr.log",
+        "bytes": 2040,
+        "windowLines": 0,
+        "targetWindowLines": 0,
+        "safeJobIdentifiers": []
+      },
+      {
+        "source": ".local-state/remote-gateway/gateway.err.log",
+        "bytes": 490,
+        "windowLines": 0,
+        "targetWindowLines": 0,
+        "safeJobIdentifiers": []
+      },
+      {
+        "source": ".local-state/remote-gateway/gateway.out.log",
+        "bytes": 0,
+        "windowLines": 0,
+        "targetWindowLines": 0,
+        "safeJobIdentifiers": []
+      },
+      {
+        "source": "local-bench/var/com.localcrawler.stack.err.log",
+        "bytes": 585,
+        "windowLines": 0,
+        "targetWindowLines": 0,
+        "safeJobIdentifiers": []
+      },
+      {
+        "source": "local-bench/var/com.localcrawler.stack.out.log",
+        "bytes": 379,
+        "windowLines": 0,
+        "targetWindowLines": 0,
+        "safeJobIdentifiers": []
+      }
+    ],
+    "rawLogsPrinted": false,
+    "rawLogsPersisted": false
+  },
+  "internalStage": {
+    "apiWorkerQueue": "unknown; not instrumented in retained records",
+    "sourceFetch": "unknown",
+    "internalRetry": "unknown",
+    "browserDelay": "unknown",
+    "errorCode": null
+  },
+  "conclusion": "The36.820s result includes30.296s inside local MCP/API service, plus6.387s before Mac gateway arrival and0.133s after its completion. Gateway and proxy queue waits are0ms. Exactlyone API request was dispatched, so there is no evidence of repeated MCP-to-API HTTP attempts; internal API queue/fetch/retry/browser phases remain unobserved. This outlier must not be attributed wholly upstream. No retained job/engine logs support a more specific cause.",
+  "scope": "Read-only historical evidence. No new API requests, source changes, retries or log secrets printed/persisted."
+}

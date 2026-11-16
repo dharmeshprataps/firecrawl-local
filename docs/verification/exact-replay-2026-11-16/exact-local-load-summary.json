@@ -1,0 +1,157 @@
+{
+  "kind": "exact-local-load-replay-summary",
+  "ledgerSha256": "536f96390f80d99bcc3a6c67a90a5977f8b3b11d04033589dde8cfbd95e170c9",
+  "startedAt": "2026-11-16T08:54:49.938Z",
+  "finishedAt": "2026-11-16T08:57:49.958Z",
+  "launched": 24,
+  "passed": 24,
+  "success": true,
+  "controls": {
+    "formats": [
+      "markdown"
+    ],
+    "onlyMainContent": true,
+    "maxAge": 0,
+    "timeout": 45000,
+    "storeInCache": "omitted exactly as recorded"
+  },
+  "phaseOrder": [
+    1,
+    2,
+    4,
+    4,
+    2,
+    1
+  ],
+  "scheduling": "Original barrier waves; not rolling workers. Same logical URL order both rounds.",
+  "conditions": [
+    {
+      "concurrency": 1,
+      "requests": 8,
+      "passed": 8,
+      "newPhaseMs": [
+        28510,
+        21679
+      ],
+      "meanPhaseMs": 25094.5,
+      "medianRequestMs": 6025.0,
+      "p95NearestRankRequestMs": 8750,
+      "effectivePagesPerMinute": 9.564,
+      "historicalBaselineMeanPhaseMs": 34626.0,
+      "historicalRerunMeanPhaseMs": 46189.0
+    },
+    {
+      "concurrency": 2,
+      "requests": 8,
+      "passed": 8,
+      "newPhaseMs": [
+        23718,
+        22537
+      ],
+      "meanPhaseMs": 23127.5,
+      "medianRequestMs": 8404.5,
+      "p95NearestRankRequestMs": 12516,
+      "effectivePagesPerMinute": 10.377,
+      "historicalBaselineMeanPhaseMs": 32718.5,
+      "historicalRerunMeanPhaseMs": 28127.0
+    },
+    {
+      "concurrency": 4,
+      "requests": 8,
+      "passed": 8,
+      "newPhaseMs": [
+        22343,
+        22839
+      ],
+      "meanPhaseMs": 22591,
+      "medianRequestMs": 14313.5,
+      "p95NearestRankRequestMs": 22839,
+      "effectivePagesPerMinute": 10.624,
+      "historicalBaselineMeanPhaseMs": 32406.0,
+      "historicalRerunMeanPhaseMs": 30841.5
+    }
+  ],
+  "gatewayPhases": [
+    {
+      "round": 1,
+      "requestedConcurrency": 1,
+      "records": 4,
+      "maxActiveCalls": 1,
+      "overlappingIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 1109.0,
+      "maxBridgeMs": 1766,
+      "medianProxyServiceMs": 1104.0
+    },
+    {
+      "round": 1,
+      "requestedConcurrency": 2,
+      "records": 4,
+      "maxActiveCalls": 1,
+      "overlappingIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 793.0,
+      "maxBridgeMs": 1184,
+      "medianProxyServiceMs": 791.0
+    },
+    {
+      "round": 1,
+      "requestedConcurrency": 4,
+      "records": 4,
+      "maxActiveCalls": 1,
+      "overlappingIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 758.5,
+      "maxBridgeMs": 1519,
+      "medianProxyServiceMs": 757.0
+    },
+    {
+      "round": 2,
+      "requestedConcurrency": 4,
+      "records": 4,
+      "maxActiveCalls": 1,
+      "overlappingIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 907.5,
+      "maxBridgeMs": 1196,
+      "medianProxyServiceMs": 905.0
+    },
+    {
+      "round": 2,
+      "requestedConcurrency": 2,
+      "records": 4,
+      "maxActiveCalls": 1,
+      "overlappingIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 902.5,
+      "maxBridgeMs": 1269,
+      "medianProxyServiceMs": 899.5
+    },
+    {
+      "round": 2,
+      "requestedConcurrency": 1,
+      "records": 4,
+      "maxActiveCalls": 1,
+      "overlappingIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 624.5,
+      "maxBridgeMs": 1326,
+      "medianProxyServiceMs": 624.0
+    }
+  ],
+  "notes": [
+    "Current local-only replay; no hosted calls or quota probes.",
+    "Same original corpus/options/scheduling; live site content can differ. Original literal content anchors were rechecked.",
+    "Gateway timing records omit URLs/jobIDs. Phase windows with exactly4 isolated calls allow aggregate correlation; request-level identity is not logged."
+  ],
+  "gatewayOverall": {
+    "records": 24,
+    "errors": 0,
+    "maxActiveCalls": 1,
+    "maxQueueMs": 0,
+    "medianBridgeMs": 825.0,
+    "maxBridgeMs": 1766,
+    "medianProxyServiceMs": 821.5
+  },
+  "conclusion": "All24 exact local requests passed. Gateway arrivals remained nonoverlapping even with4 caller requests launched in a wave; current gateway queue wait was negligible. The historical30.296s local/API outlier is separate and its internal cause cannot be assigned without retained job/engine logs."
+}

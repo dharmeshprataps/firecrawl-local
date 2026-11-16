@@ -1,0 +1,9 @@
+{
+  "records": [
+    {
+      "time": "2026-11-16T06:41:46.582Z",
+      "transport": "node-http",
+      "url": "http://127.0.0.1:3012/v2/scrape"
+    }
+  ]
+}

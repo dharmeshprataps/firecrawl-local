@@ -1,0 +1,10 @@
+{
+  "json_sha256": "536f96390f80d99bcc3a6c67a90a5977f8b3b11d04033589dde8cfbd95e170c9",
+  "catalogue_entries": 99,
+  "records": 232,
+  "primary_attempts": 217,
+  "canonical_argument_hashes_verified": 99,
+  "unknown_auxiliary_inputs_preserved": 10,
+  "sensitive_key_counts": {},
+  "hosted_replays_authorized": false
+}

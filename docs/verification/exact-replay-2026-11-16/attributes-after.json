@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "timestamp_utc": "2026-11-16T09:24:06.835589+00:00",
+  "scope": "Exact Q048/Q050 remote-tool acceptance; no API translation or performance claim.",
+  "status": "passed",
+  "network_used_by_this_utility": false,
+  "records": [
+    {
+      "request_id": "Q048",
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_local_web_attributes",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "selectors": [
+          {
+            "selector": "html",
+            "attribute": "lang"
+          },
+          {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content"
+          },
+          {
+            "selector": "link[rel=\"canonical\"]",
+            "attribute": "href"
+          }
+        ]
+      },
+      "arguments_sha256_canonical": "c0939ea67f6ee6890fb2105a49768c4849f2a2b693ae5fbecda95dc03853b49a",
+      "checks": {
+        "original_tool_name": true,
+        "original_argument_hash": true,
+        "attribute_contract": true,
+        "tool_not_error": true,
+        "target_http_200": true,
+        "target_url_unchanged": true,
+        "attributes_exact": true,
+        "head_matches_metadata": true
+      },
+      "attributes": [
+        {
+          "selector": "html",
+          "attribute": "lang",
+          "values": [
+            "en"
+          ]
+        },
+        {
+          "selector": "meta[property=\"og:title\"]",
+          "attribute": "content",
+          "values": [
+            "1. Whetting Your Appetite"
+          ]
+        },
+        {
+          "selector": "link[rel=\"canonical\"]",
+          "attribute": "href",
+          "values": [
+            "https://docs.python.org/3/tutorial/appetite.html"
+          ]
+        }
+      ],
+      "metadata": {
+        "statusCode": 200,
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "sourceURL": "https://docs.python.org/3/tutorial/appetite.html",
+        "language": "en",
+        "og:title": "1. Whetting Your Appetite"
+      },
+      "status": "passed"
+    },
+    {
+      "request_id": "Q050",
+      "tool": "mcp__codex_apps__dharmesh_firecrawl_local_web_attributes",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "selectors": [
+          {
+            "selector": "html",
+            "attribute": "lang"
+          },
+          {
+            "selector": "a[accesskey=\"N\"]",
+            "attribute": "href"
+          },
+          {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content"
+          }
+        ]
+      },
+      "arguments_sha256_canonical": "723f09160e07ee6e8d2f3901f888be66e81c8a69459c8d32adccd11b0cb3f28e",
+      "checks": {
+        "original_tool_name": true,
+        "original_argument_hash": true,
+        "attribute_contract": true,
+        "tool_not_error": true,
+        "target_http_200": true,
+        "target_url_unchanged": true,
+        "attributes_exact": true,
+        "head_matches_metadata": true
+      },
+      "attributes": [
+        {
+          "selector": "html",
+          "attribute": "lang",
+          "values": [
+            "en"
+          ]
+        },
+        {
+          "selector": "a[accesskey=\"N\"]",
+          "attribute": "href",
+          "values": [
+            "https://docs.python.org/3/tutorial/interpreter.html"
+          ]
+        },
+        {
+          "selector": "meta[property=\"og:title\"]",
+          "attribute": "content",
+          "values": [
+            "1. Whetting Your Appetite"
+          ]
+        }
+      ],
+      "metadata": {
+        "statusCode": 200,
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "sourceURL": "https://docs.python.org/3/tutorial/appetite.html",
+        "language": "en",
+        "og:title": "1. Whetting Your Appetite"
+      },
+      "status": "passed"
+    }
+  ]
+}

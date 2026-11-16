@@ -1,6 +1,7 @@
 import { extractGroundedQuarterly, rejectUnsupportedNumbers, tableNumber } from "./grounded-quarterly";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createHash } from "node:crypto";
 
 // Synthetic regression based on the reported failure; not audited company data.
 const source = `# Example company\n## Quarterly Results\nConsolidated figures in Rs. Crores\n\n| | Sep 2024 | Dec 2024 | Sep 2026 | Jun 2026 | TTM |\n| --- | --- | --- | --- | --- | --- |\n| Sales + | 12,688 | 12,325 | 21,794 | 15,548 | 60,000 |\n| Net Profit + | 103 | 95 | 411 | 718 | 1,400 |\n`;
@@ -212,5 +213,87 @@ describe("Deterministic quarterly numerical extraction", () => {
     const optional = { type: "object", properties: { latestQuarter: { type: "string" }, unsupported: { type: "number" } }, required: ["latestQuarter", "unsupported"] };
     const r = extractGroundedQuarterly(source, prompt, { ...schema, properties: { ...schema.properties, optional } })!;
     expect(r.extract.optional).toBeUndefined(); expect(r.grounding.fields).toHaveLength(6);
+  });
+});
+
+
+// Exact trusted request inputs, tested against synthetic source values to prevent company-specific answers.
+const exactFinancial = JSON.parse(readFileSync(join(process.cwd(), "src/lib/__fixtures__/financial-exact-requests.json"), "utf8"));
+const exactSource = "## Quarterly Results\nConsolidated Figures in Rs. Crores\n\n| | Jul 2031 | Apr 2031 |\n| --- | --- | --- |\n| Sales | 17.25 | 9.5 |\n| Net Profit | 3.2 | 0 |\n";
+const exactRequest = (id: string) => exactFinancial.requests.find((q: any) => q.request_id === id);
+const runExact = (id: string, markdown = exactSource, prompt?: string) => {
+  const q = exactRequest(id).arguments.jsonOptions;
+  return extractGroundedQuarterly(markdown, prompt ?? q.prompt, q.schema)!;
+};
+const canonical = (v: any): any => Array.isArray(v) ? v.map(canonical) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canonical(v[k])])) : v;
+describe("Verbatim financial request ledger regressions", () => {
+  it("retains every supplied request ID, option, prompt and schema hash unchanged", () => {
+    expect(exactFinancial.source_ledger_sha256).toBe("536f96390f80d99bcc3a6c67a90a5977f8b3b11d04033589dde8cfbd95e170c9");
+    expect(exactFinancial.requests.map((q: any) => q.request_id)).toEqual(["Q056", "Q060", "Q078", "Q079", "Q080", "Q081", "Q082", "Q083", "Q084", "Q085"]);
+    for (const q of exactFinancial.requests) expect(createHash("sha256").update(JSON.stringify(canonical(q.arguments))).digest("hex")).toBe(q.arguments_sha256_canonical);
+  });
+  it.each(["Q056", "Q060", "Q078", "Q079", "Q080"])("satisfies original/scoped nullable-fee request %s with table-scoped absence evidence", id => {
+    const r = runExact(id);
+    expect(r.extract).toEqual({ quarters: [{ period: "Jul 2031", sales_inr_crore: 17.25, net_profit_inr_crore: 3.2 }, { period: "Apr 2031", sales_inr_crore: 9.5, net_profit_inr_crore: 0 }], latest_quarter_auditor_fee_inr_crore: null });
+    expect(r.grounding.status).toBe("row-column-and-absence-verified");
+    expect(r.grounding.fields.find(f => f.path === "latest_quarter_auditor_fee_inr_crore")).toMatchObject({ row: "[row absent]", raw: "", value: null, sourceValue: null, period: "Jul 2031", column: 1, absence: { status: "row-not-present", scope: "selected-quarter-table", metric: "auditor-fee", tableIndex: 0, column: 1, inspectedRowLabels: ["Sales", "Net Profit"] } });
+  });
+  it("reads a present selected-quarter auditor-fee row instead of unconditionally returning null", () => {
+    for (const label of ["Auditor Fee", "Auditor's Fees", "Statutory Audit Fees"]) {
+      const r = runExact("Q056", exactSource + "| " + label + " | 0.125 | 0.05 |\n");
+      expect(r.extract.latest_quarter_auditor_fee_inr_crore).toBe(0.125);
+      expect(r.grounding.fields.find(f => f.path === "latest_quarter_auditor_fee_inr_crore")).toMatchObject({ row: label, raw: "0.125", value: 0.125, sourceValue: 0.125, period: "Jul 2031", column: 1 });
+      expect(r.grounding.fields.some(f => f.absence)).toBe(false);
+    }
+  });
+  it("never substitutes annual-only auditor fees for the selected quarter", () => {
+    const annual = "\n## Annual Results\nConsolidated Figures in Rs. Crores\n\n| | Mar 2031 | Mar 2030 |\n| --- | --- | --- |\n| Sales | 100 | 90 |\n| Net Profit | 12 | 10 |\n| Auditor Fee | 999 | 500 |\n";
+    const r = runExact("Q056", exactSource + annual);
+    expect(r.extract.latest_quarter_auditor_fee_inr_crore).toBeNull();
+    expect(r.grounding.fields.find(f => f.absence)?.absence?.inspectedRowLabels).toEqual(["Sales", "Net Profit"]);
+  });
+  it("refuses an absence claim for incomplete or ambiguous audit rows", () => {
+    expect(() => runExact("Q056", exactSource + "| Other expenses | 1 |\n")).toThrow(/incomplete/);
+    expect(() => runExact("Q056", exactSource + "| Audit charges including subsidiaries | 0.1 | 0.2 |\n")).toThrow(/ambiguous/);
+  });
+  it("maps Q081 renamed array and label roles using trusted schema descriptions", () => {
+    expect(runExact("Q081").extract).toEqual({ rows: [{ profit_after_tax_crore: 3.2, label: "Jul 2031", turnover_crore: 17.25 }, { profit_after_tax_crore: 0, label: "Apr 2031", turnover_crore: 9.5 }] });
+    const q = exactRequest("Q081").arguments.jsonOptions;
+    const unrelated = { ...q.schema, properties: { rows: { ...q.schema.properties.rows, items: { type: "object", properties: { label: { type: "string", description: "Company label" }, latestSales: { type: "number" } }, required: ["label", "latestSales"] } } } };
+    expect(() => extractGroundedQuarterly(exactSource, q.prompt, unrelated)).toThrow(/unrelated array/);
+  });
+  it("never fills explicitly nonperiod label roles with quarter headers", () => {
+    for (const [key, description] of [["companyLabel", "Company legal name"], ["label", "Company legal name"], ["tickerLabel", "Security ticker symbol"], ["label", ""]]) {
+      const named = { type: "object", properties: { quarters: { type: "array", minItems: 2, maxItems: 2, items: { type: "object", properties: { [key]: { type: "string", description }, sales: { type: "number" } }, required: [key, "sales"] } } }, required: ["quarters"] };
+      expect(() => extractGroundedQuarterly(exactSource, "Extract the latest two quarterly sales", named)).toThrow(/source row binding/);
+    }
+  });
+  it("fails Q082 at its unavailable required energy-cost field, not at a prohibited estimate", () => {
+    expect(() => runExact("Q082")).toThrow(/latest_quarter_energy_cost_inr_crore.*source row binding/);
+  });
+  it.each(["Q083", "Q084"])("honors exact conversion instruction %s including validated factors/examples and supportive prohibitions", id => {
+    const r = runExact(id);
+    expect(r.extract).toEqual({ quarters: [{ period: "Jul 2031", sales_inr: 172500000, net_profit_inr: 32000000 }, { period: "Apr 2031", sales_inr: 95000000, net_profit_inr: 0 }] });
+    expect(r.grounding.status).toBe("row-column-and-unit-verified");
+    expect(r.grounding.fields.filter(f => f.conversion)).toHaveLength(4);
+  });
+  it("rejects wrong conversion factors and inconsistent equivalence examples", () => {
+    expect(() => runExact("Q083", exactSource, exactRequest("Q083").arguments.jsonOptions.prompt.replace("10000000", "1000000"))).toThrow(/10000000/);
+    for (const [before, after] of [["10,000,000", "10,000,001"], ["20000000", "20000001"]]) expect(() => runExact("Q084", exactSource, exactRequest("Q084").arguments.jsonOptions.prompt.replace(before, after))).toThrow(/example is inconsistent/);
+  });
+  it("rejects extra positive calculations after valid conversions or negative estimate clauses", () => {
+    for (const suffix of [" Also add 1 to sales.", " Then multiply by2.", " Do not estimate but sum the sales.", " Do not infer values and calculate their average.", " Do not estimate, add 1 to sales.", " Do not estimate plus add 1 to sales.", " Don't convert crore into rupees.", " Do not infer missing figures and return twice the sales.", " Do not infer missing figures and output the average sales."]) expect(() => runExact("Q083", exactSource, exactRequest("Q083").arguments.jsonOptions.prompt + suffix)).toThrow();
+  });
+  it("requires source INR-crore when an explicit factor is supplied", () => {
+    const convertedSchema = exactRequest("Q083").arguments.jsonOptions.schema;
+    const instruction = "Extract latest two quarterly sales and net profit. Convert source values into rupees by multiplying by10000000.";
+    expect(() => extractGroundedQuarterly(exactSource.replace("Rs. Crores", "Rupees"), instruction, convertedSchema)).toThrow(/source scale/);
+    expect(() => extractGroundedQuarterly(exactSource, instruction + " Do not multiply by10000000.", convertedSchema)).toThrow(/negated multiplication/);
+  });
+  it("rejects source percentage/ratio labels before punctuation can disguise a monetary row", () => {
+    for (const label of ["Net Profit %", "Net Profit (percentage)", "Net Profit bps", "Net Profit ratio"]) expect(() => runExact("Q085", exactSource.replace("| Net Profit |", "| " + label + " |"))).toThrow(/source row/);
+  });
+  it("preserves Q085 minimal supported schema source values", () => {
+    expect(runExact("Q085").extract).toEqual({ quarters: [{ period: "Jul 2031", sales_inr_crore: 17.25, net_profit_inr_crore: 3.2 }, { period: "Apr 2031", sales_inr_crore: 9.5, net_profit_inr_crore: 0 }] });
   });
 });

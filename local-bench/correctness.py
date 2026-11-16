@@ -183,6 +183,68 @@ def quarterly_unsupported():
     return validate_rejection(status, body, 'unsupported_conversion')
 
 
+def exact_financial(request_id):
+    """Verbatim report prompt/schema, with the URL explicitly replaced by a fixture.
+
+    The local adapter's jsonOptions-to-v2-format translation is reproduced here;
+    public MCP replays with unchanged arguments are separate acceptance evidence.
+    """
+    catalogue = json.loads((ROOT / 'apps/api/src/lib/__fixtures__/financial-exact-requests.json').read_text())
+    recorded = next(entry for entry in catalogue['requests'] if entry['request_id'] == request_id)
+    payload = json.loads(json.dumps(recorded['arguments']))
+    payload['url'] = ORIGIN + '/quarterly-results.html'
+    options = payload.pop('jsonOptions')
+    payload['formats'] = [{'type': 'json', **options} if fmt == 'json' else fmt for fmt in payload['formats']]
+    status, body = request(payload)
+    if request_id == 'Q082':
+        return {'request_id': request_id, 'translation': 'private_fixture_url_and_v2_json_format',
+                **validate_rejection(status, body, 'unavailable_energy_cost')}
+    doc = document((status, body))
+    rupees = request_id in {'Q083', 'Q084'}
+    rows = [('Sep 2026', 21794, 411), ('Jun 2026', 15548, 718)]
+    if request_id == 'Q081':
+        expected = {'rows': [{'label': period, 'turnover_crore': sales, 'profit_after_tax_crore': profit}
+                             for period, sales, profit in rows]}
+    elif rupees:
+        expected = {'quarters': [{'period': period, 'sales_inr': sales * 10000000,
+                                 'net_profit_inr': profit * 10000000} for period, sales, profit in rows]}
+    else:
+        expected = {'quarters': [{'period': period, 'sales_inr_crore': sales,
+                                 'net_profit_inr_crore': profit} for period, sales, profit in rows]}
+    has_fee = 'latest_quarter_auditor_fee_inr_crore' in options['schema']['properties']
+    if has_fee:
+        expected['latest_quarter_auditor_fee_inr_crore'] = None
+    require(doc.get('json') == expected, 'exact_report_financial_answer_mismatch')
+    grounding = doc.get('metadata', {}).get('extractionGrounding', {})
+    expected_status = ('row-column-and-unit-verified' if rupees else
+                       'row-column-and-absence-verified' if has_fee else 'row-column-verified')
+    require(grounding.get('status') == expected_status and grounding.get('inputTruncated') is False,
+            'exact_report_grounding_status_mismatch')
+    fields = grounding.get('fields', [])
+    require(len(fields) == (7 if has_fee else 6), 'exact_report_evidence_count_mismatch')
+    if has_fee:
+        absent = next((field for field in fields if field.get('path') == 'latest_quarter_auditor_fee_inr_crore'), {})
+        absence = absent.get('absence', {})
+        require(absent.get('value', 'missing') is None and absent.get('sourceValue', 'missing') is None and
+                absent.get('column') == 13 and absence.get('status') == 'row-not-present' and
+                absence.get('scope') == 'selected-quarter-table' and absence.get('metric') == 'auditor-fee' and
+                isinstance(absence.get('tableIndex'), int) and
+                any(re.search(r'\bsales\b', label, re.I) for label in absence.get('inspectedRowLabels', [])),
+                'exact_report_nullable_absence_unproven')
+    if rupees:
+        money = [field for field in fields if type(field.get('value')) is int]
+        require(len(money) == 4, 'exact_report_conversion_evidence_missing')
+        for field in money:
+            proof = field.get('conversion', {})
+            require(field.get('sourceUnit') == 'INR_crore' and field.get('outputUnit') == 'INR_rupee' and
+                    proof == {'operation': 'multiply', 'factor': 10000000, 'exact': True} and
+                    field['value'] == field.get('sourceValue', 0) * 10000000,
+                    'exact_report_conversion_proof_mismatch')
+    return {'request_id': request_id, 'translation': 'private_fixture_url_and_v2_json_format',
+            'exact_prompt_and_schema': True, 'grounding_status': expected_status,
+            'grounding_fields': len(fields), 'output': expected}
+
+
 def pdf_marker(page):
     return f'pdf-limit-page-{page:02d}-marker'
 
@@ -292,6 +354,11 @@ def main():
               ('quarterly-four-money-fields-in-rupees', quarterly_rupees),
               ('quarterly-mixed-field-scales', quarterly_mixed_units),
               ('quarterly-ambiguous-transformation-rejected', quarterly_ambiguous_units),
+              ('report-Q056-nullable-auditor-fee', lambda: exact_financial('Q056')),
+              ('report-Q081-described-renamed-fields', lambda: exact_financial('Q081')),
+              ('report-Q082-unavailable-energy-cost', lambda: exact_financial('Q082')),
+              ('report-Q083-explicit-conversion-factor', lambda: exact_financial('Q083')),
+              ('report-Q084-conversion-example-and-prohibition', lambda: exact_financial('Q084')),
               ('pdf-fallback-full-nine', lambda: pdf(9)),
               ('pdf-fallback-two-after-full', lambda: pdf(2, cap=2)),
               ('pdf-fallback-cap-above-total', lambda: pdf(9, cap=20)),

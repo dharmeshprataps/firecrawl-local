@@ -1,0 +1,32 @@
+{
+  "scope": "Source validation, not live deployed acceptance",
+  "timestamp": "2026-11-16T09:26:58.272109+00:00",
+  "financial_and_inference_unit_tests": {
+    "passed": 100,
+    "financial_exact_and_safety_cases": 77,
+    "inference": 14,
+    "error_serialization": 5,
+    "provider_routing": 4
+  },
+  "independent_financial_review": {
+    "passed": 32,
+    "total": 32,
+    "helper_sha256": "d79eba7dc1d51d891d984d5da0f281edaac195a763019e553b8448e568a6e1da"
+  },
+  "head_attribute_native_tests": {
+    "passed": 7,
+    "total": 7
+  },
+  "required_source_checks": {
+    "status": "passed",
+    "exact_report_contract": true,
+    "adapter_tests": 40,
+    "operation_tests": 22,
+    "gateway_tests": 38,
+    "handoff_archive_integrity": true,
+    "source_backup_selection": true,
+    "exact_attribute_replay_sanitizer_tests": 7,
+    "final_repeat_after_replay_tool_install": "passed"
+  },
+  "fully_merged_production_config_review": "passed"
+}

@@ -1,0 +1,1150 @@
+{
+  "source_report": "/Users/dharmesh/Documents/Codex/2026-11-13-let-s-do-a-major-research/firecrawl-exact-replay/inputs/report.pdf",
+  "source_ledger": "/Users/dharmesh/Documents/Codex/2026-11-13-let-s-do-a-major-research/firecrawl-exact-replay/inputs/requests.json",
+  "source_created_at_utc": "2026-11-16T07:59:29.310432+00:00",
+  "source_counts": {
+    "primary_attempts": 217,
+    "auxiliary_records": 15,
+    "total_observed_records": 232,
+    "records_with_exact_inputs": 222,
+    "records_with_unavailable_inputs": 10,
+    "unique_request_payloads": 99,
+    "prompt_field_occurrences": 104,
+    "distinct_prompt_query_objective_texts": 24,
+    "by_run": {
+      "baseline": {
+        "primary": 108,
+        "primary_by_provider": {
+          "local": 62,
+          "hosted": 46
+        },
+        "primary_by_suite_and_provider": {
+          "hosted/advanced": 3,
+          "hosted/discovery": 5,
+          "hosted/load": 24,
+          "hosted/pages": 14,
+          "local/advanced": 14,
+          "local/discovery": 9,
+          "local/load": 24,
+          "local/mitigation": 1,
+          "local/pages": 14
+        },
+        "auxiliary": 9,
+        "auxiliary_by_provider": {
+          "hosted": 7,
+          "local": 2
+        },
+        "total_observed_records": 117,
+        "exact_recorded_inputs": 110,
+        "unavailable_inputs": 7,
+        "prompt_field_occurrences": 55,
+        "distinct_prompt_texts": 15
+      },
+      "rerun": {
+        "primary": 109,
+        "primary_by_provider": {
+          "hosted": 34,
+          "local": 75
+        },
+        "primary_by_provider_and_suite": {
+          "local": {
+            "advanced": 21,
+            "default_cache_workflow": 5,
+            "discovery": 10,
+            "load": 24,
+            "pages": 15
+          },
+          "hosted": {
+            "advanced": 3,
+            "discovery": 5,
+            "load": 12,
+            "pages": 14
+          }
+        },
+        "auxiliary": 6,
+        "total_records": 115,
+        "recorded_input_records": 112,
+        "unavailable_input_records": 3,
+        "quota_blocked_primary": 4,
+        "prompt_field_instances": 49,
+        "unique_prompt_texts": 20
+      }
+    },
+    "primary_by_run_provider_suite": {
+      "baseline/hosted/advanced": 3,
+      "baseline/hosted/discovery": 5,
+      "baseline/hosted/load": 24,
+      "baseline/hosted/pages": 14,
+      "baseline/local/advanced": 14,
+      "baseline/local/discovery": 9,
+      "baseline/local/load": 24,
+      "baseline/local/mitigation": 1,
+      "baseline/local/pages": 14,
+      "rerun/hosted/advanced": 3,
+      "rerun/hosted/discovery": 5,
+      "rerun/hosted/load": 12,
+      "rerun/hosted/pages": 14,
+      "rerun/local/advanced": 21,
+      "rerun/local/default_cache_workflow": 5,
+      "rerun/local/discovery": 10,
+      "rerun/local/load": 24,
+      "rerun/local/pages": 15
+    }
+  },
+  "visual_review": {
+    "total_pages": 72,
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "result": "Readable headings/tables/prompt catalogue with no clipping or overlaps observed on these pages.",
+    "qualification": "Remaining65pages were text-cross-referenced through the exact JSON ledger, not visually inspected."
+  },
+  "scope": "Read-only exact nonfinancial request audit; no API traffic, ROOT changes, or invented auxiliary inputs.",
+  "exact_case_count": 31,
+  "cases": [
+    {
+      "request_id": "Q001",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/datastructures.html",
+        "formats": [
+          "markdown",
+          "links"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "d1ff58748caa0950c28fd2351cae745df95cea4b77931b601e0cf2d66988f6a4",
+      "attempt_ids": [
+        "T001",
+        "T109"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T109",
+          "grade": "pass",
+          "summary": "Chapter, methods and examples retrieved. Fenced code now preserves operators and indentation; navigation remains.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q002",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+        "formats": [
+          "markdown",
+          "links"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "17780185b7aae3c18bb43f1d335b6f9ff5e91329782dbcacff1fcd233c968ce3",
+      "attempt_ids": [
+        "T002",
+        "T110"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T110",
+          "grade": "pass",
+          "summary": "Promise definition, states and methods retrieved. Local now uses fences; inspected blocks match hosted.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q005",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://react.dev/learn",
+        "formats": [
+          "markdown",
+          "links"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "671dcc54e4771c435a3fc67f42327893b27a0dda26b2215aaede1809df24cb1a",
+      "attempt_ids": [
+        "T005",
+        "T113"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T113",
+          "grade": "pass",
+          "summary": "Quick Start article and examples retrieved. Local syntax escaping improved; code blocks preserve lines.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q007",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://www.nseindia.com/market-data/live-equity-market",
+        "formats": [
+          "markdown",
+          "links"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "e180251d71ded83708b4327b0cd0c4435fff5b6e131efe849852c7a198dacbcf",
+      "attempt_ids": [
+        "T007",
+        "T115"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T115",
+          "grade": "partial",
+          "summary": "HTTP200 but market table contains only Loading... without instrument rows. New explicit localContentCheck incomplete/warning correctly exposes this condition.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Exact original default NSE request; loading-only HTTP200 remains incomplete, not valid market rows."
+    },
+    {
+      "request_id": "Q008",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://www.bseindia.com/markets/equity/EQReports/MarketWatch.aspx",
+        "formats": [
+          "markdown",
+          "links"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "50bbc65dbc9825bd45eff5b0bc9af7d51fa13c7a4f281e6c37781ca92e9b4794",
+      "attempt_ids": [
+        "T008",
+        "T116"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T116",
+          "grade": "fail",
+          "summary": "No usable page content; {'code': 'SCRAPE_ALL_ENGINES_FAILED', 'status': 500, 'message': \"All scraping engines failed to retrieve content from this URL. Engines tried: [pdf, document]. This usually happens when: (1) The URL is invalid or the page doesn't exist (404), (2) The website is blocking automated access, (3) The website is down or unreachable, (4) The page requires authentication. Double check the URL is correct and accessible in a browser. Check your server logs for more detailed error information from each engine.\"}",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Exact BSE URL ends MarketWatch.aspx. Earlier diagnostic used .html, so its403 evidence is not an exact-case replay."
+    },
+    {
+      "request_id": "Q010",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://www.pib.gov.in/",
+        "formats": [
+          "markdown",
+          "links"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "6763b4e4b7038eb95759988dd03b7318122da38c43615e2c47da655cc63205a4",
+      "attempt_ids": [
+        "T010",
+        "T118"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T118",
+          "grade": "fail",
+          "summary": "No usable page content; {'code': 'SCRAPE_RETRY_LIMIT', 'status': 500, 'message': 'Scrape aborted after exceeding retry limit (document_antibot).'}",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Exact PIB URL uses www.pib.gov.in. Earlier diagnostic used bare pib.gov.in; same outcome class is not exact URL equivalence proof."
+    },
+    {
+      "request_id": "Q013",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://www.apple.com/in/mac-mini/",
+        "formats": [
+          "markdown",
+          "links"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "d3d04b5680898713a2aa21a5e58d36e2ff7e7b13209d28c932df4d9d59cc5594",
+      "attempt_ids": [
+        "T013",
+        "T121"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T121",
+          "grade": "pass",
+          "summary": "Product specifications/features retrieved; headline starting-price coverage assessed separately.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Exact default Apple request has no wait action. Tested pricing-selector wait is an explicitly modified diagnostic, not proof this default request now contains pricing."
+    },
+    {
+      "request_id": "Q033",
+      "provider": "local",
+      "operation": "map",
+      "tool_name": "firecrawl_map",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_map",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/",
+        "limit": 25,
+        "includeSubdomains": false,
+        "sitemap": "include",
+        "ignoreQueryParameters": true
+      },
+      "arguments_sha256_canonical": "cafa8f0d97b7e0924d2a370b287692754d3ceff72547a318059e35bce222a098",
+      "attempt_ids": [
+        "T033",
+        "T142"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T142",
+          "grade": "partial",
+          "summary": "Returns only the supplied seed URL with an explicit low-coverage warning, not a useful tutorial subpage inventory. Prior default map failed; prior sitemap-only map was empty.",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Default local inventory may use one seed-page supplement after the new mapping fix; exact limit25/scope/query policies must be retained."
+    },
+    {
+      "request_id": "Q034",
+      "provider": "local",
+      "operation": "map",
+      "tool_name": "firecrawl_map",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_map",
+      "arguments": {
+        "url": "https://www.firecrawl.dev",
+        "limit": 25,
+        "includeSubdomains": false,
+        "sitemap": "include",
+        "ignoreQueryParameters": true
+      },
+      "arguments_sha256_canonical": "da11c99ce957c1b0cdb0416f7e915e842c2abc85108c90259c5120578d97fb18",
+      "attempt_ids": [
+        "T034",
+        "T143"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T143",
+          "grade": "pass",
+          "summary": "Returns the requested cap of25URLs, including seed. Current default no longer reproduces prior provider503. Exhaustive inventory is not claimed.",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Report already records25links; an inventory cap is not an exhaustiveness guarantee."
+    },
+    {
+      "request_id": "Q035",
+      "provider": "local",
+      "operation": "map",
+      "tool_name": "firecrawl_map",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_map",
+      "arguments": {
+        "url": "https://www.firecrawl.dev",
+        "limit": 25,
+        "includeSubdomains": false,
+        "sitemap": "only",
+        "ignoreQueryParameters": true
+      },
+      "arguments_sha256_canonical": "d35d2db3accc58fd2f183fa41f5ac625166f1bf931264410f556adff72d8b5f5",
+      "attempt_ids": [
+        "T035",
+        "T144"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T144",
+          "grade": "pass",
+          "summary": "Returns the requested cap of25URLs, including seed. Current default no longer reproduces prior provider503. Exhaustive inventory is not claimed.",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Explicit sitemap-only request must not acquire seed-page crawling or HTML fallback."
+    },
+    {
+      "request_id": "Q036",
+      "provider": "local",
+      "operation": "map",
+      "tool_name": "firecrawl_map",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_map",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/",
+        "limit": 25,
+        "includeSubdomains": false,
+        "sitemap": "only",
+        "ignoreQueryParameters": true
+      },
+      "arguments_sha256_canonical": "e247e427599934b983eca9b5900fb49dec23ee3650c63151d9bdde17a27b6302",
+      "attempt_ids": [
+        "T036",
+        "T145"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T145",
+          "grade": "partial",
+          "summary": "Returns only the supplied seed URL with an explicit low-coverage warning, not a useful tutorial subpage inventory. Prior default map failed; prior sitemap-only map was empty.",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Python sitemap-only remains an explicit boundary; seed-only report outcome must not be treated as fixed by the unfiltered default-map supplement."
+    },
+    {
+      "request_id": "Q037",
+      "provider": "local",
+      "operation": "crawl",
+      "tool_name": "firecrawl_crawl",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_crawl",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/",
+        "limit": 5,
+        "maxConcurrency": 1,
+        "maxDiscoveryDepth": 1,
+        "includePaths": [
+          "^/3/tutorial/.*"
+        ],
+        "allowExternalLinks": false,
+        "allowSubdomains": false,
+        "crawlEntireDomain": false,
+        "deduplicateSimilarURLs": true,
+        "ignoreQueryParameters": true,
+        "sitemap": "skip",
+        "scrapeOptions": {
+          "formats": [
+            "markdown",
+            "links"
+          ],
+          "onlyMainContent": true,
+          "maxAge": 0
+        }
+      },
+      "arguments_sha256_canonical": "65cc2c68ed108bade63a3cab21e32c7ab2860226de559f8900cf74e36168352d",
+      "attempt_ids": [
+        "T037",
+        "T146"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T146",
+          "grade": "pass",
+          "summary": "Five unique in-scope documents completed. Local code-fence delimiter count is now210 versus0 previously, matching current hosted count; delimiter count alone does not prove exact code fidelity.; Boilerplate remains on both tested documentation paths. Timing is diagnostic under overlapping lanes; hosted explicitly warns of throttling.",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Fresh crawl-start arguments recorded exactly. Any later poll must use the newly returned job ID, not an old stored ID."
+    },
+    {
+      "request_id": "Q043",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "formats": [
+          "markdown",
+          "html",
+          "rawHtml",
+          "links",
+          "images"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "defb7a63d4585106848d0dc7bca29daa91995fb3825aa34566ea5d4c5612ef0f",
+      "attempt_ids": [
+        "T043",
+        "T161"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T161",
+          "grade": "partial",
+          "summary": "All requested formats return; main-content extraction still contains navigation and footer controls.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Main-content cleanup still had navigation. Multiformat presence does not establish identical DOM coverage."
+    },
+    {
+      "request_id": "Q044",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "formats": [
+          "json"
+        ],
+        "jsonOptions": {
+          "prompt": "Read the visible page and extract the title of this tutorial section, its numeric chapter number, and the programming language introduced. Use the article heading rather than the browser title. Do not infer any facts absent from the page.",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "section_title": {
+                "type": "string"
+              },
+              "chapter_number": {
+                "type": "integer"
+              },
+              "programming_language": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "section_title",
+              "chapter_number",
+              "programming_language"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "8f035bc5a9e2669ac6e7e967f451ee1b0c45898adcf4d0e6e2ec23fac8883d05",
+      "attempt_ids": [
+        "T044",
+        "T162"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T162",
+          "grade": "pass",
+          "summary": "Simple Python section title, chapter1 and language Python match the source.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q045",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "formats": [
+          "summary"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "abad7f88f8679b3078dea3cbaff53e58ee01e94e096a7e4c8341907b0374eb5f",
+      "attempt_ids": [
+        "T045",
+        "T163"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T163",
+          "grade": "partial",
+          "summary": "Readable grounded summary still includes report-a-bug navigation.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q046",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "formats": [
+          "screenshot"
+        ],
+        "screenshotOptions": {
+          "fullPage": false,
+          "quality": 60,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "1c947f2b2fc46db9e87da330cc2e4f8a75f153b58b6302173aaaeb7408dcab73",
+      "attempt_ids": [
+        "T046",
+        "T167"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T167",
+          "grade": "pass",
+          "summary": "Attached screenshot visually verified as correct Python article at1280x720; image bytes excluded.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q047",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "formats": [
+          "markdown"
+        ],
+        "actions": [
+          {
+            "type": "wait",
+            "milliseconds": 250
+          },
+          {
+            "type": "scroll",
+            "direction": "down"
+          },
+          {
+            "type": "scrape"
+          }
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "ce0b99bede106c2e9609216635316aa06cad5e795f2ce2e2147a2792d891ee05",
+      "attempt_ids": [
+        "T047",
+        "T164"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T164",
+          "grade": "pass",
+          "summary": "Bounded wait/scroll/scrape actions execute; observable navigation is tested separately.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q048",
+      "provider": "local",
+      "operation": "attributes",
+      "tool_name": "local_web_attributes",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_local_web_attributes",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "selectors": [
+          {
+            "selector": "html",
+            "attribute": "lang"
+          },
+          {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content"
+          },
+          {
+            "selector": "link[rel=\"canonical\"]",
+            "attribute": "href"
+          }
+        ]
+      },
+      "arguments_sha256_canonical": "c0939ea67f6ee6890fb2105a49768c4849f2a2b693ae5fbecda95dc03853b49a",
+      "attempt_ids": [
+        "T048",
+        "T159"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T159",
+          "grade": "partial",
+          "summary": "HTML lang works; head og:title and canonical attributes are still empty despite rawHtml tags.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Unresolved head selector checks: html@lang works; meta og:title and canonical were empty despite rawHtml elements."
+    },
+    {
+      "request_id": "Q049",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "formats": [
+          "markdown"
+        ],
+        "actions": [
+          {
+            "type": "click",
+            "selector": "a[accesskey=\"N\"]"
+          },
+          {
+            "type": "wait",
+            "milliseconds": 500
+          },
+          {
+            "type": "scrape"
+          }
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "e71e1e76b84fe13f78db5814dd8a7b70fc67ab0b5c2d1cb06476cdb8f1643ed2",
+      "attempt_ids": [
+        "T049",
+        "T165"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T165",
+          "grade": "pass",
+          "summary": "Click changes URL and heading; all6 rendered HTML pre blocks exactly match6 fenced Markdown blocks after boundary trimming.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Exact six-code-block control navigates appetite.html through Next accesskey. Use returned action scrape HTML and final Markdown to verify literal code after boundary trimming."
+    },
+    {
+      "request_id": "Q050",
+      "provider": "local",
+      "operation": "attributes",
+      "tool_name": "local_web_attributes",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_local_web_attributes",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "selectors": [
+          {
+            "selector": "html",
+            "attribute": "lang"
+          },
+          {
+            "selector": "a[accesskey=\"N\"]",
+            "attribute": "href"
+          },
+          {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content"
+          }
+        ]
+      },
+      "arguments_sha256_canonical": "723f09160e07ee6e8d2f3901f888be66e81c8a69459c8d32adccd11b0cb3f28e",
+      "attempt_ids": [
+        "T050",
+        "T160"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T160",
+          "grade": "pass",
+          "summary": "Body next-link and language controls work; head metadata failure separately recorded.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Body next-link control and html@lang work; meta og:title remains the independent head-selector gap."
+    },
+    {
+      "request_id": "Q051",
+      "provider": "local",
+      "operation": "batch_scrape",
+      "tool_name": "local_web_batch_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_local_web_batch_scrape",
+      "arguments": {
+        "urls": [
+          "https://docs.python.org/3/tutorial/appetite.html",
+          "https://docs.python.org/3/tutorial/controlflow.html",
+          "https://docs.python.org/3/tutorial/this-page-does-not-exist-firecrawl-check.html"
+        ]
+      },
+      "arguments_sha256_canonical": "38bf5ab2ad64c5457c6b85aa62c71c70caf3c771810fe49687a6eaf91e0ad040",
+      "attempt_ids": [
+        "T051",
+        "T157"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T157",
+          "grade": "pass",
+          "summary": "Mixed batch now returns partial, completed2/failed1, retains HTTP404 and TARGET_HTTP_ERROR; advertises concurrency2.",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Mixed valid/404 batch uses default cache settings; exact expected summary partial/completed2/failed1 with target404 retained."
+    },
+    {
+      "request_id": "Q052",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://bitcoin.org/bitcoin.pdf",
+        "formats": [
+          "markdown"
+        ],
+        "parsers": [
+          "pdf"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "c5c27c5d3c9f621bf64b9b330cc10beca505e892b3a23a0096c7e85edaddb6f7",
+      "attempt_ids": [
+        "T052",
+        "T155"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T155",
+          "grade": "pass",
+          "summary": "Native-text nine-page PDF fully extracted; unrelated skipTlsVerification warning persists.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Full native-text9page Bitcoin PDF control."
+    },
+    {
+      "request_id": "Q053",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://bitcoin.org/bitcoin.pdf",
+        "formats": [
+          "markdown"
+        ],
+        "parsers": [
+          "pdf"
+        ],
+        "pdfOptions": {
+          "maxPages": 2
+        },
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "38b89867b3a72d62e3e39afcf1c99c33630182632e5b341184889b98c1239c06",
+      "attempt_ids": [
+        "T053",
+        "T156"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T156",
+          "grade": "pass",
+          "summary": "maxPages2 delivers5,947chars rather than full22,999, with later Proof-of-Work/References sections absent and page metadata2/9.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Exact limited request already includes parsers:[pdf] and maxPages2. Report confirms5947chars versus22999full, metadata2/9, no later Proof-of-Work/References. Sidecar-only adapter fix is a separate compatibility improvement."
+    },
+    {
+      "request_id": "Q054",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/this-page-does-not-exist-firecrawl-check.html",
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "6cb45296ac7762123c19fcc451ec05269724119663f1651b6a97c1b9fff444e7",
+      "attempt_ids": [
+        "T054",
+        "T158"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T158",
+          "grade": "pass",
+          "summary": "Known missing page is now tool isError:true with HTTP404 and failed content check.",
+          "http_status": 404
+        }
+      ],
+      "audit_note": "Standalone missing-page control must remain failed with target404, not useful content."
+    },
+    {
+      "request_id": "Q055",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "formats": [
+          "markdown"
+        ],
+        "includeTags": [
+          "section#whetting-your-appetite"
+        ],
+        "excludeTags": [
+          "a.headerlink"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000
+      },
+      "arguments_sha256_canonical": "54792efad98e3489224c8aec8852c3f9427670c48eceb152383fc6f8587f86b8",
+      "attempt_ids": [
+        "T055",
+        "T166"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T166",
+          "grade": "pass",
+          "summary": "Explicit article selector returns4,472chars versus7,635 default, preserving article and removing navigation.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Explicit section selector removes navigation; report4472chars versus7635default. This does not repair default main-content heuristics."
+    },
+    {
+      "request_id": "Q075",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://www.nseindia.com/market-data/live-equity-market",
+        "formats": [
+          "markdown",
+          "links"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000,
+        "expectedContent": [
+          "RELIANCE"
+        ],
+        "actions": [
+          {
+            "type": "wait",
+            "milliseconds": 5000
+          }
+        ]
+      },
+      "arguments_sha256_canonical": "080054bbbc5b1105fec822ca38fe0c4f59ed1cfcff332411d8ed487dc2ee22e2",
+      "attempt_ids": [
+        "T123"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T123",
+          "grade": "fail",
+          "summary": "The NSE diagnostic with a five-second wait and expectedContent=[RELIANCE] returned SCRAPE_ALL_ENGINES_FAILED; the saved error lists the playwright engine. No successful workaround was established.",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Exact NSE retry is wait5000ms +expectedContent RELIANCE. Earlier diagnostic used wait1500ms and different onlyMainContent; do not label it an exact replay."
+    },
+    {
+      "request_id": "Q092",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.python.org/3/tutorial/appetite.html",
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true
+      },
+      "arguments_sha256_canonical": "7b4f80f5e560d2dc5e4e2b89e8afbafde0bc0147bebc89c431232d13206af5c4",
+      "attempt_ids": [
+        "T213"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T213",
+          "grade": "pass",
+          "summary": "Separate scrape using default cache behavior; baseline for the supplementary batch workflow.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q093",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://react.dev/learn",
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true
+      },
+      "arguments_sha256_canonical": "566d72c8ebafc63fba3a85b5fcc081c88bf73ac57ac35f155e256a7075d59735",
+      "attempt_ids": [
+        "T214"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T214",
+          "grade": "pass",
+          "summary": "Separate scrape using default cache behavior; baseline for the supplementary batch workflow.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q094",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true
+      },
+      "arguments_sha256_canonical": "9b21aa37fa37221749bf738402f8d312c610ed0688265d3f6857a5f07c519b5c",
+      "attempt_ids": [
+        "T215"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T215",
+          "grade": "pass",
+          "summary": "Separate scrape using default cache behavior; baseline for the supplementary batch workflow.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q095",
+      "provider": "local",
+      "operation": "scrape",
+      "tool_name": "firecrawl_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_firecrawl_scrape",
+      "arguments": {
+        "url": "https://docs.firecrawl.dev/contributing/self-host",
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true
+      },
+      "arguments_sha256_canonical": "10dba79549064fc9959efacbc4669abda217f2ef233bc13b9bb8fa8250a18514",
+      "attempt_ids": [
+        "T216"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T216",
+          "grade": "pass",
+          "summary": "Separate scrape using default cache behavior; baseline for the supplementary batch workflow.",
+          "http_status": 200
+        }
+      ],
+      "audit_note": "Retain exact formats/options from ledger; historical report outcome is not a new live verification."
+    },
+    {
+      "request_id": "Q096",
+      "provider": "local",
+      "operation": "batch_scrape",
+      "tool_name": "local_web_batch_scrape",
+      "replay_tool_name": "mcp__codex_apps__dharmesh_firecrawl_local_web_batch_scrape",
+      "arguments": {
+        "urls": [
+          "https://docs.python.org/3/tutorial/appetite.html",
+          "https://react.dev/learn",
+          "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+          "https://docs.firecrawl.dev/contributing/self-host"
+        ]
+      },
+      "arguments_sha256_canonical": "108fa2c4f21e3e082b82036b428a3af5b5b3745062a6c0857c38414c527248f5",
+      "attempt_ids": [
+        "T217"
+      ],
+      "recorded_rerun_outcomes": [
+        {
+          "attempt_id": "T217",
+          "grade": "pass",
+          "summary": "Default-cache batch workflow result; all four returned documents completed and were untruncated.",
+          "http_status": null
+        }
+      ],
+      "audit_note": "Default-cache four-page batch differs from maxAge0 fresh-fetch load. The reported3.106sec is a workflow measurement, not fresh-fetch throughput."
+    }
+  ],
+  "important_discrepancies": [
+    "Exact BSE URL ends MarketWatch.aspx. Earlier diagnostic used .html, so its403 evidence is not an exact-case replay.",
+    "Exact PIB URL uses www.pib.gov.in. Earlier diagnostic used bare pib.gov.in; same outcome class is not exact URL equivalence proof.",
+    "Exact default Apple request has no wait action. Tested pricing-selector wait is an explicitly modified diagnostic, not proof this default request now contains pricing.",
+    "Exact NSE retry is wait5000ms +expectedContent RELIANCE. Earlier diagnostic used wait1500ms and different onlyMainContent; do not label it an exact replay.",
+    "Exact limited request already includes parsers:[pdf] and maxPages2. Report confirms5947chars versus22999full, metadata2/9, no later Proof-of-Work/References. Sidecar-only adapter fix is a separate compatibility improvement.",
+    "Python sitemap-only remains an explicit boundary; seed-only report outcome must not be treated as fixed by the unfiltered default-map supplement.",
+    "Unresolved head selector checks: html@lang works; meta og:title and canonical were empty despite rawHtml elements.",
+    "Default-cache four-page batch differs from maxAge0 fresh-fetch load. The reported3.106sec is a workflow measurement, not fresh-fetch throughput."
+  ],
+  "capacity_qualification": "Report fresh-load path uses fourURLs,maxAge0,C1/C2/C4. Hosted rerunC4 wasquota-refused; default-cache batch is not an equivalent capacity comparison."
+}
