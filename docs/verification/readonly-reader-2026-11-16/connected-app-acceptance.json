@@ -1,0 +1,301 @@
+{
+  "kind": "actual-chatgpt-connected-app-acceptance",
+  "verifiedAtUtc": "2026-11-16T18:59:50.626343+00:00",
+  "host": "ChatGPT web; existing OAuth App-backed Dharmesh Firecrawl connection",
+  "pluginVersionObserved": "1.0.4",
+  "tool": "mcp__codex_apps__dharmesh_firecrawl_local_web_read",
+  "sameAppIdentityAccountScopesAndGateway": true,
+  "cloudFallback": false,
+  "observations": "Refreshed existing catalogue in UI. Fresh ChatGPT test called new reader. Backend catalogue/annotations were separately verified via installed and public OAuth acceptance; ChatGPT UI did not enumerate all 18 tools or expose localExecution metadata.",
+  "requestVerification": "Exact inputs preserved in saved acceptance prompt; ChatGPT reported unchanged arguments. Gateway intentionally logs no arguments or bodies. Canonical hashes below identify requested inputs, not an independent wire capture.",
+  "requests": [
+    {
+      "arguments": {
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000,
+        "url": "https://docs.python.org/3/tutorial/appetite.html"
+      },
+      "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+      "expectedContentAnchors": [
+        "Whetting Your Appetite",
+        "Python"
+      ],
+      "observedByChatGPT": {
+        "httpStatus": 200,
+        "expectedContentChecks": [
+          true,
+          true
+        ],
+        "markdownCharacters": 7635
+      }
+    },
+    {
+      "arguments": {
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000,
+        "url": "https://react.dev/learn"
+      },
+      "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+      "expectedContentAnchors": [
+        "Quick Start",
+        "components"
+      ],
+      "observedByChatGPT": {
+        "httpStatus": 200,
+        "expectedContentChecks": [
+          true,
+          true
+        ],
+        "markdownCharacters": 19751
+      }
+    },
+    {
+      "arguments": {
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000,
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+      },
+      "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+      "expectedContentAnchors": [
+        "Promise",
+        "fulfilled"
+      ],
+      "observedByChatGPT": {
+        "httpStatus": 200,
+        "expectedContentChecks": [
+          true,
+          true
+        ],
+        "markdownCharacters": 33290
+      }
+    },
+    {
+      "arguments": {
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000,
+        "url": "https://docs.firecrawl.dev/contributing/self-host"
+      },
+      "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+      "expectedContentAnchors": [
+        "Self",
+        "Docker"
+      ],
+      "observedByChatGPT": {
+        "httpStatus": 200,
+        "expectedContentChecks": [
+          true,
+          true
+        ],
+        "markdownCharacters": 15367
+      }
+    }
+  ],
+  "initialWave": {
+    "passed": 2,
+    "failed": 2,
+    "failure": "Remote tool queue wait exceeded; retry later",
+    "queueWaitLimitMs": 5000,
+    "timings": [
+      {
+        "receivedAt": "2026-11-16T18:45:41.476Z",
+        "tool": "local_web_read",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 10384,
+        "totalMs": 10387,
+        "activeCalls": 2,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 10368
+      },
+      {
+        "receivedAt": "2026-11-16T18:45:40.828Z",
+        "tool": "local_web_read",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 11063,
+        "totalMs": 11074,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 11010
+      }
+    ],
+    "limitation": "Old gateway omitted queue-rejection timing records; only the two successful roughly 11-second reads were retained. ChatGPT reported both other queue errors."
+  },
+  "queueFix": {
+    "queueWaitLimitMs": 60000,
+    "activeLimit": 2,
+    "pendingLimit": 4,
+    "executionDeadlineMs": 90000,
+    "maximumQueuePlusExecutionMs": 150000,
+    "executionDeadlineUnchanged": true,
+    "queueRejectionsNowRecorded": true
+  },
+  "finalWave": {
+    "independentCalls": 4,
+    "contentPassesReportedByChatGPT": 4,
+    "launchedTogetherReportedByChatGPT": true,
+    "callerElapsedMsReportedByChatGPT": 13756,
+    "gatewayObservedSpanMs": 10883,
+    "ingressOverlapPeak": 4,
+    "serviceOverlapPeak": 2,
+    "timings": [
+      {
+        "receivedAt": "2026-11-16T18:57:42.486Z",
+        "tool": "local_web_read",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 4264,
+        "totalMs": 5047,
+        "activeCalls": 2,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 4257,
+        "executionStarted": true,
+        "queueOutcome": "started"
+      },
+      {
+        "receivedAt": "2026-11-16T18:57:42.382Z",
+        "tool": "local_web_read",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 5569,
+        "totalMs": 6455,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 5558,
+        "executionStarted": true,
+        "queueOutcome": "started"
+      },
+      {
+        "receivedAt": "2026-11-16T18:57:42.489Z",
+        "tool": "local_web_read",
+        "isError": false,
+        "queueMs": 4269,
+        "bridgeMs": 4502,
+        "totalMs": 9551,
+        "activeCalls": 2,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 4487,
+        "executionStarted": true,
+        "queueOutcome": "started"
+      },
+      {
+        "receivedAt": "2026-11-16T18:57:42.504Z",
+        "tool": "local_web_read",
+        "isError": false,
+        "queueMs": 5571,
+        "bridgeMs": 4425,
+        "totalMs": 10761,
+        "activeCalls": 2,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 4410,
+        "executionStarted": true,
+        "queueOutcome": "started"
+      }
+    ],
+    "successfulCallsQueuedBeyondPreviousFiveSecondLimit": 1,
+    "timingScope": "Gateway span excludes ChatGPT reasoning and dispatch/return outside the gateway. Caller duration, when available, is separately labelled."
+  },
+  "connectedFormatChecks": {
+    "passed": 3,
+    "order": [
+      "formats",
+      "PDF",
+      "Q084"
+    ],
+    "timings": [
+      {
+        "receivedAt": "2026-11-16T18:48:45.767Z",
+        "tool": "local_web_read",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 2382,
+        "totalMs": 2407,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 2368
+      },
+      {
+        "receivedAt": "2026-11-16T18:48:58.026Z",
+        "tool": "local_web_read",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 2295,
+        "totalMs": 2297,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 2291
+      },
+      {
+        "receivedAt": "2026-11-16T18:49:08.760Z",
+        "tool": "local_web_read",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 4509,
+        "totalMs": 4511,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 4477
+      }
+    ],
+    "formats": {
+      "markdownCharacters": 7635,
+      "htmlCharacters": 14558,
+      "rawHtmlCharacters": 24214,
+      "links": 11,
+      "images": 1,
+      "contentStatus": "checked",
+      "articlePresent": true,
+      "navigationRetained": true
+    },
+    "pdf": {
+      "numPages": 2,
+      "totalPages": 9,
+      "laterSectionHeadingsAbsent": true,
+      "engineWarning": "skipTlsVerification unsupported; option was not supplied; requested page/content checks passed"
+    },
+    "Q084": {
+      "originalRequestedArgumentsSha256": "ae9e1096695d795c63329747b8596a67147654538fbbb50f5d4300c4abccf90e",
+      "groundingStatus": "row-column-and-unit-verified",
+      "convertedFieldsVerified": 4,
+      "independentlyComparedByChatGPTToReturnedMarkdown": true,
+      "quarters": [
+        {
+          "period": "Sep 2026",
+          "salesCrore": 21794,
+          "profitCrore": 411,
+          "salesRupees": 217940000000,
+          "profitRupees": 4110000000
+        },
+        {
+          "period": "Jun 2026",
+          "salesCrore": 15548,
+          "profitCrore": 718,
+          "salesRupees": 155480000000,
+          "profitRupees": 7180000000
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Two active requests; further requests wait in bounded queue.",
+    "Host may choose serial dispatch; interactive tool remains read/write and may be serialized.",
+    "No claim that annotations alone explain host behavior or that every site/features now match hosted Firecrawl.",
+    "Screenshots and negative/action compatibility were tested in installed acceptance, not repeated through ChatGPT in this run."
+  ]
+}

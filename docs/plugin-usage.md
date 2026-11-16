@@ -1,6 +1,6 @@
 # Using Local Web Crawler on this Mac
 
-Latest reader rollout: [read-only deployment](READ_ONLY_READER_2026-11-16.md). Local Web Crawler0.3.3 and Dharmesh Firecrawl1.0.4 default to `local_web_read`; interactive actions retain `firecrawl_scrape`. The earlier serialization finding is specific to the action-capable scrape path; separate calls to the existing read-only tool have demonstrated overlap. New-reader ChatGPT catalogue activation is pending while the Mac is locked.
+Latest reader rollout: [read-only deployment](READ_ONLY_READER_2026-11-16.md). Local Web Crawler0.3.3 and Dharmesh Firecrawl1.0.4 default to `local_web_read`; interactive actions retain `firecrawl_scrape`. The earlier serialization finding is specific to the action-capable scrape path; separate calls to the existing read-only tool have demonstrated overlap. The existing ChatGPT catalogue has been refreshed and the new reader verified: four independent reads passed in a measured 13.756-second caller wave, with four overlapping gateway arrivals and two active calls. The five-second queue expiry was corrected to a bounded 60-second wait, retaining two active/four pending calls and the existing 90-second execution deadline.
 
 **Local Web Crawler 0.3.2** (`local-web-crawler@dharmesh-local`) is installed and enabled in the personal marketplace. The installed cached launcher passed catalog and functional checks. The previous direct `firecrawl-local` MCP entry is disabled to avoid duplicate tools. An actual prompt using the plugin in a fresh desktop conversation remains to be checked.
 

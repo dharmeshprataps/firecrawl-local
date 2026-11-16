@@ -159,15 +159,15 @@ class WindowRate {
   }
 }
 class OwnerQueue {
-  constructor(concurrency = 2, maxPending = 4, waitMs = 5000) {this.concurrency = concurrency; this.maxPending = maxPending; this.waitMs = waitMs; this.owners = new Map();}
+  constructor(concurrency = 2, maxPending = 4, waitMs = 60000) {this.concurrency = concurrency; this.maxPending = maxPending; this.waitMs = waitMs; this.owners = new Map();}
   async run(owner, fn) {
     let queue = this.owners.get(owner);
     if (!queue) {queue = {active: 0, waiting: []}; this.owners.set(owner, queue);}
     if (queue.active >= this.concurrency) {
-      if (queue.waiting.length >= this.maxPending) throw new Error('Remote tool queue is full; retry later');
+      if (queue.waiting.length >= this.maxPending) throw Object.assign(new Error('Remote tool queue is full; retry later'), {queueOutcome: 'full'});
       await new Promise((resolve, reject) => {
         const waiter = {resolve, timer: null};
-        waiter.timer = setTimeout(() => {const index = queue.waiting.indexOf(waiter); if (index !== -1) queue.waiting.splice(index, 1); reject(new Error('Remote tool queue wait exceeded; retry later'));}, this.waitMs);
+        waiter.timer = setTimeout(() => {const index = queue.waiting.indexOf(waiter); if (index !== -1) queue.waiting.splice(index, 1); reject(Object.assign(new Error('Remote tool queue wait exceeded; retry later'), {queueOutcome: 'timeout'}));}, this.waitMs);
         waiter.timer.unref(); queue.waiting.push(waiter);
       });
     } else queue.active++;
@@ -198,10 +198,11 @@ async function readBody(req) {
   catch {const e = new Error('Invalid JSON-RPC body'); e.status = 400; throw e;}
 }
 export async function createGateway({auth, bridge = new LocalBridge({checkout: CHECKOUT}), publicBase = PUBLIC_BASE,
-  httpRateLimit = 60, toolRateLimit = 30, toolDeadlineMs = 90000, timingSink = null} = {}) {
+  httpRateLimit = 60, toolRateLimit = 30, toolDeadlineMs = 90000, queueWaitMs = 60000, timingSink = null} = {}) {
   if (!auth || publicBase !== PUBLIC_BASE) throw new Error('Reviewed public gateway configuration required');
+  if (!Number.isInteger(toolDeadlineMs) || toolDeadlineMs <= 0 || !Number.isInteger(queueWaitMs) || queueWaitMs <= 0) throw new Error('Positive bounded gateway deadlines required');
   const {Server, WebStandardStreamableHTTPServerTransport} = await sdk();
-  const httpRate = new WindowRate(httpRateLimit), toolRate = new WindowRate(toolRateLimit), queue = new OwnerQueue();
+  const httpRate = new WindowRate(httpRateLimit), toolRate = new WindowRate(toolRateLimit), queue = new OwnerQueue(2, 4, queueWaitMs);
   let catalog = null, catalogPromise = null, closing = false, activeCalls = 0;
   async function tools() {
     if (catalog) return catalog;
@@ -243,30 +244,42 @@ export async function createGateway({auth, bridge = new LocalBridge({checkout: C
       requestServer.setRequestHandler('tools/list', async () => ({tools: await tools()}));
       requestServer.setRequestHandler('tools/call', async request => {
         const {name, arguments: supplied = {}} = request.params;
+        let queuedAt, enteredService = false, lastGatewayTiming;
         try {
           if (!toolRate.take(owner.subject)) throw new Error('Remote tool rate exceeded; retry after one minute');
           const allowed = await tools();
           if (!allowed.some(tool => tool.name === name)) throw new Error('Tool is unavailable in the reviewed local policy');
           const args = validateArguments(name, supplied);
-          const queuedAt=Date.now();
+          queuedAt=Date.now();
           return await queue.run(owner.subject, async () => {
+            enteredService = true;
             const started=Date.now(), queueMs=started-queuedAt, active=++activeCalls;
             let timer, resultForTiming;
             try {
+              // Keep the existing execution deadline; queue wait is a separate
+              // bounded allowance (60s queue + 90s service with default values).
               const result = await Promise.race([bridge.callTool(name, args), new Promise((_, reject) => {timer = setTimeout(() => reject(new Error('Remote tool deadline exceeded')), toolDeadlineMs); timer.unref();})]);
               if (!result || typeof result !== 'object' || Buffer.byteLength(JSON.stringify(result)) > MAX_OUTPUT - 1024) throw new Error('Local tool response exceeds remote limit');
-              const localGateway={queueMs,bridgeMs:Date.now()-started,totalMs:Date.now()-receivedMs,activeCalls:active};
+              const localGateway={queueMs,bridgeMs:Date.now()-started,totalMs:Date.now()-receivedMs,activeCalls:active,executionStarted:true,queueOutcome:'started'};
               resultForTiming=result;
               return {...result,_meta:{...result._meta,localGateway}};
             } finally {
               clearTimeout(timer);activeCalls--;
               const proxy=resultForTiming?._meta?.localExecution;
-              try{timingSink?.({receivedAt,tool:name,queueMs,bridgeMs:Date.now()-started,totalMs:Date.now()-receivedMs,activeCalls:active,isError:!resultForTiming||resultForTiming.isError===true,proxyQueueMs:proxy?.queueMs,proxyServiceMs:proxy?.serviceMs});}catch{}
+              lastGatewayTiming={queueMs,bridgeMs:Date.now()-started,totalMs:Date.now()-receivedMs,activeCalls:active,executionStarted:true,queueOutcome:'started'};
+              try{timingSink?.({receivedAt,tool:name,...lastGatewayTiming,isError:!resultForTiming||resultForTiming.isError===true,proxyQueueMs:proxy?.queueMs,proxyServiceMs:proxy?.serviceMs});}catch{}
             }
           });
         } catch (error) {
+          if (queuedAt !== undefined && !enteredService) {
+            // Queue rejection never reaches the service callback/finally above.
+            // Record it once so missing work cannot look like successful silence.
+            const queueOutcome = error.queueOutcome === 'full' ? 'full' : 'timeout';
+            lastGatewayTiming={queueMs:Date.now()-queuedAt,bridgeMs:0,totalMs:Date.now()-receivedMs,activeCalls:0,executionStarted:false,queueOutcome};
+            try{timingSink?.({receivedAt,tool:name,...lastGatewayTiming,isError:true});}catch{}
+          }
           const safe = /^(Tool arguments|Private fixture|Only public|Remote crawls|Remote tool|Tool is unavailable|Local tool response)/.test(error.message) ? error.message : 'Local tool is unavailable; no hosted fallback was used';
-          return {isError: true, content: [{type: 'text', text: safe}]};
+          return {isError: true, content: [{type: 'text', text: safe}],...(lastGatewayTiming?{_meta:{localGateway:lastGatewayTiming}}:{})};
         }
       });
       const transport = new WebStandardStreamableHTTPServerTransport({sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MAX_INPUT});
