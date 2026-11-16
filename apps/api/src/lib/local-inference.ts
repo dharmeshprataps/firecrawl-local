@@ -1,6 +1,8 @@
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import { z } from "zod";
+import { TransportableError } from "./error";
+import { extractGroundedQuarterly, rejectUnsupportedNumbers, GroundingError } from "./grounded-quarterly";
 
 export const LOCAL_INFERENCE_ENDPOINT = "http://host.lima.internal:11435/api";
 export const LOCAL_INFERENCE_MODEL = "qwen2.5:3b";
@@ -9,10 +11,10 @@ export const LOCAL_OUTPUT_TOKENS = 1024;
 export const LOCAL_CONTEXT_TOKENS = 8192;
 const MAX_RESPONSE_BYTES = 256 * 1024;
 
-export class LocalInferenceError extends Error {
-  readonly code = "LOCAL_INFERENCE_UNAVAILABLE";
-  constructor(message: string, options?: ErrorOptions) {
-    super(message, options);
+export type LocalInferenceErrorCode = "LOCAL_INFERENCE_UNAVAILABLE" | "LOCAL_EXTRACTION_GROUNDING_FAILED";
+export class LocalInferenceError extends TransportableError {
+  constructor(message: string, options?: ErrorOptions, code: LocalInferenceErrorCode = "LOCAL_INFERENCE_UNAVAILABLE") {
+    super(code, message, options);
     this.name = "LocalInferenceError";
   }
 }
@@ -57,7 +59,7 @@ export function prepareLocalInput({ markdown, prompt, system, schema, previousWa
   const content = trimBytes(markdown, available * 2);
   const trimmed = content !== markdown;
   const warning = [previousWarning, trimmed ? "Local inference input was trimmed to its 6000-token approximate budget, including prompt and schema; facts beyond the retained page content were not analyzed." : undefined].filter(Boolean).join(" ") || undefined;
-  return { system: systemMessage, prompt: prefix + content + suffix, warning };
+  return { system: systemMessage, prompt: prefix + content + suffix, warning, sourceContent: content };
 }
 
 export async function generateLocalInference({ baseURL, modelName, markdown, prompt, system, schema, mode = "object", previousWarning, fetchImpl = fetch }: {
@@ -74,6 +76,19 @@ export async function generateLocalInference({ baseURL, modelName, markdown, pro
   const validate = mode === "object" && format && !zodSchema
     ? addFormats(new Ajv({ strict: false, allErrors: false, allowUnionTypes: true })).compile(format)
     : undefined;
+  if (mode === "object") {
+    try {
+      const grounded = extractGroundedQuarterly(markdown, prompt, format);
+      if (grounded) {
+        if (validate && !validate(grounded.extract)) throw new GroundingError("The grounded table values do not match the requested schema");
+        if (zodSchema && !zodSchema.safeParse(grounded.extract).success) throw new GroundingError("The grounded table values do not match the requested schema");
+        return { ...grounded, warning: previousWarning, numTokens: 0, totalUsage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 }, model: "deterministic-quarterly-table-v1" };
+      }
+    } catch (error) {
+      if (error instanceof GroundingError) throw new LocalInferenceError(error.message, { cause: error }, error.code);
+      throw error;
+    }
+  }
   const input = prepareLocalInput({ markdown, prompt, system, schema: format, previousWarning });
   let response: Response;
   try {
@@ -118,11 +133,13 @@ export async function generateLocalInference({ baseURL, modelName, markdown, pro
       } else if (validate && !validate(extract)) {
         throw new LocalInferenceError("Local inference JSON did not match the requested schema");
       }
+      rejectUnsupportedNumbers(extract, input.sourceContent);
     }
     const promptTokens = Number.isSafeInteger(result.prompt_eval_count) && result.prompt_eval_count >= 0 ? result.prompt_eval_count : 0;
     const completionTokens = Number.isSafeInteger(result.eval_count) && result.eval_count >= 0 ? result.eval_count : 0;
-    return { extract, warning: input.warning, numTokens: promptTokens, totalUsage: { promptTokens, completionTokens, totalTokens: promptTokens + completionTokens }, model: local.model };
+    return { extract, grounding: undefined, warning: input.warning, numTokens: promptTokens, totalUsage: { promptTokens, completionTokens, totalTokens: promptTokens + completionTokens }, model: local.model };
   } catch (error) {
+    if (error instanceof GroundingError) throw new LocalInferenceError(error.message, { cause: error }, error.code);
     if (error instanceof LocalInferenceError) throw error;
     throw new LocalInferenceError("Local inference failed or timed out; no cloud fallback was attempted", { cause: error });
   }

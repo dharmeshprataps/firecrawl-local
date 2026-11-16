@@ -305,7 +305,8 @@ export async function mapController(
     success: true as const,
     id: result.job_id,
     links: result.mapResults,
-    ...(warning && { warning }),
+    ...((result.warning || warning) && { warning: [result.warning, warning].filter(Boolean).join(" ") }),
+    ...(result.partial ? { partial: true, discoveryError: result.discoveryError } : {}),
   };
 
   return res.status(200).json(response);

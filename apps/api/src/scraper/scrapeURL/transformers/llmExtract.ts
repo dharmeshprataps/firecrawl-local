@@ -20,6 +20,7 @@ import {
 import { getModel } from "../../../lib/generic-ai";
 import { config } from "../../../config";
 import { generateLocalInference } from "../../../lib/local-inference";
+import type { ExtractionGrounding } from "../../../lib/grounded-quarterly";
 import { z } from "zod";
 import fs from "fs/promises";
 import Ajv from "ajv";
@@ -325,6 +326,7 @@ export async function generateCompletions({
   metadata,
 }: GenerateCompletionsOptions): Promise<{
   extract: any;
+  grounding?: ExtractionGrounding;
   numTokens: number;
   warning: string | undefined;
   totalUsage: TokenUsage;
@@ -1022,7 +1024,7 @@ export async function performLLMExtract(
       },
     };
 
-    const { extractedDataArray, warning, costLimitExceededTokenUsage } =
+    const { extractedDataArray, warning, costLimitExceededTokenUsage, grounding } =
       await extractData({
         extractOptions: generationOptions,
         urls: [meta.rewrittenUrl ?? meta.url],
@@ -1040,6 +1042,8 @@ export async function performLLMExtract(
       document.warning =
         warning + (document.warning ? " " + document.warning : "");
     }
+
+    if (grounding) document.metadata.extractionGrounding = { ...grounding };
 
     // IMPORTANT: here it only get's the last page!!!
     const extractedData =

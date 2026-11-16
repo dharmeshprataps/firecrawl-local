@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,rmSync,readdirSync,statSync}from'node:fs';
+import {tmpdir}from'node:os';
+import {join}from'node:path';
+import {createTimingSink,timingRecord}from'../metrics.mjs';
+test('timing records cannot retain arguments, credentials or page contents',()=>{
+ const record=timingRecord({receivedAt:'2026-11-16T00:00:00Z',tool:'firecrawl_scrape',queueMs:4,bridgeMs:20,activeCalls:2,authorization:'Bearer must-not-retain',url:'https://private.example',arguments:{password:'secret'},markdown:'body'});
+ assert.deepEqual(record,{receivedAt:'2026-11-16T00:00:00.000Z',tool:'firecrawl_scrape',isError:false,queueMs:4,bridgeMs:20,activeCalls:2});
+ assert.throws(()=>timingRecord({tool:'unreviewed_tool',receivedAt:'2026-11-16'}));
+});
+test('private timing log rotates within three bounded files',()=>{
+ const directory=mkdtempSync(join(tmpdir(),'crawler-timings-'));
+ try{
+  const sink=createTimingSink(directory,{maxBytes:512});
+  for(let i=0;i<30;i++)sink({receivedAt:new Date().toISOString(),tool:'local_web_status',queueMs:i,bridgeMs:2,totalMs:i+2,activeCalls:1});
+  const files=readdirSync(directory);assert.equal(files.length,3);
+  for(const file of files){const path=join(directory,file);assert.ok(statSync(path).size<=512);assert.equal(statSync(path).mode&0o777,0o600);for(const line of readFileSync(path,'utf8').trim().split('\n'))assert.equal(JSON.parse(line).tool,'local_web_status');}
+ }finally{rmSync(directory,{recursive:true,force:true});}
+});

@@ -2,6 +2,9 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+import threading
+import time
+import json
 
 SOURCE = Path(__file__).resolve().parents[1] / 'lib/local_tools.py'
 spec = importlib.util.spec_from_file_location('local_companions_test', SOURCE)
@@ -73,12 +76,11 @@ class CompanionTests(unittest.TestCase):
             self.attributes()
         self.assertEqual(len(self.calls), 1)
 
-    def test_batch_is_sequential_bounded_and_partial(self):
+    def test_batch_is_parallel_bounded_and_partial(self):
         active = []
         calls = []
 
         def request(method, path, payload=None, timeout=20):
-            self.assertFalse(active)
             active.append(payload['url'])
             calls.append((method, path, payload, timeout))
             active.pop()
@@ -90,13 +92,14 @@ class CompanionTests(unittest.TestCase):
         result = self.tools.call('local_web_batch_scrape', {'urls': ['https://example.com/ok', 'https://example.com/blocked']})
         self.assertEqual(result['status'], 'partial')
         self.assertEqual((result['completed'], result['failed']), (1, 1))
-        self.assertEqual(result['execution'], 'sequential local scrapes')
+        self.assertEqual(result['execution'], 'bounded parallel local scrapes')
+        self.assertEqual(result['concurrency'], 2)
         self.assertFalse(result['cloud_fallback'])
         self.assertEqual(len(result['documents'][0]['markdown']), 100000)
         self.assertTrue(result['documents'][0]['truncated'])
         self.assertEqual(result['documents'][0]['characters'], 100001)
         self.assertEqual(result['documents'][1]['status'], 'error')
-        self.assertEqual([c[2]['url'] for c in calls], ['https://example.com/ok', 'https://example.com/blocked'])
+        self.assertEqual({c[2]['url'] for c in calls}, {'https://example.com/ok', 'https://example.com/blocked'})
         self.assertTrue(all((c[0], c[1], c[2]['timeout'], c[3]) == ('POST', '/v2/scrape', 15000, 20) for c in calls))
         self.assertFalse((Path(self.temp.name) / 'monitors.sqlite3').exists())
 
@@ -116,3 +119,68 @@ class CompanionTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class AccuracyBoundaryTests(unittest.TestCase):
+    def test_batch_retains_target_404_in_successful_api_envelope(self):
+        def request(method,path,payload=None,timeout=20):
+            bad=payload['url'].endswith('/missing')
+            return {'success':True,'data':{'markdown':'Page not found' if bad else 'Useful intended content','metadata':{'statusCode':404 if bad else 200,'sourceURL':payload['url'],'title':'Missing' if bad else 'Present'}}}
+        with tempfile.TemporaryDirectory() as root:
+            tools=module.LocalTools(root,{},request)
+            result=tools.call('local_web_batch_scrape',{'urls':['https://example.com/one','https://example.com/missing','https://example.com/two']})
+        self.assertEqual((result['completed'],result['failed'],result['incomplete']),(2,1,0))
+        self.assertEqual(result['documents'][1]['http_status'],404)
+        self.assertEqual(result['documents'][1]['metadata']['title'],'Missing')
+        self.assertEqual(result['documents'][1]['error_code'],'TARGET_HTTP_ERROR')
+        self.assertEqual(result['status'],'partial')
+
+    def test_two_batch_requests_overlap_and_five_urls_remain_ordered(self):
+        lock=threading.Lock(); barrier=threading.Barrier(2); active=0; peak=0;calls=0
+        def request(method,path,payload=None,timeout=20):
+            nonlocal active,peak,calls
+            with lock:
+                active+=1;peak=max(peak,active);calls+=1;first_pair=calls<=2
+            if first_pair: barrier.wait(timeout=2)
+            time.sleep(0.01)
+            with lock: active-=1
+            return {'success':True,'data':{'markdown':'Ready '+payload['url'],'metadata':{'statusCode':200}}}
+        urls=['https://example.com/'+str(n)for n in range(5)]
+        with tempfile.TemporaryDirectory() as root:
+            result=module.LocalTools(root,{},request).call('local_web_batch_scrape',{'urls':urls})
+        self.assertEqual(peak,2);self.assertEqual(result['completed'],5)
+        self.assertEqual([d['url']for d in result['documents']],urls)
+
+    def test_loading_table_and_missing_expected_content_are_incomplete(self):
+        markdown='# Market\n\n| Symbol | Price |\n| --- | --- |\n| Loading… | |\n\nCopyright market.'
+        check=module.content_check({'markdown':markdown,'metadata':{'statusCode':200}})
+        self.assertEqual(check['status'],'incomplete')
+        self.assertIn('loading_table_without_rows',check['reasons'])
+        message=module.annotate_scrape_message({'result':{'content':[{'type':'text','text':json.dumps({'markdown':markdown,'metadata':{'statusCode':200}})}]}})
+        self.assertTrue(message['result']['isError'])
+        self.assertEqual(message['result']['structuredContent']['metadata']['statusCode'],200)
+        self.assertIn('incomplete',message['result']['structuredContent']['warning'])
+        self.assertEqual(module.content_check({'markdown':'NIFTY table ready'},['actual row'])['status'],'incomplete')
+
+    def test_populated_tables_and_loading_documentation_are_not_false_failures(self):
+        for markdown in ['Documentation for loading a module.', '| Symbol | Price |\n| --- | --- |\n| NIFTY 50 | 12345.67 |', 'An example:\n```markdown\n| A | B |\n| --- | --- |\n| Loading… | |\n```\nEnd.']:
+            check=module.content_check({'markdown':markdown,'metadata':{'statusCode':200}})
+            self.assertEqual(check['status'],'checked',markdown)
+            self.assertFalse(check['accuracyVerified'])
+
+    def test_explicit_expected_content_and_bounded_metadata(self):
+        with tempfile.TemporaryDirectory() as root:
+            def request(*args,**kwargs):return {'success':True,'data':{'markdown':'Some useful page','metadata':{'statusCode':200,'description':'x'*20000}}}
+            tools=module.LocalTools(root,{},request)
+            result=tools.call('local_web_batch_scrape',{'urls':['https://example.com'],'expectedContent':['required table row']})
+            page=result['documents'][0]
+            self.assertEqual((result['completed'],result['incomplete']),(0,1))
+            self.assertTrue(page['metadata_truncated'])
+            self.assertLess(len(json.dumps(page['metadata'])),16384)
+            for expected in [[],[''],['a']*11,42]:
+                with self.assertRaises(module.LocalToolError): tools.call('local_web_batch_scrape',{'urls':['https://example.com'],'expectedContent':expected})
+
+    def test_provider_error_keeps_machine_readable_code_and_http_status(self):
+        error=module.api_http_error(503,b'{"success":false,"code":"SEARCH_PROVIDER_UNAVAILABLE","error":"Temporary provider outage"}')
+        self.assertEqual(error.response()['code'],'SEARCH_PROVIDER_UNAVAILABLE')
+        self.assertEqual(error.response()['httpStatus'],503)
+        self.assertNotEqual(error.response()['code'],'INVALID_ARGUMENT')

@@ -31,13 +31,28 @@ describe("Bounded local inference", () => {
   });
   it("validates Zod output without coercing false or zero", async () => {
     const fetchImpl = vi.fn().mockResolvedValue(answer('{"value":0,"active":false}'));
-    const result = await generateLocalInference({ ...base, schema: z.object({ value: z.number(), active: z.boolean() }), fetchImpl });
+    const result = await generateLocalInference({ ...base, markdown: "Value 0. Active false.", schema: z.object({ value: z.number(), active: z.boolean() }), fetchImpl });
     expect(result.extract).toEqual({ value: 0, active: false });
   });
   it("returns summaries through the same local provider", async () => {
     const fetchImpl = vi.fn().mockResolvedValue(answer('{"summary":"The project value is 42."}'));
     const result = await generateLocalInference({ ...base, schema: { type: "object", properties: { summary: { type: "string" } }, required: ["summary"] }, prompt: "Summarize the page", fetchImpl });
     expect(result.extract.summary).toContain("42");
+  });
+  it("rejects a schema-valid number absent from the retained source without retry", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(answer('{"value":99999,"active":false}'));
+    await expect(generateLocalInference({ ...base, fetchImpl })).rejects.toMatchObject({ code: "LOCAL_EXTRACTION_GROUNDING_FAILED" });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+  it("uses deterministic source cells before context trimming, without contacting any model", async () => {
+    const fetchImpl = vi.fn();
+    const markdown = "Navigation ".repeat(3000) + "\n\n| | Sep 2026 | Jun 2026 |\n| --- | --- | --- |\n| Sales + | 21,794 | 15,548 |\n| Net Profit + | 411 | 718 |\n";
+    const schema = { type: "object", properties: { latestQuarter: { type: "string" }, latestSales: { type: "number" }, previousQuarter: { type: "string" }, previousSales: { type: "number" } }, required: ["latestQuarter", "latestSales", "previousQuarter", "previousSales"] };
+    const result = await generateLocalInference({ ...base, markdown, prompt: "Latest two quarters sales", schema, fetchImpl });
+    expect(result.extract).toEqual({ latestQuarter: "Sep 2026", latestSales: 21794, previousQuarter: "Jun 2026", previousSales: 15548 });
+    expect(result.grounding?.status).toBe("row-column-verified");
+    expect(result.totalUsage.totalTokens).toBe(0);
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
   it("surfaces provider outage with exactly one call and no fallback", async () => {
     const fetchImpl = vi.fn().mockRejectedValue(new Error("ECONNREFUSED"));

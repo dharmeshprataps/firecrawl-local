@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "suite": "correctness",
+  "timestamp": "2026-11-16T05:36:40.114352+00:00",
+  "api": "http://127.0.0.1:3012",
+  "fixture_origin": "http://fixtures.firecrawl.test:8765",
+  "cloud_fallback": false,
+  "status": "passed",
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "check": "quarterly-six-grounded-facts",
+      "status": "passed",
+      "evidence": {
+        "exact_facts": {
+          "latestQuarter": "Sep 2026",
+          "latestSales": 21794,
+          "latestNetProfit": 411,
+          "previousQuarter": "Jun 2026",
+          "previousSales": 15548,
+          "previousNetProfit": 718
+        },
+        "grounding_fields": 6,
+        "grounding_status": "row-column-verified"
+      },
+      "seconds": 1.427
+    },
+    {
+      "check": "quarterly-unsupported-conversion-rejected",
+      "status": "passed",
+      "evidence": {
+        "http_status": 500,
+        "code": "LOCAL_EXTRACTION_GROUNDING_FAILED",
+        "fabricated_json": false
+      },
+      "seconds": 0.5
+    },
+    {
+      "check": "pdf-fallback-full-nine",
+      "status": "passed",
+      "evidence": {
+        "parser_mode": "ocr",
+        "requested_max_pages": null,
+        "numPages": 9,
+        "totalPages": 9,
+        "outputs": {
+          "markdown": {
+            "characters": 5868,
+            "sha256": "c7b90e4945ffa28fd2e9a821c9a92c5c73a79714202ce26c0ed8ef2f9080b472",
+            "page_markers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "html": {
+            "characters": 5892,
+            "sha256": "f6010b3c104bbc49a803784cf54f4f99aa1e694cc2f01652e999b2a5ec79c2af",
+            "page_markers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      },
+      "seconds": 0.333
+    },
+    {
+      "check": "pdf-fallback-two-after-full",
+      "status": "passed",
+      "evidence": {
+        "parser_mode": "ocr",
+        "requested_max_pages": 2,
+        "numPages": 2,
+        "totalPages": 9,
+        "outputs": {
+          "markdown": {
+            "characters": 1304,
+            "sha256": "3dcab4a9eee0ef3edc2ebf0e6b251e5df48d0c6111e5aae353073b7415c1855b",
+            "page_markers": [
+              1,
+              2
+            ]
+          },
+          "html": {
+            "characters": 1328,
+            "sha256": "d422a7755585e0c81ef5c9e2ab2231806cac25a0f04804c01deb6ff687fff274",
+            "page_markers": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "seconds": 0.032
+    },
+    {
+      "check": "pdf-fallback-cap-above-total",
+      "status": "passed",
+      "evidence": {
+        "parser_mode": "ocr",
+        "requested_max_pages": 20,
+        "numPages": 9,
+        "totalPages": 9,
+        "outputs": {
+          "markdown": {
+            "characters": 5868,
+            "sha256": "c7b90e4945ffa28fd2e9a821c9a92c5c73a79714202ce26c0ed8ef2f9080b472",
+            "page_markers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "html": {
+            "characters": 5892,
+            "sha256": "f6010b3c104bbc49a803784cf54f4f99aa1e694cc2f01652e999b2a5ec79c2af",
+            "page_markers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      },
+      "seconds": 0.033
+    },
+    {
+      "check": "pdf-native-two",
+      "status": "passed",
+      "evidence": {
+        "parser_mode": "auto",
+        "requested_max_pages": 2,
+        "numPages": 2,
+        "totalPages": 9,
+        "outputs": {
+          "markdown": {
+            "characters": 1303,
+            "sha256": "b2c05ca8a30d97755496707e2629a839fc6baf1a087b6332a756b75957df1e74",
+            "page_markers": [
+              1,
+              2
+            ]
+          },
+          "html": {
+            "characters": 1342,
+            "sha256": "1acd46dc7e1369664dda4eb549f1af1a6d98b2d0ed52f661daf1cd786eb741fa",
+            "page_markers": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "seconds": 0.047
+    },
+    {
+      "check": "literal-python-react-inline-code",
+      "status": "passed",
+      "evidence": {
+        "languages": [
+          "python",
+          "jsx"
+        ],
+        "python_sha256": "c2cdd02965e326d650608a0f91352bc38bdfad6b04b862d26c795beb16be797d",
+        "jsx_sha256": "0df35a36f497f203f3413be4b2dd761fcc56890b39d3c96a0f4e124c52e8d3c5",
+        "inline_operators_exact": true,
+        "entities_decoded_once": true
+      },
+      "seconds": 0.187
+    },
+    {
+      "check": "loading-only-table-flagged",
+      "status": "passed",
+      "evidence": {
+        "content_status": "incomplete",
+        "reasons": [
+          "expected_content_missing",
+          "loading_table_without_rows"
+        ],
+        "accuracyVerified": false,
+        "markdown_sha256": "de39afa938166a0ac3ec140a4aedfa02271e8d688a95773680ef800b1ca8ac10",
+        "rendered": false
+      },
+      "seconds": 0.179
+    },
+    {
+      "check": "dynamic-table-rendered-and-ready",
+      "status": "passed",
+      "evidence": {
+        "content_status": "checked",
+        "reasons": [],
+        "accuracyVerified": false,
+        "markdown_sha256": "c3af9addfc3ab34103bd26d724343a2bbd4c1c003e3bd6be63ffd3ac8ad36a49",
+        "rendered": true
+      },
+      "seconds": 1.341
+    }
+  ],
+  "scope": "Deterministic private fixtures; not a public-site, anti-bot, OCR or hosted-parity benchmark."
+}

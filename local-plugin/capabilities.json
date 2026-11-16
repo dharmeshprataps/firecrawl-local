@@ -55,8 +55,8 @@
       "summary": "Manual hashes/excerpt checks, no scheduling or notifications."
     },
     "json_extraction": {
-      "status": "verified",
-      "summary": "Isolated local Ollama; no Cloud fallback."
+      "status": "verified-with-limitations",
+      "summary": "Recognized latest/previous quarterly sales and net-profit tables/schemas use deterministic header/row selection with source-cell provenance. Generic local LLM numerical-presence checks do not establish semantic accuracy; unsupported required financial fields fail closed. Inspect metadata.extractionGrounding."
     },
     "browser_actions": {
       "status": "verified",
@@ -84,7 +84,7 @@
     },
     "batch_scrape": {
       "status": "verified",
-      "summary": "At most five sequential public page reads through local_web_batch_scrape."
+      "summary": "At most five public page reads with two concurrent local requests, target HTTP status and explicit incomplete-content checks."
     },
     "pdf_text": {
       "status": "verified",
@@ -93,6 +93,10 @@
     "search_provider": {
       "status": "verified-with-limitations",
       "summary": "Web search returns useful results; upstream public engines can rate-limit or refuse queries. Map inventory can be incomplete."
+    },
+    "content_readiness": {
+      "status": "local-alternative",
+      "summary": "Conservative loading-table/HTTP checks and optional expectedContent assertions; these do not verify numerical accuracy."
     }
   }
 }

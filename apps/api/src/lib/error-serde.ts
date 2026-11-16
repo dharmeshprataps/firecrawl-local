@@ -40,6 +40,9 @@ import { UnsafeDomainBlockedError } from "./threat-protection/error";
 
 // TODO: figure out correct typing for this
 const errorMap: Record<ErrorCodes, any> = {
+  // Local inference failures must retain their typed code across the worker queue.
+  LOCAL_INFERENCE_UNAVAILABLE: TransportableError,
+  LOCAL_EXTRACTION_GROUNDING_FAILED: TransportableError,
   // Terms responses are API-level, never transported through workers.
   THIRD_PARTY_DATA_TERMS_REQUIRED: null,
   // Local provider/capability failures are handled in the API, not workers.

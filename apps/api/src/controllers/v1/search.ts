@@ -277,6 +277,8 @@ export async function searchController(
         url: d.url,
         title: d.title,
         description: d.description,
+        ...(d.date ? { date: d.date } : {}),
+        ...(d.publishedDate ? { publishedDate: d.publishedDate } : {}),
       })) as Document[];
     }
 

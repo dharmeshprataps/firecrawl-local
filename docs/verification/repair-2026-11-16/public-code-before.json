@@ -1,0 +1,784 @@
+{
+  "python": {
+    "htmlSha256": "66dd6f8c24f573efaf3e8c0341e5e8448592f277882d3796cdd00aa9fa7ed8e1",
+    "markdownSha256": "bcbd1d773aba70ac902f9fac080d2f433f1b45f7444d800295a80e71158e6a48",
+    "htmlPreCount": 42,
+    "markdownFenceCount": 42,
+    "exactBlocks": 42,
+    "changedBlocks": 0,
+    "omissions": [],
+    "extras": [],
+    "entries": [
+      {
+        "sourceIndex": 0,
+        "markdownIndex": 0,
+        "status": "exact",
+        "sha256": "e1cba8ad7d1bc37b9532f3aaf30139c58f3e816defe81a969881099b451b21b8"
+      },
+      {
+        "sourceIndex": 1,
+        "markdownIndex": 1,
+        "status": "exact",
+        "sha256": "db04732c11ba840cb2268aa456ea7963804e9fd0fe79073f4851ff092630e55e"
+      },
+      {
+        "sourceIndex": 2,
+        "markdownIndex": 2,
+        "status": "exact",
+        "sha256": "65c2517c79ae08dedef2f0acd3de8e2853d5898c6f3cebad860514c9fe97ea12"
+      },
+      {
+        "sourceIndex": 3,
+        "markdownIndex": 3,
+        "status": "exact",
+        "sha256": "d1a34e9448628449a3c610262e8d3ce5d44676b75eae3836c214727cc8323039"
+      },
+      {
+        "sourceIndex": 4,
+        "markdownIndex": 4,
+        "status": "exact",
+        "sha256": "567ba64df98c16f29f1098c00ae8208bed4d7091d2ebe34884cb07907a95ac1e"
+      },
+      {
+        "sourceIndex": 5,
+        "markdownIndex": 5,
+        "status": "exact",
+        "sha256": "adff2d7baa58206a40f2bc43cad87ceccaea3e874bbe5e71f5cdf4d48937900c"
+      },
+      {
+        "sourceIndex": 6,
+        "markdownIndex": 6,
+        "status": "exact",
+        "sha256": "5281de8ac2f909a897c7db5df9268a0c34f71eb24ee9e6135332ab3ff75c3295"
+      },
+      {
+        "sourceIndex": 7,
+        "markdownIndex": 7,
+        "status": "exact",
+        "sha256": "1731c83b47c9ae171d053611fd638c3843e0863224486502a02e1b58b2e402de"
+      },
+      {
+        "sourceIndex": 8,
+        "markdownIndex": 8,
+        "status": "exact",
+        "sha256": "5e2131c7b3af25a96aeb8393029c2b27a35d43b270cf9877cbef5f4dffe88120"
+      },
+      {
+        "sourceIndex": 9,
+        "markdownIndex": 9,
+        "status": "exact",
+        "sha256": "4d85fad5b1594d56d18fc2329920269a213e7b3a8bda12348faca5c800bac3dc"
+      },
+      {
+        "sourceIndex": 10,
+        "markdownIndex": 10,
+        "status": "exact",
+        "sha256": "b8c235ddbf975e5c12745f4694577a37cbb58b1c81ade8e8cda0cfe7b9dd7d3b"
+      },
+      {
+        "sourceIndex": 11,
+        "markdownIndex": 11,
+        "status": "exact",
+        "sha256": "65ef40f0e2163bb0d48ec641e145f47180046301a07f187236755b475c978363"
+      },
+      {
+        "sourceIndex": 12,
+        "markdownIndex": 12,
+        "status": "exact",
+        "sha256": "c8b133bc4a9550fc2ea7680388e38404ccb7c79ef220a1a454098c1c43d9717d"
+      },
+      {
+        "sourceIndex": 13,
+        "markdownIndex": 13,
+        "status": "exact",
+        "sha256": "b0986272f47041a8647778ecfee3e054a84108ddf6eae37821b09997396678bb"
+      },
+      {
+        "sourceIndex": 14,
+        "markdownIndex": 14,
+        "status": "exact",
+        "sha256": "d0ba0ab289b173a5515b647441d766e9f952a8def741dd6ffb148da020c8a28d"
+      },
+      {
+        "sourceIndex": 15,
+        "markdownIndex": 15,
+        "status": "exact",
+        "sha256": "93a90ab6f0044a159a09b2f6634a5f20e6726b53cde6d34a7c3bdc6015d4f67f"
+      },
+      {
+        "sourceIndex": 16,
+        "markdownIndex": 16,
+        "status": "exact",
+        "sha256": "6126b4c0c52a275a1a4779c3e3f7b050fa763f31a66c8114117d301d32e01dbe"
+      },
+      {
+        "sourceIndex": 17,
+        "markdownIndex": 17,
+        "status": "exact",
+        "sha256": "a993515d1f760149b763f0510273c87c328b41daae50419ff83dc1ba2397d45b"
+      },
+      {
+        "sourceIndex": 18,
+        "markdownIndex": 18,
+        "status": "exact",
+        "sha256": "32997685ae20b4cf0d670b1ca9f11d9df7ffa83562a1a2c7eb857bbef351e290"
+      },
+      {
+        "sourceIndex": 19,
+        "markdownIndex": 19,
+        "status": "exact",
+        "sha256": "f064add23e422cba83def40c07b75ada552d32898fa5aecd268b1f811ab477d9"
+      },
+      {
+        "sourceIndex": 20,
+        "markdownIndex": 20,
+        "status": "exact",
+        "sha256": "f1a3c2148ee34280f9db7cff8f0b75f789408748da0ea33a5979d370b950e1a8"
+      },
+      {
+        "sourceIndex": 21,
+        "markdownIndex": 21,
+        "status": "exact",
+        "sha256": "18642a229a4ee48a8bbc1cc386e374d275474e4e7d67ec442e83689221279764"
+      },
+      {
+        "sourceIndex": 22,
+        "markdownIndex": 22,
+        "status": "exact",
+        "sha256": "f8a4aba467f15b9b3d27cee047e7723906f7594c8d519d01a60c5d1f8ec670c9"
+      },
+      {
+        "sourceIndex": 23,
+        "markdownIndex": 23,
+        "status": "exact",
+        "sha256": "6a48505338fd92d84d87cde9a25524e9999c66dec1b5bb8b544da008da0f2fe8"
+      },
+      {
+        "sourceIndex": 24,
+        "markdownIndex": 24,
+        "status": "exact",
+        "sha256": "f7a3a48458e8b0e6e6cc47f65cb5c4ab682842b29ad256dd1d77ffc671e5dba5"
+      },
+      {
+        "sourceIndex": 25,
+        "markdownIndex": 25,
+        "status": "exact",
+        "sha256": "83da011a844af7b2cd3dd4edbc7c1b85b35fdecd20a0ba4a9a32fd2e93444ee3"
+      },
+      {
+        "sourceIndex": 26,
+        "markdownIndex": 26,
+        "status": "exact",
+        "sha256": "67a568fb97229367afe6c13952c1d51db5626bb1e6ddf09d54638622bcb8801d"
+      },
+      {
+        "sourceIndex": 27,
+        "markdownIndex": 27,
+        "status": "exact",
+        "sha256": "68f3d6d92f31c96d89b9804ac27ffc239be5d3d5743eab0775d47ced9216d8d2"
+      },
+      {
+        "sourceIndex": 28,
+        "markdownIndex": 28,
+        "status": "exact",
+        "sha256": "984a7528105eb6ba8f82f16fe21ea46bf76b104ab44d3b209807c67ef2380310"
+      },
+      {
+        "sourceIndex": 29,
+        "markdownIndex": 29,
+        "status": "exact",
+        "sha256": "ee09198fea950ec9b84db9cfee60f66a5ab4cfb47c0bf31e1e95ab0c9111fefd"
+      },
+      {
+        "sourceIndex": 30,
+        "markdownIndex": 30,
+        "status": "exact",
+        "sha256": "337ace515f3fe7ff76081114c4f2b753cd0d51617d0b3e6e0600a191769391c1"
+      },
+      {
+        "sourceIndex": 31,
+        "markdownIndex": 31,
+        "status": "exact",
+        "sha256": "f3d066b5b1fc34dbc1e4d22651ebb1d4bbf8f87ab36877a323788d20dd30c0fa"
+      },
+      {
+        "sourceIndex": 32,
+        "markdownIndex": 32,
+        "status": "exact",
+        "sha256": "3577ed93b6e2cebd9c74ba66cdb5a27b9569284d411149e70ca27a9652120e51"
+      },
+      {
+        "sourceIndex": 33,
+        "markdownIndex": 33,
+        "status": "exact",
+        "sha256": "1bf4b28c1617123e5f606c99efaa22cfa41f824b52ae2260771c90289d72f55a"
+      },
+      {
+        "sourceIndex": 34,
+        "markdownIndex": 34,
+        "status": "exact",
+        "sha256": "dced5a81a71d11e2fa9f0a373874d24a3b917f90d32747a2182be882b07d427e"
+      },
+      {
+        "sourceIndex": 35,
+        "markdownIndex": 35,
+        "status": "exact",
+        "sha256": "0bcc0f81bebab1d1a7cf7c6d24a1f20cee31f4a263bac7adef1b779b12d116f5"
+      },
+      {
+        "sourceIndex": 36,
+        "markdownIndex": 36,
+        "status": "exact",
+        "sha256": "6d32020f1035ff02a2eb28cb9d05020ad6f5b22203ee86574ab664534bf91744"
+      },
+      {
+        "sourceIndex": 37,
+        "markdownIndex": 37,
+        "status": "exact",
+        "sha256": "bd398ecf8c19d3d7bd8009503a2ff88f6a046a21f9b4614c244fcd7aa63d6bc0"
+      },
+      {
+        "sourceIndex": 38,
+        "markdownIndex": 38,
+        "status": "exact",
+        "sha256": "6a7f6fe5a01e418951ee9593af23d458683b9221c9c62509d5f3629b7e2f14e2"
+      },
+      {
+        "sourceIndex": 39,
+        "markdownIndex": 39,
+        "status": "exact",
+        "sha256": "21f971e5baa871241f0c309346beda63bb4f6ffb2433f98435aa26e8c19d8c30"
+      },
+      {
+        "sourceIndex": 40,
+        "markdownIndex": 40,
+        "status": "exact",
+        "sha256": "0b02b4b7ee0684df9c0c63a6b056dbfcd994ceaaaa150464e4cd17873b81de3e"
+      },
+      {
+        "sourceIndex": 41,
+        "markdownIndex": 41,
+        "status": "exact",
+        "sha256": "e51685976f569736853dc5a39958680842bc82b50ba11914ca5795013f37059c"
+      }
+    ],
+    "normalization": "Decode HTML character references; BR and cm-line wrappers represent one line boundary; remove only list-container indentation from nested Markdown fences; ignore trailing LF differences. Blank-line removal used for diagnosis only, not pass.",
+    "literalDiagnostics": {
+      "backslashNInHtmlPreText": 8,
+      "backslashNInMarkdownCode": 8,
+      "backslashFollowedByLFInHtmlPreText": 1,
+      "backslashFollowedByLFInMarkdownCode": 1,
+      "backslashFollowedByLFInWholeMarkdown": 1,
+      "addedBlankLines": 0,
+      "operatorCounts": {
+        "**": {
+          "htmlPreText": 4,
+          "markdownCode": 4
+        },
+        "//": {
+          "htmlPreText": 1,
+          "markdownCode": 1
+        },
+        "%": {
+          "htmlPreText": 2,
+          "markdownCode": 2
+        },
+        "<": {
+          "htmlPreText": 12,
+          "markdownCode": 12
+        },
+        ">": {
+          "htmlPreText": 358,
+          "markdownCode": 358
+        },
+        "<=": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        ">=": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "!=": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "==": {
+          "htmlPreText": 1,
+          "markdownCode": 1
+        },
+        "=>": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "===": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "&&": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "||": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        }
+      },
+      "preservedBackslashLFBlock": {
+        "sourceIndex": 12,
+        "sha256": "c8b133bc4a9550fc2ea7680388e38404ccb7c79ef220a1a454098c1c43d9717d"
+      }
+    },
+    "reviewConclusion": "All 42 rendered HTML pre blocks are present and exact after trailing-LF and Markdown list-container handling; two fences occur inside list items. No operator or indentation changes."
+  },
+  "react": {
+    "htmlSha256": "daf21b380ca972396aea8f976dca4bad7391f526f62939452a7c0685dffea026",
+    "markdownSha256": "b9c8e21b84d9da5f4093dcc190b06ea9f348001e6fd88310f955165400e2f28c",
+    "htmlPreCount": 24,
+    "markdownFenceCount": 24,
+    "exactBlocks": 7,
+    "changedBlocks": 17,
+    "omissions": [],
+    "extras": [],
+    "entries": [
+      {
+        "sourceIndex": 0,
+        "markdownIndex": 0,
+        "status": "changed",
+        "sourceSha256": "fd63cec154e6812b1e42c3fe8c856fe156a22fd456c5d77b3ec1b265f71bb854",
+        "markdownSha256": "0b2e5a4aca31c31162a117499916e5d544db75ec3817c31ef9180875b316249a",
+        "sourceStats": {
+          "lines": 5,
+          "blankLines": 0,
+          "nonblankLines": 5
+        },
+        "markdownStats": {
+          "lines": 9,
+          "blankLines": 4,
+          "nonblankLines": 5
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 1,
+        "markdownIndex": 1,
+        "status": "changed",
+        "sourceSha256": "afdcc1dd3ad34a48d2d9f52809b73a79671523acf18dbd4705da605386c5d38a",
+        "markdownSha256": "507089a599dd50e2b80f5edda6defeaa23d680169ca3dcb1bf65f138af2bcec1",
+        "sourceStats": {
+          "lines": 8,
+          "blankLines": 0,
+          "nonblankLines": 8
+        },
+        "markdownStats": {
+          "lines": 15,
+          "blankLines": 7,
+          "nonblankLines": 8
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 2,
+        "markdownIndex": 2,
+        "status": "exact",
+        "sha256": "f6df574c9899d760e5151432ba7d8648d5357c571f5ee061f29532a14d791be9"
+      },
+      {
+        "sourceIndex": 3,
+        "markdownIndex": 3,
+        "status": "changed",
+        "sourceSha256": "5c067e5c2c94cbbe51cae416e823a92442d18af508a405652f49d0b99eff515a",
+        "markdownSha256": "3582259d79730e5c7a4121b2e36e4826dd16374389af8778c6cd218e4fb543ca",
+        "sourceStats": {
+          "lines": 8,
+          "blankLines": 0,
+          "nonblankLines": 8
+        },
+        "markdownStats": {
+          "lines": 15,
+          "blankLines": 7,
+          "nonblankLines": 8
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 4,
+        "markdownIndex": 4,
+        "status": "exact",
+        "sha256": "a777721b46184c2ad6fe1d69caa80e14bde779319cbca4d432047ef8113f30aa"
+      },
+      {
+        "sourceIndex": 5,
+        "markdownIndex": 5,
+        "status": "changed",
+        "sourceSha256": "72ceae5a7574e311425e11296471462fca2c6578bebffbc42c6600c33420947c",
+        "markdownSha256": "e4f44cdeea08dbc81867fa134320299c09b62ccebb444b5b83bb713e078bb8e0",
+        "sourceStats": {
+          "lines": 4,
+          "blankLines": 0,
+          "nonblankLines": 4
+        },
+        "markdownStats": {
+          "lines": 7,
+          "blankLines": 3,
+          "nonblankLines": 4
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 6,
+        "markdownIndex": 6,
+        "status": "changed",
+        "sourceSha256": "ece27778f0ce1024cd32021efa204603527345d3f3b8ae55a9fd3ff337e5c249",
+        "markdownSha256": "d251cf3954d69ff4c219da56389d11a62d6d2516ca1bfdf666939411500c4920",
+        "sourceStats": {
+          "lines": 5,
+          "blankLines": 0,
+          "nonblankLines": 5
+        },
+        "markdownStats": {
+          "lines": 9,
+          "blankLines": 4,
+          "nonblankLines": 5
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 7,
+        "markdownIndex": 7,
+        "status": "changed",
+        "sourceSha256": "0140125ceb82270a8b66caec305b2b1f8a240dc0b1b3d1981cce799fdfda6937",
+        "markdownSha256": "75c40525ef9c7a9c1634f0c293e2827212e1730a5cc1117c112f3be7967d6c46",
+        "sourceStats": {
+          "lines": 6,
+          "blankLines": 0,
+          "nonblankLines": 6
+        },
+        "markdownStats": {
+          "lines": 11,
+          "blankLines": 5,
+          "nonblankLines": 6
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 8,
+        "markdownIndex": 8,
+        "status": "exact",
+        "sha256": "7c6078f06ef74e773fcd5c1ec5ae7d384a7da203afbcfc779578e6e96095669a"
+      },
+      {
+        "sourceIndex": 9,
+        "markdownIndex": 9,
+        "status": "changed",
+        "sourceSha256": "6994352da864689e4f30722786c9249ad4ccc6c86b4c68e0c0d8375a928322f0",
+        "markdownSha256": "d3b5af828441b13be7bc1b2c9e266c6030b37fc534539c462e84bd2039691874",
+        "sourceStats": {
+          "lines": 11,
+          "blankLines": 0,
+          "nonblankLines": 11
+        },
+        "markdownStats": {
+          "lines": 21,
+          "blankLines": 10,
+          "nonblankLines": 11
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 10,
+        "markdownIndex": 10,
+        "status": "changed",
+        "sourceSha256": "609b05d144577d9fe9822cb790b6841dceb2851b7ce9206a28ad9452b91187aa",
+        "markdownSha256": "6aa5526bcfbd4df36a92144dfc3763a6db5259db9104c73717e35f7370781e80",
+        "sourceStats": {
+          "lines": 7,
+          "blankLines": 0,
+          "nonblankLines": 7
+        },
+        "markdownStats": {
+          "lines": 13,
+          "blankLines": 6,
+          "nonblankLines": 7
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 11,
+        "markdownIndex": 11,
+        "status": "changed",
+        "sourceSha256": "0befaec2c058791e2c968b9f25b13e89aee3b322c6c20ac2b48f998855cef47f",
+        "markdownSha256": "226279aec3d2ee3c2ac21d8d67b106ce345390d46b6a4f9c1eecab2a7b7c3570",
+        "sourceStats": {
+          "lines": 3,
+          "blankLines": 0,
+          "nonblankLines": 3
+        },
+        "markdownStats": {
+          "lines": 5,
+          "blankLines": 2,
+          "nonblankLines": 3
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 12,
+        "markdownIndex": 12,
+        "status": "changed",
+        "sourceSha256": "04186787446fd5f68c9f5c00200077f7ec63a48050ff9ba460d11513a709430d",
+        "markdownSha256": "401372424905fe57ac58fe4d1a4102fa5d340496750114cd15f93b707da127a4",
+        "sourceStats": {
+          "lines": 5,
+          "blankLines": 0,
+          "nonblankLines": 5
+        },
+        "markdownStats": {
+          "lines": 9,
+          "blankLines": 4,
+          "nonblankLines": 5
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 13,
+        "markdownIndex": 13,
+        "status": "changed",
+        "sourceSha256": "90ac63dec6aafb95da68a14daf24ae058574bd5e8304450d798a16d92778c204",
+        "markdownSha256": "945ed596a6c6d2fae3a65c28bc07d6ffde07da447ad36776798ce108a9c18ccc",
+        "sourceStats": {
+          "lines": 9,
+          "blankLines": 1,
+          "nonblankLines": 8
+        },
+        "markdownStats": {
+          "lines": 17,
+          "blankLines": 9,
+          "nonblankLines": 8
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 14,
+        "markdownIndex": 14,
+        "status": "exact",
+        "sha256": "f6726433e5d41b8d264fa59b9a47e32505c7d8c11baed9cc9d652aa7e6041e99"
+      },
+      {
+        "sourceIndex": 15,
+        "markdownIndex": 15,
+        "status": "changed",
+        "sourceSha256": "e9b4f8679431a162d3e0a367b723acb4b935242bf09254f04ef29e464020ba39",
+        "markdownSha256": "ed717d4c4691449107ffe5462f60e999584c6a1e3b2c74fe68d2dc8746f7a7a5",
+        "sourceStats": {
+          "lines": 11,
+          "blankLines": 1,
+          "nonblankLines": 10
+        },
+        "markdownStats": {
+          "lines": 21,
+          "blankLines": 11,
+          "nonblankLines": 10
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 16,
+        "markdownIndex": 16,
+        "status": "exact",
+        "sha256": "34aeebe8414c0af971926555e4c33f2bd6273ae093fd91452a5c41625562d808"
+      },
+      {
+        "sourceIndex": 17,
+        "markdownIndex": 17,
+        "status": "changed",
+        "sourceSha256": "b7d4c8d813454e6ef7e006784d036b43ad8488af595a99b87eeadfaf942281c5",
+        "markdownSha256": "df0ed252a65f434df6d2a4420c5c1f44024fb48b67b9c10ec4c25f2c3fb80ccb",
+        "sourceStats": {
+          "lines": 3,
+          "blankLines": 0,
+          "nonblankLines": 3
+        },
+        "markdownStats": {
+          "lines": 5,
+          "blankLines": 2,
+          "nonblankLines": 3
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 18,
+        "markdownIndex": 18,
+        "status": "changed",
+        "sourceSha256": "49a5144e54c44bc504ba55ee150fd6ea05669f4b809b4d15c84e1869e9592ac3",
+        "markdownSha256": "d3b0391d2bc40a0b20dbda6f71a0e85df6bca76fb6fb5ed6d237ff6865cb47a9",
+        "sourceStats": {
+          "lines": 13,
+          "blankLines": 2,
+          "nonblankLines": 11
+        },
+        "markdownStats": {
+          "lines": 25,
+          "blankLines": 14,
+          "nonblankLines": 11
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 19,
+        "markdownIndex": 19,
+        "status": "exact",
+        "sha256": "5a85e83e7b125373cd5a9467022ee94f4a3aea99a1f4d7a726812e5e1f536a1b"
+      },
+      {
+        "sourceIndex": 20,
+        "markdownIndex": 20,
+        "status": "changed",
+        "sourceSha256": "e3f467457c5fc6c3f88888656549bc215d48e2a70b144ae5207244ef121d8150",
+        "markdownSha256": "7ac88a238fefbba1128e3f07d0dbf8ce0896fcab3412d3f807e7d8a78d9563fd",
+        "sourceStats": {
+          "lines": 19,
+          "blankLines": 3,
+          "nonblankLines": 16
+        },
+        "markdownStats": {
+          "lines": 37,
+          "blankLines": 21,
+          "nonblankLines": 16
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 21,
+        "markdownIndex": 21,
+        "status": "changed",
+        "sourceSha256": "fd600e46b554f494b4c6de886be4b73c3e418a58be8d51012bfca46540f1fe82",
+        "markdownSha256": "3be64c71644f7876e3b359568036b2ce6e9c4f48f7b1bff349085b1a037855da",
+        "sourceStats": {
+          "lines": 15,
+          "blankLines": 2,
+          "nonblankLines": 13
+        },
+        "markdownStats": {
+          "lines": 29,
+          "blankLines": 16,
+          "nonblankLines": 13
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 22,
+        "markdownIndex": 22,
+        "status": "changed",
+        "sourceSha256": "b190f3e4d16463cf52da28fd6600ab60c1a422b0a3207f464ce5904968f14e69",
+        "markdownSha256": "1a0ffe9a2702bf7aa6795be96587a9596f3c644c6301953e8d0abac06ad16e56",
+        "sourceStats": {
+          "lines": 7,
+          "blankLines": 0,
+          "nonblankLines": 7
+        },
+        "markdownStats": {
+          "lines": 13,
+          "blankLines": 6,
+          "nonblankLines": 7
+        },
+        "nonblankLinesExact": true,
+        "syntaxAndIndentationExactOnNonblankLines": true
+      },
+      {
+        "sourceIndex": 23,
+        "markdownIndex": 23,
+        "status": "exact",
+        "sha256": "caa4deaa3cf890d68c956973430c4465cfe52bd6b5db017097ef38d2daa664b8"
+      }
+    ],
+    "normalization": "Decode HTML character references; BR and cm-line wrappers represent one line boundary; remove only list-container indentation from nested Markdown fences; ignore trailing LF differences. Blank-line removal used for diagnosis only, not pass.",
+    "literalDiagnostics": {
+      "backslashNInHtmlPreText": 0,
+      "backslashNInMarkdownCode": 0,
+      "backslashFollowedByLFInHtmlPreText": 0,
+      "backslashFollowedByLFInMarkdownCode": 0,
+      "backslashFollowedByLFInWholeMarkdown": 0,
+      "addedBlankLines": 122,
+      "operatorCounts": {
+        "**": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "//": {
+          "htmlPreText": 3,
+          "markdownCode": 3
+        },
+        "%": {
+          "htmlPreText": 1,
+          "markdownCode": 1
+        },
+        "<": {
+          "htmlPreText": 83,
+          "markdownCode": 83
+        },
+        ">": {
+          "htmlPreText": 85,
+          "markdownCode": 85
+        },
+        "<=": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        ">=": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "!=": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "==": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "=>": {
+          "htmlPreText": 2,
+          "markdownCode": 2
+        },
+        "===": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        },
+        "&&": {
+          "htmlPreText": 1,
+          "markdownCode": 1
+        },
+        "||": {
+          "htmlPreText": 0,
+          "markdownCode": 0
+        }
+      }
+    },
+    "reviewConclusion": "All 24 code blocks are present. In this capture, 17 blocks contain 122 added blank lines from duplicate cm-line/terminal-BR separators; every nonblank line retains literal syntax and indentation. The five plain-pre blocks and two single-line wrapper blocks are exact.",
+    "lineWrapperStructures": {
+      "preWithCmLines": 19,
+      "preWithoutCmLines": 5,
+      "cmLines": 141,
+      "cmLinesWithTerminalBr": 122,
+      "genuinelyBlankCmLines": 9,
+      "cmLinesWithNonterminalBr": 0,
+      "nestedCmLines": 0
+    }
+  }
+}

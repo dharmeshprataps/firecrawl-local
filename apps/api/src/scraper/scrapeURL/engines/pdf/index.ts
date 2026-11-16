@@ -622,7 +622,12 @@ export async function scrapePDF(meta: Meta): Promise<EngineScrapeResult> {
           }),
         },
         tempFilePath,
+        maxPages,
       );
+      // The fallback reports the page range actually rendered; native detection
+      // can fail or provide only a predicted/capped count. Use parser evidence.
+      effectivePageCount = result.pagesProcessed ?? effectivePageCount;
+      totalPageCount ??= result.totalPages;
     }
 
     return {

@@ -3,12 +3,15 @@ export type PDFProcessorResult = {
   markdown?: string;
   /**
    * Pages the underlying engine actually processed for this request.
-   * Currently populated only by fire-pdf (via OcrSuccessBody.pages_processed).
-   * Optional because older fire-pdf builds and the runpodMU / pdf-parse
-   * engines don't report it. Consumers must treat undefined as "no signal"
+   * Populated by fire-pdf (via OcrSuccessBody.pages_processed) and pdf-parse
+   * (via numrender).
+   * Optional because older fire-pdf builds and the RunPod MU engine
+   * do not report it. Consumers must treat undefined as "no signal"
    * and fall back to whatever upstream metadata pass set.
    */
   pagesProcessed?: number;
+  /** Original document length when the parser can determine it. */
+  totalPages?: number;
 };
 
 export type PdfMetadata = {

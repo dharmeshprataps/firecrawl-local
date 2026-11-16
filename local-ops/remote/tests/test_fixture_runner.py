@@ -19,7 +19,7 @@ LOADER.exec_module(RUNNER)
 
 class FixtureRunnerTests(unittest.TestCase):
     def exercise(self, *, suite_status=0, restore_failure=False, start_failure=False,
-                 runtime_failure=False, loaded=True, lock_held=False, review_only=False):
+                 runtime_failure=False, loaded=True, lock_held=False, review_only=False, suite=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             state = root / '.local-state/remote-gateway'
@@ -45,6 +45,10 @@ class FixtureRunnerTests(unittest.TestCase):
                 if str(command[1]).endswith('production-heartbeat.py'):
                     events.append('production-heartbeat')
                     return SimpleNamespace(returncode=0, stdout='')
+                if str(command[1]).endswith('correctness.py'):
+                    self.assertEqual(command[2:], ['--guarded-run'])
+                    events.append('correctness-test')
+                    return SimpleNamespace(returncode=suite_status, stdout='')
                 if str(command[1]).endswith('heartbeat.py'):
                     events.append('test')
                     return SimpleNamespace(returncode=suite_status, stdout='')
@@ -62,7 +66,7 @@ class FixtureRunnerTests(unittest.TestCase):
                 if runtime_failure and not value and 'production-up' in events:
                     raise RuntimeError('Synthetic runtime isolation failure')
 
-            argv = ['run-fixture-tests'] + (['--review'] if review_only else [])
+            argv = ['run-fixture-tests'] + (['--review'] if review_only else []) + (['--suite', suite] if suite else [])
             try:
                 with patch.object(RUNNER, 'ROOT', root), patch.object(RUNNER, 'run', side_effect=operation), \
                      patch.object(RUNNER, 'merged_fixture_review'), patch.object(RUNNER, 'runtime_fixture_value', side_effect=runtime), \
@@ -111,6 +115,18 @@ class FixtureRunnerTests(unittest.TestCase):
         result, events = self.exercise(lock_held=True)
         self.assertEqual(result, 1)
         self.assertEqual(events, [])
+
+    def test_correctness_routes_only_after_fixture_guard_and_restores(self):
+        result, events = self.exercise(suite='correctness')
+        self.assertEqual(result, 0)
+        self.assertEqual(events, ['review', 'runtime-production', 'stop', 'fixture-up', 'runtime-fixture',
+                                  'correctness-test', 'production-up', 'runtime-production', 'review', 'production-heartbeat', 'start'])
+
+    def test_correctness_failure_still_restores_before_gateway_restart(self):
+        result, events = self.exercise(suite='correctness', suite_status=1)
+        self.assertEqual(result, 1)
+        self.assertIn('correctness-test', events)
+        self.assertLess(events.index('runtime-production', events.index('production-up')), events.index('start'))
 
     def test_review_never_changes_services(self):
         result, events = self.exercise(review_only=True)

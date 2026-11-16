@@ -1,0 +1,66 @@
+{
+  "kind": "bounded-stdio-path-diagnostic",
+  "phase": "before",
+  "limits": {
+    "apiWorkers": 2,
+    "browserPages": 2
+  },
+  "runs": [
+    {
+      "concurrency": 1,
+      "elapsedMs": 1813,
+      "responses": [
+        {
+          "host": "docs.python.org",
+          "elapsedMs": 1155,
+          "success": true,
+          "characters": 102456
+        },
+        {
+          "host": "developer.mozilla.org",
+          "elapsedMs": 657,
+          "success": true,
+          "characters": 59976
+        }
+      ],
+      "dispatch": [
+        {
+          "transport": "node-http",
+          "dispatchMs": 6
+        },
+        {
+          "transport": "node-http",
+          "dispatchMs": 1158
+        }
+      ]
+    },
+    {
+      "concurrency": 2,
+      "elapsedMs": 858,
+      "responses": [
+        {
+          "host": "developer.mozilla.org",
+          "elapsedMs": 754,
+          "success": true,
+          "characters": 59976
+        },
+        {
+          "host": "docs.python.org",
+          "elapsedMs": 858,
+          "success": true,
+          "characters": 102456
+        }
+      ],
+      "dispatch": [
+        {
+          "transport": "node-http",
+          "dispatchMs": 1
+        },
+        {
+          "transport": "node-http",
+          "dispatchMs": 1
+        }
+      ]
+    }
+  ]
+}

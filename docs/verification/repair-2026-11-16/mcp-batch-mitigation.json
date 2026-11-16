@@ -1,0 +1,89 @@
+{
+  "kind": "authenticated-four-page-batch-mitigation",
+  "startedAt": "2026-11-16T05:53:49.518Z",
+  "finishedAt": "2026-11-16T05:53:53.534Z",
+  "elapsedMs": 4016,
+  "status": "completed",
+  "completed": 4,
+  "failed": 0,
+  "incomplete": 0,
+  "concurrency": 2,
+  "cloudFallback": false,
+  "isError": false,
+  "responses": [
+    {
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "httpStatus": 200,
+      "status": "completed",
+      "characters": 103343,
+      "returnedCharacters": 100000,
+      "truncated": true,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "elapsedMs": 1128,
+      "success": true
+    },
+    {
+      "url": "https://docs.python.org/3/library/functools.html",
+      "httpStatus": 200,
+      "status": "completed",
+      "characters": 41582,
+      "returnedCharacters": 41582,
+      "truncated": false,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "elapsedMs": 880,
+      "success": true
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "httpStatus": 200,
+      "status": "completed",
+      "characters": 72179,
+      "returnedCharacters": 72179,
+      "truncated": false,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "elapsedMs": 644,
+      "success": true
+    },
+    {
+      "url": "https://react.dev/learn",
+      "httpStatus": 200,
+      "status": "completed",
+      "characters": 19751,
+      "returnedCharacters": 19751,
+      "truncated": false,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "elapsedMs": 827,
+      "success": true
+    }
+  ],
+  "success": true,
+  "notes": [
+    "Separate from24-request connector profile.",
+    "Two exploratory calls before this one returned completed4/failed0/incomplete0 in4297ms and3606ms, but their document content was not inspected because the diagnostic parser looked for results rather than documents. This report validates the actual documents field.",
+    "At most two local reads concurrently; no production limits changed."
+  ]
+}
