@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dev-6af9b813977881919922baecb2bdee22",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Private connection to Firecrawl running on my Mac. Public-web research, scraping, extraction and bounded crawling; no Firecrawl Cloud fallback.",
   "author": {
     "name": "App developer"

@@ -114,8 +114,10 @@ export async function verify({ origin = PUBLIC_ORIGIN } = {}) {
     });
     await check('reviewed-tool-catalog', async () => {
       const result = await rpc('tools/list');
-      must(result.tools?.length === 17 && result.tools.every(tool => tool.securitySchemes?.some(scheme => scheme.type === 'oauth2' && scheme.scopes?.includes(SCOPE))), 'MCP_CATALOG_INVALID');
+      must(result.tools?.length === 18 && result.tools.every(tool => tool.securitySchemes?.some(scheme => scheme.type === 'oauth2' && scheme.scopes?.includes(SCOPE))), 'MCP_CATALOG_INVALID');
       must(result.tools.some(tool => tool.name === 'firecrawl_scrape') && !result.tools.some(tool => /agent|browser_create/.test(tool.name)), 'MCP_POLICY_CATALOG_INVALID');
+      const read = result.tools.find(tool => tool.name === 'local_web_read');
+      must(read?.annotations?.readOnlyHint === true && read.annotations.destructiveHint === false && read.annotations.openWorldHint === true && !read.inputSchema?.properties?.actions, 'READ_ONLY_CATALOG_INVALID');
       return { tools: result.tools.length, oauthScoped: true };
     });
     await check('local-api-readiness-through-mcp', async () => {
@@ -123,7 +125,7 @@ export async function verify({ origin = PUBLIC_ORIGIN } = {}) {
       must(status.ready === true, 'LOCAL_API_NOT_READY'); return { ready: true };
     });
     await check('public-python-page-scrape', async () => {
-      const response = toolJson(await tool('firecrawl_scrape', { url: 'https://docs.python.org/3/library/asyncio.html', formats: ['markdown'], onlyMainContent: true, maxAge: 0 }));
+      const response = toolJson(await tool('local_web_read', { url: 'https://docs.python.org/3/library/asyncio.html', formats: ['markdown'], onlyMainContent: true, maxAge: 0 }));
       const document = response.data || response;
       must(typeof document.markdown === 'string' && document.markdown.length > 1000 && /asyncio/.test(document.markdown), 'PUBLIC_SCRAPE_CONTENT_INVALID');
       return { markdownCharacters: document.markdown.length, expectedContent: true, sourceHost: 'docs.python.org' };

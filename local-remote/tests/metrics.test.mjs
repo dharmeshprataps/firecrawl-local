@@ -18,3 +18,7 @@ test('private timing log rotates within three bounded files',()=>{
   for(const file of files){const path=join(directory,file);assert.ok(statSync(path).size<=512);assert.equal(statSync(path).mode&0o777,0o600);for(const line of readFileSync(path,'utf8').trim().split('\n'))assert.equal(JSON.parse(line).tool,'local_web_status');}
  }finally{rmSync(directory,{recursive:true,force:true});}
 });
+test('read-only reader timing identity is retained without page or credential data',()=>{
+ const record=timingRecord({receivedAt:'2026-11-16T00:00:00Z',tool:'local_web_read',bridgeMs:15,activeCalls:2,url:'https://private.example',arguments:{actions:['secret']},headers:{authorization:'secret'},markdown:'body'});
+ assert.deepEqual(record,{receivedAt:'2026-11-16T00:00:00.000Z',tool:'local_web_read',isError:false,bridgeMs:15,activeCalls:2});
+});

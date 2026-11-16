@@ -7,7 +7,13 @@ import {createGateway, MAX_INPUT, validateArguments, validateRuntimeBoundary, as
 const names = ['firecrawl_scrape', 'firecrawl_map', 'firecrawl_crawl', 'firecrawl_check_crawl_status', 'firecrawl_search',
   'local_web_capabilities', 'local_web_status', 'local_web_attributes', 'local_web_batch_scrape', 'local_web_monitor_create',
   'local_web_monitor_list', 'local_web_monitor_get', 'local_web_monitor_update', 'local_web_monitor_run', 'local_web_monitor_delete',
-  'local_web_monitor_checks', 'local_web_monitor_check'];
+  'local_web_monitor_checks', 'local_web_monitor_check', 'local_web_read'];
+function catalogTool(name) {
+  return name === 'local_web_read'
+    ? {name, description: name, annotations: {readOnlyHint: true, destructiveHint: false, openWorldHint: true},
+      inputSchema: {type: 'object', properties: {url: {type: 'string'}}, required: ['url'], additionalProperties: false}}
+    : {name, description: name, inputSchema: {type: 'object', properties: {}}};
+}
 const auth = {
   async handle() {return false;},
   authenticate(req) {
@@ -18,7 +24,7 @@ const auth = {
   challenge(res) {res.writeHead(401, {'WWW-Authenticate': 'Bearer resource_metadata="https://dharmeshprataps.world/.well-known/oauth-protected-resource/firecrawl/mcp"'}); res.end();},
 };
 function bridge(overrides = {}) {
-  return {listTools: async () => ({tools: names.map(name => ({name, description: name, inputSchema: {type: 'object', properties: {}}}))}),
+  return {listTools: async () => ({tools: names.map(catalogTool)}),
     callTool: async (name, args) => ({content: [{type: 'text', text: JSON.stringify({name, args})}]}), close: async () => {}, ...overrides};
 }
 async function fixture(t, options = {}) {
@@ -67,13 +73,15 @@ test('stateless initialization has truthful remote instructions', async t => {
   const result = await response.json(); assert.equal(result.id, 7); assert.equal(result.result.serverInfo.name, 'local-web-crawler-remote');
   assert.match(result.result.instructions, /authenticated remote/);
 });
-test('catalog preserves the exact reviewed seventeen tools and remote crawl cap', async t => {
+test('catalog preserves the exact reviewed eighteen tools and remote crawl cap', async t => {
   const {request} = await fixture(t);
   const response = await request({jsonrpc: '2.0', id: 2, method: 'tools/list', params: {}});
-  const result = await response.json(); assert.equal(result.result.tools.length, 17);
+  const result = await response.json(); assert.equal(result.result.tools.length, 18);
   assert.deepEqual(new Set(result.result.tools.map(tool => tool.name)), new Set(names));
   assert.deepEqual(result.result.tools[0].securitySchemes, [{type: 'oauth2', scopes: ['firecrawl:use']}]);
   assert.equal(result.result.tools.find(tool => tool.name === 'firecrawl_crawl').inputSchema.properties.limit.maximum, 5);
+  assert.deepEqual(result.result.tools.find(tool => tool.name === 'local_web_read').annotations,
+    {readOnlyHint: true, destructiveHint: false, openWorldHint: true});
 });
 test('unreviewed tools and arbitrary RPC methods cannot reach the bridge', async t => {
   let calls = 0; const {request} = await fixture(t, {bridge: bridge({callTool: async () => {calls++;}})});
@@ -93,6 +101,62 @@ test('remote URL and crawl limits reject private fixture arguments', () => {
   assert.throws(() => validateArguments('firecrawl_scrape', {url: 'https://example.org', actions: [{selector: 'http%3A%2F%2Ffixtures.firecrawl.test%3A8765%2F'}]}));
   assert.throws(() => validateArguments('firecrawl_crawl', {url: 'https://example.org', limit: 6}));
   assert.equal(validateArguments('firecrawl_crawl', {url: 'https://example.org'}).limit, 5);
+});
+test('read-only reads retain public URL policy and reject interactive/provider options', async t => {
+  for (const url of ['http://fixtures.firecrawl.test:8765/', 'http://127.0.0.1/', 'http://0x7f000001/', 'http://[::1]/', 'file:///etc/passwd', 'http://user:pass@example.org/']) {
+    assert.throws(() => validateArguments('local_web_read', {url}));
+  }
+  let calls = 0;
+  const {request} = await fixture(t, {bridge: bridge({callTool: async () => {calls++; return {content: []};}})});
+  for (const option of ['actions', 'profile', 'session', 'headers', 'webhook', 'proxy', 'alexandria', 'requestId', 'domainTools', 'toolDetail', 'zeroDataRetention']) {
+    const body = await (await request(call('local_web_read', {url: 'https://example.org/', [option]: option === 'actions' ? [] : null}))).json();
+    assert.equal(body.result.isError, true, option); assert.equal(calls, 0, option);
+  }
+  // The existing interactive tool keeps its reviewed action contract.
+  const original = {url: 'https://example.org/', actions: [{type: 'click', selector: 'a.next'}]};
+  assert.equal(validateArguments('firecrawl_scrape', original), original);
+});
+test('read-only nested options reject hidden writes while JSON schema remains data', () => {
+  const url = 'https://example.org/';
+  for (const options of [
+    {jsonOptions: {prompt: 'Read title', actions: []}},
+    {queryOptions: {prompt: 'Read title', headers: {Authorization: 'unreviewed'}}},
+    {screenshotOptions: {headers: {}}},
+    {screenshotOptions: {viewport: {width: 800, height: 600, actions: []}}},
+    {pdfOptions: {maxPages: 2, webhook: 'https://example.org/'}},
+    {location: {country: 'IN', profile: {name: 'saved'}}},
+    {formats: [{type: 'json', actions: []}]},
+  ]) assert.throws(() => validateArguments('local_web_read', {url, ...options}), /read-only options/);
+  const schema = {type: 'object', properties: {actions: {type: 'string'}, headers: {type: 'string'}}};
+  const args = {url, formats: ['markdown', 'json'], jsonOptions: {prompt: 'Read literal source fields', schema}};
+  assert.deepEqual(validateArguments('local_web_read', args), args);
+});
+test('read-only full-format option values are checked before forwarding', () => {
+  const args = {url: 'https://example.org/document.pdf', formats: ['markdown', 'html', 'rawHtml', 'links', 'images', 'json', 'summary', 'screenshot'],
+    jsonOptions: {prompt: 'Read title', schema: {type: 'object'}}, queryOptions: {prompt: 'Read title', mode: 'freeform'},
+    screenshotOptions: {fullPage: true, quality: 80, viewport: {width: 800, height: 600}}, pdfOptions: {maxPages: 2}, parsers: ['pdf'],
+    onlyMainContent: true, redactPII: false, includeTags: ['main'], excludeTags: ['nav'], waitFor: 250, mobile: false,
+    skipTlsVerification: false, removeBase64Images: true, location: {country: 'IN', languages: ['en']}, storeInCache: false,
+    maxAge: 0, lockdown: false, timeout: 45000, expectedContent: ['Expected title']};
+  assert.deepEqual(validateArguments('local_web_read', args), args);
+  for (const options of [{timeout: 0}, {timeout: 1.5}, {maxAge: -1}, {waitFor: NaN}, {onlyMainContent: 'true'},
+    {includeTags: [null]}, {formats: ['branding']}, {parsers: ['pdf', 'pdf']}, {pdfOptions: {maxPages: 0}},
+    {pdfOptions: {maxPages: true}}, {jsonOptions: {schema: []}}, {queryOptions: {mode: 'freeform'}},
+    {queryOptions: {prompt: 'x', mode: 'other'}}, {screenshotOptions: {viewport: {width: 0, height: 600}}},
+    {location: {languages: 'en'}}, {expectedContent: []}]) {
+    assert.throws(() => validateArguments('local_web_read', {url: args.url, ...options}), /read-only options/);
+  }
+});
+test('read-only calls keep their tool identity, independent RPC IDs and local timings', async t => {
+  const records = [];
+  const {request} = await fixture(t, {timingSink: record => records.push(record)});
+  const result = await (await request(call('local_web_read', {url: 'https://example.org/', formats: ['html'], storeInCache: false}, 'read-37'))).json();
+  assert.equal(result.id, 'read-37'); assert.equal(result.result.isError, undefined);
+  const forwarded = JSON.parse(result.result.content[0].text);
+  assert.equal(forwarded.name, 'local_web_read'); assert.equal(forwarded.args.storeInCache, false);
+  assert.equal(result.result._meta.localGateway.activeCalls, 1);
+  assert.equal(records.length, 1); assert.equal(records[0].tool, 'local_web_read');
+  assert.equal('arguments' in records[0], false);
 });
 test('invalid JSON, batches and oversized inputs are bounded', async t => {
   const {request} = await fixture(t);
@@ -131,6 +195,17 @@ test('oversized outputs are rejected before remote transmission', async t => {
 test('catalog drift fails closed', async t => {
   const {request} = await fixture(t, {bridge: bridge({listTools: async () => ({tools: names.map(name => ({name: name === 'firecrawl_search' ? 'firecrawl_agent' : name, inputSchema: {type: 'object'}}))})})});
   const result = await (await request(call())).json(); assert.equal(result.result.isError, true);
+});
+test('read-only catalog drift cannot mislabel an interactive tool as read-only', async t => {
+  for (const change of [tool => {tool.annotations.readOnlyHint = false;}, tool => {delete tool.annotations;},
+    tool => {tool.annotations.openWorldHint = false;}, tool => {tool.inputSchema.properties.actions = {type: 'array'};},
+    tool => {tool.inputSchema.additionalProperties = true;}]) {
+    const tools = names.map(catalogTool); change(tools.find(tool => tool.name === 'local_web_read'));
+    let calls = 0;
+    const {request} = await fixture(t, {bridge: bridge({listTools: async () => ({tools}), callTool: async () => {calls++;}})});
+    const result = await (await request(call('local_web_read', {url: 'https://example.org/'}))).json();
+    assert.equal(result.result.isError, true); assert.equal(calls, 0);
+  }
 });
 test('runtime public boundary requires both reviewed running services with fixtures explicitly disabled', async () => {
   const good = [
