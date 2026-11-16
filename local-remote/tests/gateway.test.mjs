@@ -177,10 +177,45 @@ test('HTTP and owner tool rate limits are enforced', async t => {
 });
 test('two active tools and at most four queued calls per owner', async t => {
   let active = 0, peak = 0, release; const gate = new Promise(resolve => {release = resolve;});
-  const {request} = await fixture(t, {bridge: bridge({callTool: async () => {active++; peak = Math.max(peak, active); await gate; active--; return {content: [{type: 'text', text: 'done'}]};}})});
+  const records = [];
+  const {request} = await fixture(t, {timingSink: record => records.push(record), bridge: bridge({callTool: async () => {active++; peak = Math.max(peak, active); await gate; active--; return {content: [{type: 'text', text: 'done'}]};}})});
   const pending = Array.from({length: 8}, (_, id) => request(call('local_web_status', {}, id)).then(response => response.json()));
   await delay(100); assert.equal(active, 2); release();
   const results = await Promise.all(pending); assert.equal(peak, 2); assert.equal(results.filter(body => body.result.isError).length, 2);
+  assert.equal(records.length, 8);
+  const refused = records.filter(record => record.queueOutcome === 'full');
+  assert.equal(refused.length, 2); assert.ok(refused.every(record => record.executionStarted === false && record.bridgeMs === 0 && record.isError));
+});
+test('a bounded longer queue admits all four slow reads without increasing execution capacity', async t => {
+  for (const [queueWaitMs, expectedErrors] of [[20, 2], [200, 0]]) {
+    let active = 0, peak = 0, calls = 0;
+    const records = [];
+    const {request} = await fixture(t, {queueWaitMs, toolDeadlineMs: 1000, timingSink: record => records.push(record),
+      bridge: bridge({callTool: async () => {calls++; active++; peak = Math.max(peak, active); await delay(60); active--; return {content: [{type: 'text', text: 'page'}]};}})});
+    const results = await Promise.all(Array.from({length: 4}, (_, id) => request(call('local_web_read', {url: 'https://example.org/' + id}, id)).then(response => response.json())));
+    assert.equal(results.filter(body => body.result.isError).length, expectedErrors, 'queue wait ' + queueWaitMs);
+    assert.equal(calls, 4 - expectedErrors); assert.equal(peak, 2); assert.equal(records.length, 4);
+    assert.equal(records.filter(record => !record.executionStarted).length, expectedErrors);
+  }
+});
+test('queue expiry emits one failure record and does not dispatch expired work', async t => {
+  let calls = 0, release; const gate = new Promise(resolve => {release = resolve;});
+  const records = [];
+  const {request} = await fixture(t, {queueWaitMs: 20, toolDeadlineMs: 1000, timingSink: record => records.push(record),
+    bridge: bridge({callTool: async () => {calls++; await gate; return {content: [{type: 'text', text: 'page'}]};}})});
+  const first = [request(call('local_web_read', {url: 'https://example.org/a'}, 1)), request(call('local_web_read', {url: 'https://example.org/b'}, 2))];
+  const until = Date.now() + 500; while (calls < 2 && Date.now() < until) await delay(1);
+  assert.equal(calls, 2);
+  const expired = await (await request(call('local_web_read', {url: 'https://example.org/expired'}, 3))).json();
+  assert.equal(expired.result.isError, true); assert.match(expired.result.content[0].text, /queue wait exceeded/);
+  assert.equal(calls, 2); assert.equal(records.length, 1);
+  assert.deepEqual(Object.fromEntries(['executionStarted', 'queueOutcome', 'bridgeMs', 'activeCalls', 'isError'].map(key => [key, records[0][key]])),
+    {executionStarted: false, queueOutcome: 'timeout', bridgeMs: 0, activeCalls: 0, isError: true});
+  assert.equal(expired.result._meta.localGateway.executionStarted, false);
+  release(); await Promise.all(first.map(async response => (await response).json()));
+  assert.equal(records.length, 3); assert.equal(records.filter(record => record.queueOutcome === 'timeout').length, 1);
+  const next = await (await request(call('local_web_read', {url: 'https://example.org/next'}, 4))).json();
+  assert.equal(next.result.isError, undefined); assert.equal(calls, 3);
 });
 test('tool deadlines and bridge errors return safe generic failures', async t => {
   const {request} = await fixture(t, {toolDeadlineMs: 20, bridge: bridge({callTool: async () => new Promise(() => {})})});

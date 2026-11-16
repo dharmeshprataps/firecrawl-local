@@ -8,6 +8,8 @@ export function timingRecord(input){
   const clean={receivedAt:new Date(input.receivedAt).toISOString(),tool:input.tool,isError:input.isError===true};
   for(const key of durations)if(Number.isFinite(input[key])&&input[key]>=0)clean[key]=Math.round(input[key]);
   if(Number.isInteger(input.activeCalls)&&input.activeCalls>=0&&input.activeCalls<=2)clean.activeCalls=input.activeCalls;
+  if(typeof input.executionStarted==='boolean')clean.executionStarted=input.executionStarted;
+  if(['started','full','timeout'].includes(input.queueOutcome))clean.queueOutcome=input.queueOutcome;
   return clean;
 }
 export function createTimingSink(directory,{maxBytes=10000000}={}){

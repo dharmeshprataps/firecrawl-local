@@ -22,3 +22,10 @@ test('read-only reader timing identity is retained without page or credential da
  const record=timingRecord({receivedAt:'2026-11-16T00:00:00Z',tool:'local_web_read',bridgeMs:15,activeCalls:2,url:'https://private.example',arguments:{actions:['secret']},headers:{authorization:'secret'},markdown:'body'});
  assert.deepEqual(record,{receivedAt:'2026-11-16T00:00:00.000Z',tool:'local_web_read',isError:false,bridgeMs:15,activeCalls:2});
 });
+test('queue outcomes retain only enumerated state and never error details',()=>{
+ const base={receivedAt:'2026-11-16T00:00:00Z',tool:'local_web_read',bridgeMs:0,queueMs:21,totalMs:22,activeCalls:0,isError:true};
+ assert.deepEqual(timingRecord({...base,executionStarted:false,queueOutcome:'timeout',error:'private-sentinel',arguments:{token:'private-sentinel'}}),
+  {...base,receivedAt:'2026-11-16T00:00:00.000Z',executionStarted:false,queueOutcome:'timeout'});
+ const invalid=timingRecord({...base,executionStarted:'false',queueOutcome:'secret-sentinel'});
+ assert.equal('executionStarted' in invalid,false);assert.equal('queueOutcome' in invalid,false);
+});

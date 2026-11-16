@@ -6,7 +6,7 @@
     "new_readonly_cases": 11
   },
   "node_regression_tests": {
-    "passed": 44
+    "passed": 47
   },
   "required_source_checks": "passed after final verifier/source changes",
   "independent_adapter_review": "passed, no blocking findings",
@@ -20,12 +20,16 @@
   },
   "desktop_version": "0.3.3",
   "chatgpt_plugin_version": "1.0.4",
-  "chatgpt_catalog_refresh": "pending: Mac locked, browser control unavailable",
-  "new_reader_calls_through_connected_app": "not yet verified",
+  "chatgpt_catalog_refresh": "verified in existing ChatGPT connection; UI version 1.0.4",
+  "new_reader_calls_through_connected_app": "verified: four independent calls passed; ingress peak 4 and two active calls",
   "raw_api_loopback": "127.0.0.1:3012",
   "gateway_tools": 18,
   "configured_active_calls": 2,
   "cloud_fallback": false,
   "native_containers_rebuilt": false,
-  "source_checker_sha256": "7f3a19f08c42bc24941c6fe69b7fdf611d731a9a3ff45bb6c28f65148924bfeb"
+  "source_checker_sha256": "7f3a19f08c42bc24941c6fe69b7fdf611d731a9a3ff45bb6c28f65148924bfeb",
+  "connected_app_verified_at_utc": "2026-11-16T18:59:50.626343+00:00",
+  "connected_app_evidence": "connected-app-acceptance.json",
+  "queue_wait_limit_ms": 60000,
+  "execution_deadline_ms": 90000
 }

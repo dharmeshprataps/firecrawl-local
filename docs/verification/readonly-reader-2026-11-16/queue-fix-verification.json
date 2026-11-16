@@ -1,0 +1,42 @@
+{
+  "queueFixFiles": [
+    {
+      "path": "local-remote/gateway.mjs",
+      "sha256": "3fcbdf5dd2d81fc1577c9b8dce2df46fc7ff037e0927c063b0d5ecce15de022e"
+    },
+    {
+      "path": "local-remote/metrics.mjs",
+      "sha256": "6204f4bc1a2ea69509a4847696d565ac6175e46209cd90b10c3dd21dcd06aa59"
+    },
+    {
+      "path": "local-remote/tests/gateway.test.mjs",
+      "sha256": "467a8ab29799f309308287d6d3c5ef345abeada4d062996c15d2c9cf6dfa26b4"
+    },
+    {
+      "path": "local-remote/tests/metrics.test.mjs",
+      "sha256": "d6d55edec097a9eba8c106a216fa5ab00929bca27ec78bce4113c625f005340d"
+    }
+  ],
+  "gatewayAndMetricsStagedTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "completeNodeRegressions": {
+    "passed": 47,
+    "failed": 0
+  },
+  "adapterRegressions": {
+    "passed": 51,
+    "failed": 0
+  },
+  "requiredSourceChecks": "passed",
+  "independentReview": "passed; total-deadline scope expansion removed before deployment",
+  "liveGateway": "restarted and running",
+  "productionConfigReview": "passed; loopback3012;API5GiB/browser3GiB;private fixture exceptions disabled",
+  "nativeContainersRebuilt": false,
+  "screenshotProofsPrivate": true,
+  "runtimeQueueWaitMs": 60000,
+  "executionDeadlineMs": 90000,
+  "queuePlusExecutionBoundMs": 150000,
+  "callerMayApplyTighterTimeout": true
+}

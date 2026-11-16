@@ -18,21 +18,30 @@ No native container rebuild, resource-limit change, new public route, paid provi
 | Check | Result |
 | --- | --- |
 | Adapter regressions | 51/51, including the previous 40 and 11 reader boundary/protocol cases |
-| Node auth/bridge/gateway/metrics regressions | 44/44 |
+| Node auth/bridge/gateway/metrics regressions | 47/47, including bounded queue regressions |
 | Required source checks | Passed |
 | Installed desktop acceptance | 9/9 |
 | Authenticated public OAuth acceptance | 12/12; 18-tool catalogue and new-reader content verified; test credentials revoked |
 | Private screenshot | Real JPEG rendered correctly; title/body/navigation visually inspected |
+| Actual connected ChatGPT App | Four independent reader calls passed; ingress overlap peak 4 and two active calls; three additional format/PDF/financial checks passed |
 | ChatGPT source publication | 1.0.4 saved; all four source files read back; App identity and metadata preserved |
 
 Desktop acceptance launched the four original documentation requests independently through `local_web_read`; all passed in **2.430 seconds** on this run. It also verified five non-image-block output formats, the Bitcoin PDF's two-of-nine-page limit, the exact Q084 rupee-conversion request against returned table cells and four arithmetic proofs, a real screenshot image block, rejected action/profile/header/private-URL inputs with zero API dispatch, and an existing Python Next-link browser action.
 
 These desktop timings do not establish ChatGPT dispatch performance. The earlier experiment with four separate one-URL calls through the existing read-only batch tool completed in 3.877 seconds, with four overlapping gateway arrivals and two active calls. That motivated the dedicated full-format reader, but does not prove annotations alone caused the difference.
 
-## Remaining host activation
+## Connected ChatGPT verification and queue correction
 
-The backend and package deployments are complete. **Refreshing ChatGPT's tool catalogue and testing independent calls to the new reader inside the connected App are pending.** Browser control is blocked while the Mac is locked; an unlock request is pending. The existing connected tool catalogue still lacks the new reader in this conversation. Do not claim full ChatGPT concurrency verification from desktop or raw public-HTTPS tests.
+The existing OAuth connection was refreshed in ChatGPT, showing plugin **1.0.4**. A fresh ChatGPT conversation used `local_web_read` directly. The first four-call wave exposed a real gateway bug: two calls ran concurrently for about eleven seconds while the other two exhausted the old **five-second queue wait**. These failures are retained in the evidence.
 
-After the Mac is unlocked, refresh the existing Dharmesh Firecrawl connection without changing its identity, permissions or account. Confirm the new reader appears, then test four independent calls and correlate them with overlapping ingress and two active gateway calls. Record full-format checks through the connected reader. Existing interactive calls may still be dispatched sequentially.
+The queue now waits up to **60 seconds**, retaining **two active calls and four pending calls** and the existing **90-second execution deadline**. Queue plus execution is bounded to at most 150 seconds, excluding ingress overhead. Queue-full and queue-timeout failures now produce bounded timing records and metadata instead of disappearing from the timing log. No memory, worker or container limits changed.
 
-Evidence: [read-only deployment verification](verification/readonly-reader-2026-11-16).
+After deployment, the four original single-URL requests were issued together through ChatGPT with unchanged requested options. **All four content checks passed**. The Mac recorded **4 overlapping arrivals and two simultaneous service calls**, with a **10.883-second gateway span**. This span excludes ChatGPT reasoning and dispatch/return outside the gateway; it is not an end-to-end user latency claim.
+
+ChatGPT measured **13.756 seconds** around its awaited four-call wave. One successful request spent **5.571 seconds queued**, exceeding the old five-second limit and directly exercising the deployed correction. Caller timing and gateway timing have different boundaries; full response generation also includes model reasoning.
+
+Three further connected-reader calls passed: Markdown/HTML/raw HTML/links/images and expected-content readiness; the Bitcoin PDF limited to two of nine pages with later sections absent; and exact Q084 financial JSON checked against returned Markdown with all four crore-to-rupee conversions correct. Navigation remained in the Python output. The PDF response carried an unsupported `skipTlsVerification` engine warning despite that option being omitted; requested PDF checks passed. ChatGPT did not expose the returned private timing metadata, so concurrency was independently established from the Mac gateway log.
+
+Ordinary reads now have an actually verified parallel path. The host may still choose serial dispatch, and the interactive read/write scraper may remain serial. This does not establish that annotations alone caused the change or that all hosted Firecrawl capabilities are matched. Screenshots, negative-option rejection and old browser actions remain separately verified by installed acceptance.
+
+Evidence: [connected App acceptance](verification/readonly-reader-2026-11-16/connected-app-acceptance.json), [read-only deployment verification](verification/readonly-reader-2026-11-16).
