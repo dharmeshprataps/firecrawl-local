@@ -53,6 +53,31 @@ export function mapSearchScope(query: string): URL | null {
   return normalized ? new URL(normalized) : null;
 }
 
+/** Conservative retrieval identity: never merge different versions or semantic query values. */
+export function canonicalSearchUrl(value: unknown): string | null {
+  const safe = publicSearchUrl(value);
+  if (!safe) return null;
+  const url = new URL(safe);
+  for (const key of [...url.searchParams.keys()]) {
+    if (/^utm_/i.test(key) || /^(gclid|fbclid|msclkid|mc_cid|mc_eid)$/i.test(key)) url.searchParams.delete(key);
+  }
+  // Python's Sphinx highlight query changes highlighting, not the document.
+  if (url.hostname === "docs.python.org") {
+    url.protocol = "https:";
+    url.searchParams.delete("highlight");
+    url.pathname = url.pathname.replace(/\/index\.html$/, "/");
+  }
+  return url.toString();
+}
+
+function providerPublicationDate(item: any): string | undefined {
+  const value = item?.publishedDate ?? item?.published_date;
+  if (typeof value !== "string" || value.length > 64 || !/^\d{4}-\d{2}-\d{2}(?:T[0-9:.+-]+Z?)?$/.test(value)) return undefined;
+  if (!Number.isFinite(Date.parse(value))) return undefined;
+  const calendarDate = new Date(value.slice(0, 10) + "T00:00:00Z");
+  return Number.isFinite(calendarDate.getTime()) && calendarDate.toISOString().slice(0, 10) === value.slice(0, 10) ? value : undefined;
+}
+
 export interface SearxngOptions {
   endpoint: string; engines?: string; categories?: string; language?: string;
   numResults: number; page?: number; signal?: AbortSignal; timeoutMs?: number;
@@ -65,11 +90,12 @@ export async function searchSearxng(query: string, options: SearxngOptions): Pro
   if (!limit) return [];
   const deadlineMs = Math.min(15000, Math.max(1, options.timeoutMs ?? 15000));
   const started = Date.now();
-  const seen = new Set<string>();
+  const seen = new Map<string, SearchResult>();
   const results: SearchResult[] = [];
   const endpoint = options.endpoint.replace(/\/+$/, "") + "/search";
   try {
-    for (let offset = 0; offset < Math.ceil(limit / 20); offset++) {
+    const maxPages = Math.min(5, Math.max(2, Math.ceil(limit / 20) + 1));
+    for (let offset = 0; offset < maxPages; offset++) {
       const remaining = deadlineMs - (Date.now() - started);
       if (remaining <= 0) throw new SearchProviderError();
       const response = await axios.get(endpoint, {
@@ -87,15 +113,23 @@ export async function searchSearxng(query: string, options: SearxngOptions): Pro
       if (!data.results.length && failures) throw new SearchProviderError("The configured local search provider could not reach its search engines.");
       if (failures) options.onPartialFailure?.(failures);
       for (const item of data.results) {
-        const url = publicSearchUrl(item?.url);
-        if (!url || seen.has(url)) continue;
-        seen.add(url);
-        results.push({ url, title: typeof item.title === "string" ? item.title.slice(0, 2000) : url,
-          description: typeof item.content === "string" ? item.content.slice(0, 10000) : "" } as SearchResult);
+        const url = canonicalSearchUrl(item?.url);
+        if (!url) continue;
+        const publishedDate = providerPublicationDate(item);
+        const previous = seen.get(url);
+        if (previous) {
+          if (!previous.publishedDate && publishedDate) Object.assign(previous, { date: publishedDate, publishedDate });
+          continue;
+        }
+        const result: SearchResult = { url, title: typeof item.title === "string" ? item.title.slice(0, 2000) : url,
+          description: typeof item.content === "string" ? item.content.slice(0, 10000) : "",
+          ...(publishedDate ? { date: publishedDate, publishedDate } : {}) } as SearchResult;
+        seen.set(url, result);
+        results.push(result);
         if (results.length >= limit) break;
       }
       if (!data.results.length || results.length >= limit) break;
-      if (offset + 1 < Math.ceil(limit / 20)) {
+      if (offset + 1 < maxPages) {
         // Space page requests politely while retaining one overall deadline.
         const pause = Math.min(2000, deadlineMs - (Date.now() - started));
         if (pause <= 0) throw new SearchProviderError();

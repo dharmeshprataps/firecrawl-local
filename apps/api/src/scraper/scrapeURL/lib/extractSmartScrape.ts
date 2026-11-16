@@ -1,5 +1,6 @@
 import { Logger } from "winston";
 import { config } from "../../../config";
+import type { ExtractionGrounding } from "../../../lib/grounded-quarterly";
 import { z } from "zod";
 import {
   generateCompletions,
@@ -254,6 +255,7 @@ export async function extractData({
   metadata: { teamId: string; functionId?: string };
 }): Promise<{
   extractedDataArray: any[];
+  grounding?: ExtractionGrounding;
   warning: any;
   costLimitExceededTokenUsage: number | null;
 }> {
@@ -262,7 +264,7 @@ export async function extractData({
   if (config.OLLAMA_BASE_URL) {
     if (useAgent) throw new Error("Cloud SmartScrape agent extraction is unavailable in local-only mode; supply explicit browser actions instead");
     const result = await generateCompletions(extractOptions);
-    return { extractedDataArray: [result.extract], warning: result.warning, costLimitExceededTokenUsage: null };
+    return { extractedDataArray: [result.extract], grounding: result.grounding, warning: result.warning, costLimitExceededTokenUsage: null };
   }
   let schema = extractOptions.options.schema;
   const logger = extractOptions.logger;

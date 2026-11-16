@@ -1,12 +1,27 @@
 """Bounded manual monitoring and local API tools; no cloud or scheduler."""
 import contextlib, datetime as dt, difflib, fcntl, hashlib, ipaddress, json, os
-import re, sqlite3, urllib.error, urllib.parse, urllib.request, uuid
+import re, sqlite3, threading, time, urllib.error, urllib.parse, urllib.request, uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 API = 'http://127.0.0.1:3012'
-class LocalToolError(Exception): pass
+class LocalToolError(Exception):
+    def __init__(self, message, *, code='LOCAL_TOOL_ERROR', http_status=None):
+        super().__init__(message)
+        self.code=code; self.http_status=http_status
+    def response(self):
+        return {'success':False,'code':self.code,'error':str(self),**({'httpStatus':self.http_status} if self.http_status is not None else {})}
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         raise LocalToolError('Unexpected local API redirect refused')
+def api_http_error(status,raw):
+    code='LOCAL_API_HTTP_ERROR'; message='Local API returned HTTP '+str(status)
+    try:
+        failure=json.loads(raw[:65536]); supplied=failure.get('code')
+        if isinstance(supplied,str) and re.fullmatch(r'[A-Z0-9_]{1,80}',supplied): code=supplied
+        detail=failure.get('error')
+        if isinstance(detail,str): message+=': '+detail[:500]
+    except (ValueError,UnicodeDecodeError,AttributeError): pass
+    return LocalToolError(message,code=code,http_status=status)
 def local_request(method, path, payload=None, timeout=20):
     if not path.startswith('/') or path.startswith('//'):
         raise LocalToolError('Invalid local API path')
@@ -23,7 +38,7 @@ def local_request(method, path, payload=None, timeout=20):
         with opener.open(req, timeout=timeout) as response:
             body = response.read(2*1024*1024+1)
     except urllib.error.HTTPError as exc:
-        raise LocalToolError('Local API returned HTTP ' + str(exc.code)) from exc
+        raise api_http_error(exc.code,exc.read(65537)) from exc
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         raise LocalToolError('Cannot reach local Firecrawl API at ' + API) from exc
     if len(body) > 2*1024*1024: raise LocalToolError('Local response exceeds two MiB limit')
@@ -39,6 +54,7 @@ def definition(name, description, props=None, required=None, readonly=True, dest
 ID={'type':'string','minLength':1,'maxLength':80}
 NAME={'type':'string','minLength':1,'maxLength':120}
 URLS={'type':'array','minItems':1,'maxItems':5,'items':{'type':'string','maxLength':2048}}
+EXPECTED={'type':'array','minItems':1,'maxItems':10,'items':{'type':'string','minLength':1,'maxLength':500}}
 SELECTORS={'type':'array','minItems':1,'maxItems':10,'items':{'type':'object','properties':{'selector':{'type':'string','minLength':1,'maxLength':500},'attribute':{'type':'string','minLength':1,'maxLength':80}},'required':['selector','attribute'],'additionalProperties':False}}
 PAGE={'limit':{'type':'integer','minimum':1,'maximum':50,'default':20},
       'offset':{'type':'integer','minimum':0,'maximum':100000,'default':0}}
@@ -46,7 +62,7 @@ LOCAL_TOOLS=[
  definition('local_web_capabilities','Report verified local capabilities and unavailable providers. No network request.'),
  definition('local_web_status','Check fixed local API readiness. Does not start services.'),
  definition('local_web_attributes','Extract one to ten CSS-selected attributes from one public URL through the local API. Returns attributes and metadata only.',{'url':{'type':'string','minLength':1,'maxLength':2048},'selectors':SELECTORS},['url','selectors']),
- definition('local_web_batch_scrape','Scrape one to five public URLs sequentially through the local API. Returns bounded Markdown per page with explicit truncation and partial errors; this is not an asynchronous batch job.',{'urls':URLS},['urls']),
+ definition('local_web_batch_scrape','Read one to five public URLs with at most two local requests in flight. Retains target HTTP status, metadata, content-readiness warnings and partial errors. Optional expectedContent must appear in every result. This is not an asynchronous batch job.',{'urls':URLS,'expectedContent':EXPECTED},['urls']),
  definition('local_web_monitor_create','Save a manual monitor for one to five public URLs. Creates no schedule or notifications.',{'name':NAME,'urls':URLS},['name','urls'],False),
  definition('local_web_monitor_list','List saved local monitors.',PAGE),
  definition('local_web_monitor_get','Read a monitor and latest check.',{'id':ID},['id']),
@@ -86,9 +102,85 @@ def pagination(args):
     limit,offset=args.get('limit',20),args.get('offset',0)
     if type(limit) is not int or not 1<=limit<=50 or type(offset) is not int or not 0<=offset<=100000: raise LocalToolError('Invalid pagination bounds')
     return limit,offset
+
+def expected_content(value):
+    if value is None: return []
+    if not isinstance(value,list) or not 1<=len(value)<=10 or any(not isinstance(v,str) or not v.strip() or len(v)>500 or any(ord(c)<32 and c not in '\n\t' for c in v) for v in value):
+        raise LocalToolError('expectedContent requires one to ten nonempty strings of at most 500 characters')
+    return value
+
+def bounded_metadata(metadata):
+    if len(json.dumps(metadata).encode())<=16384: return metadata,False
+    keys=['statusCode','sourceURL','url','title','contentType','language','error','errorCode','warning']
+    return {key:value[:1000] if isinstance(value,str) else value for key in keys if isinstance((value:=metadata.get(key)),(str,int,float,bool))},True
+
+def content_check(document, expected=None):
+    """Conservative evidence of incomplete content, not a truth/accuracy score."""
+    metadata=document.get('metadata') if isinstance(document,dict) else None
+    metadata=metadata if isinstance(metadata,dict) else {}
+    status=metadata.get('statusCode')
+    status=status if type(status) is int and 100<=status<=599 else None
+    result={'status':'not_assessed','basis':'heuristic','httpStatus':status,'reasons':[]}
+    if status is not None and status>=400:
+        return {**result,'status':'failed','reasons':['target_http_error']}
+    markdown=document.get('markdown') if isinstance(document,dict) else None
+    if not isinstance(markdown,str): return {**result,'status':'incomplete','reasons':['expected_content_not_available'],'missingExpectedContent':expected} if expected else result
+    if not markdown.strip(): return {**result,'status':'incomplete','reasons':['empty_markdown']}
+    reasons=[]; expected=expected or []
+    missing=[text for text in expected if text.casefold() not in markdown.casefold()]
+    if missing: reasons.append('expected_content_missing');result['missingExpectedContent']=missing
+    # Only flag exact placeholder cells in a table with no populated data row.
+    # Merely mentioning "loading" in documentation is not a readiness failure.
+    visible=re.sub(r'(?ms)^(`{3,}|~{3,})[^\n]*\n.*?^\1\s*$', '', markdown)
+    for table in re.findall(r'(?:^\s*\|[^\n]*\|\s*$\n?){2,}',visible,re.M):
+        rows=[line.strip() for line in table.splitlines() if line.strip()]
+        if len(rows)<2 or not re.fullmatch(r'[| :\-]+',rows[1]): continue
+        data=rows[2:]; placeholder=False; populated=False
+        for row in data:
+            cells=[re.sub(r'[*_`\s]','',c).lower().strip('.…!') for c in row.strip('|').split('|')]
+            nonempty=[c for c in cells if c]
+            if nonempty and all(c in {'loading','loadingdata','pleasewait','fetchingdata','--','-'} for c in nonempty): placeholder=True
+            elif nonempty: populated=True
+        if placeholder and not populated: reasons.append('loading_table_without_rows');break
+    compact=re.sub(r'[*_`#\s]','',markdown).lower().strip('.!…')
+    if compact in {'loading','loadingdata','pleasewait','fetchingdata'}: reasons.append('loading_placeholder')
+    if len(markdown.strip())<500 and re.match(r'^\s*(?:#+\s*)?(?:404\s*[-:]?\s*)?(?:page\s+)?not\s+found\b',markdown,re.I): reasons.append('not_found_page')
+    result['reasons']=list(dict.fromkeys(reasons))
+    result['status']='incomplete' if reasons else 'checked'
+    if expected: result['basis']='expected_content_and_heuristics'
+    result['accuracyVerified']=False
+    return result
+
+def annotate_scrape_message(message, expected=None):
+    """Keep useful source content while surfacing failed/incomplete HTTP200 pages."""
+    result=message.get('result')
+    if not isinstance(result,dict) or result.get('isError'): return message
+    payload=result.get('structuredContent')
+    if not isinstance(payload,dict):
+        for block in result.get('content',[]):
+            if block.get('type')=='text':
+                try: candidate=json.loads(block.get('text',''))
+                except (ValueError,TypeError): continue
+                if isinstance(candidate,dict): payload=candidate;break
+    if not isinstance(payload,dict): return message
+    document=payload.get('data') if isinstance(payload.get('data'),dict) else payload
+    check=content_check(document,expected)
+    metadata=document.get('metadata');metadata=metadata if isinstance(metadata,dict) else {}
+    document['metadata']={**metadata,'localContentCheck':check}
+    if check['status'] in {'incomplete','failed'}:
+        warning='Content '+check['status']+': '+', '.join(check['reasons'])+'. HTTP success alone does not establish content readiness.'
+        payload['warning']=' '.join(str(x) for x in [payload.get('warning'),warning] if x)
+        result['isError']=True
+    result['structuredContent']=payload
+    result['content']=[{'type':'text','text':json.dumps(payload)},*[b for b in result.get('content',[]) if b.get('type')!='text']]
+    return message
+
 class LocalTools:
     def __init__(self,state_root,capabilities,request=local_request):
         self.root=Path(state_root);self.caps=capabilities;self.request=request
+        self.read_slots=threading.BoundedSemaphore(2)
+    def fetch(self,method,path,payload=None,timeout=20):
+        with self.read_slots: return self.request(method,path,payload,timeout=timeout)
     def database(self):
         self.root.mkdir(mode=0o700,parents=True,exist_ok=True)
         path=self.root/'monitors.sqlite3';db=sqlite3.connect(path,timeout=5)
@@ -120,7 +212,7 @@ CREATE TABLE IF NOT EXISTS snapshots(monitor_id TEXT NOT NULL REFERENCES monitor
         schema=next(t for t in LOCAL_TOOLS if t['name']==name)['inputSchema']
         if set(args)-set(schema['properties']): raise LocalToolError('Unknown parameter; schedules, email and webhooks are unsupported')
         if any(k not in args for k in schema.get('required',[])): raise LocalToolError('Required parameter missing')
-        if name=='local_web_capabilities': return {'api_url':API,'official_mcp_version':'3.36.1','capabilities':self.caps,'local_tools':sorted(LOCAL_NAMES),'execution':'local desktop only','cloud_fallback':False}
+        if name=='local_web_capabilities': return {'api_url':API,'official_mcp_version':'3.36.1','capabilities':self.caps,'local_tools':sorted(LOCAL_NAMES),'execution':'local Mac service through reviewed stdio or authenticated gateway','cloud_fallback':False}
         if name=='local_web_status':
             try: return {'api_url':API,'ready':True,'readiness':self.request('GET','/v0/health/readiness',timeout=5),'cloud_fallback':False}
             except LocalToolError as exc: return {'api_url':API,'ready':False,'error':str(exc),'cloud_fallback':False}
@@ -173,7 +265,7 @@ CREATE TABLE IF NOT EXISTS snapshots(monitor_id TEXT NOT NULL REFERENCES monitor
                 if not isinstance(value,str) or not 1<=len(value)<=limit or not value.strip() or any(ord(c)<32 for c in value):
                     raise LocalToolError('Invalid '+key+' value')
             checked.append({'selector':pair['selector'],'attribute':pair['attribute']})
-        result=self.request('POST','/v2/scrape',{'url':url,'formats':[{'type':'attributes','selectors':checked}],'maxAge':0,'timeout':15000},timeout=20)
+        result=self.fetch('POST','/v2/scrape',{'url':url,'formats':[{'type':'attributes','selectors':checked}],'maxAge':0,'timeout':15000},timeout=20)
         if not isinstance(result,dict) or result.get('success') is not True:
             raise LocalToolError('Local attribute scrape failed')
         doc=result.get('data')
@@ -181,21 +273,36 @@ CREATE TABLE IF NOT EXISTS snapshots(monitor_id TEXT NOT NULL REFERENCES monitor
             raise LocalToolError('Local API returned no attributes list')
         metadata=doc.get('metadata',{})
         if not isinstance(metadata,dict): raise LocalToolError('Local API returned invalid metadata')
+        status=metadata.get('statusCode')
+        if type(status) is int and status>=400: raise LocalToolError('Attribute target returned HTTP '+str(status),code='TARGET_HTTP_ERROR',http_status=status)
         return {'attributes':doc['attributes'],'metadata':metadata}
     def batch_scrape(self,args):
-        urls=urls_value(args['urls']);documents=[]
-        for url in urls:
+        urls=urls_value(args['urls']);expected=expected_content(args.get('expectedContent'))
+        def scrape_one(url):
+            started=time.perf_counter(); page={'url':url}
             try:
-                result=self.request('POST','/v2/scrape',{'url':url,'formats':['markdown'],'onlyMainContent':True,'maxAge':0,'timeout':15000},timeout=20)
+                result=self.fetch('POST','/v2/scrape',{'url':url,'formats':['markdown'],'onlyMainContent':True,'maxAge':0,'timeout':15000},timeout=20)
                 if not isinstance(result,dict) or result.get('success') is not True:
                     raise LocalToolError('Local scrape failed')
                 doc=result.get('data');markdown=doc.get('markdown') if isinstance(doc,dict) else None
+                metadata=doc.get('metadata',{}) if isinstance(doc,dict) else {}
+                if not isinstance(metadata,dict): raise LocalToolError('Local API returned invalid metadata')
+                page['metadata'],page['metadata_truncated']=bounded_metadata(metadata)
+                page['http_status']=metadata.get('statusCode') if type(metadata.get('statusCode')) is int else None
+                check=content_check(doc,expected);page['content_check']=check
+                if check['status']=='failed': raise LocalToolError('Target returned HTTP '+str(page['http_status']),code='TARGET_HTTP_ERROR',http_status=page['http_status'])
                 if not isinstance(markdown,str) or not markdown.strip(): raise LocalToolError('No useful Markdown returned')
-                documents.append({'url':url,'status':'completed','markdown':markdown[:100000],'characters':len(markdown),'truncated':len(markdown)>100000})
+                page.update(status='incomplete' if check['status']=='incomplete' else 'completed',markdown=markdown[:100000],characters=len(markdown),truncated=len(markdown)>100000)
+                if check['status']=='incomplete': page['warning']='Content readiness check failed: '+', '.join(check['reasons'])
             except (LocalToolError,ValueError,TypeError,KeyError,TimeoutError,OSError) as exc:
-                documents.append({'url':url,'status':'error','error':str(exc)[:300]})
+                page.update(status='error',error=str(exc)[:300],error_code=getattr(exc,'code','LOCAL_TOOL_ERROR'))
+                if getattr(exc,'http_status',None) is not None: page['http_status']=exc.http_status
+            page['elapsed_ms']=round((time.perf_counter()-started)*1000)
+            return page
+        with ThreadPoolExecutor(max_workers=2,thread_name_prefix='local-batch') as pool: documents=list(pool.map(scrape_one,urls))
         completed=sum(d['status']=='completed' for d in documents)
-        return {'status':'completed' if completed==len(documents) else 'partial' if completed else 'failed','execution':'sequential local scrapes','documents':documents,'completed':completed,'failed':len(documents)-completed,'cloud_fallback':False}
+        failed=sum(d['status']=='error' for d in documents);incomplete=sum(d['status']=='incomplete' for d in documents)
+        return {'status':'completed' if completed==len(documents) else 'partial' if completed else 'failed','execution':'bounded parallel local scrapes','concurrency':2,'documents':documents,'completed':completed,'failed':failed,'incomplete':incomplete,'cloud_fallback':False}
     def run(self,identifier):
         with self.locked(),contextlib.closing(self.database()) as db:
             m=self.monitor(db,identifier)
@@ -203,10 +310,12 @@ CREATE TABLE IF NOT EXISTS snapshots(monitor_id TEXT NOT NULL REFERENCES monitor
             pages=[];snapshots=[]
             for url in m['urls']:
                 try:
-                    result=self.request('POST','/v2/scrape',{'url':url,'formats':['markdown'],'onlyMainContent':True,'maxAge':0,'timeout':15000},timeout=20)
+                    result=self.fetch('POST','/v2/scrape',{'url':url,'formats':['markdown'],'onlyMainContent':True,'maxAge':0,'timeout':15000},timeout=20)
                     if not isinstance(result,dict) or result.get('success') is False: raise LocalToolError('Local scrape failed')
                     doc=result.get('data',result);markdown=doc.get('markdown') if isinstance(doc,dict) else None
                     if not isinstance(markdown,str) or not markdown.strip(): raise LocalToolError('No useful Markdown returned')
+                    readiness=content_check(doc)
+                    if readiness['status'] in {'failed','incomplete'}: raise LocalToolError('Monitor content unavailable: '+', '.join(readiness['reasons']),code='CONTENT_NOT_READY',http_status=readiness['httpStatus'])
                     if len(markdown)>500000: raise LocalToolError('Page exceeds 500000-character monitor limit')
                     normalized=re.sub(r'\s+',' ',markdown).strip();digest=hashlib.sha256(normalized.encode()).hexdigest();excerpt=normalized[:400]
                     previous=db.execute('SELECT hash,excerpt FROM snapshots WHERE monitor_id=? AND url=?',(identifier,url)).fetchone()

@@ -1,0 +1,454 @@
+{
+  "kind": "authenticated-dharmesh-firecrawl-connector-profile",
+  "startedAt": "2026-11-16T05:49:53.427Z",
+  "pages": [
+    {
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "expected": "pathlib"
+    },
+    {
+      "url": "https://docs.python.org/3/library/functools.html",
+      "expected": "functools"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "expected": "Array"
+    },
+    {
+      "url": "https://react.dev/learn",
+      "expected": "component"
+    }
+  ],
+  "options": {
+    "formats": [
+      "markdown"
+    ],
+    "onlyMainContent": true,
+    "maxAge": 0,
+    "timeout": 25000
+  },
+  "notes": [
+    "Uses the approved Dharmesh Firecrawl connection to the same Mac; no hosted Firecrawl requests.",
+    "Two rounds, reversed URL order in round two; concurrency1/2/4 uses four public documentation pages per phase.",
+    "The corpus is not the unavailable original108-operation report, so these timings are not a before/after rerun of that report.",
+    "Content checks assert a topic marker and nonempty Markdown, not numerical or semantic accuracy."
+  ],
+  "phases": [
+    {
+      "round": 1,
+      "concurrency": 1,
+      "startedAt": "2026-11-16T05:50:14.258Z",
+      "finishedAt": "2026-11-16T05:50:37.964Z",
+      "elapsedMs": 23706,
+      "responses": [
+        {
+          "index": 0,
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "startedAt": "2026-11-16T05:50:14.258Z",
+          "finishedAt": "2026-11-16T05:50:20.938Z",
+          "elapsedMs": 6680,
+          "success": true,
+          "characters": 103343,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 1,
+          "url": "https://docs.python.org/3/library/functools.html",
+          "startedAt": "2026-11-16T05:50:20.940Z",
+          "finishedAt": "2026-11-16T05:50:25.772Z",
+          "elapsedMs": 4832,
+          "success": true,
+          "characters": 41582,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 2,
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "startedAt": "2026-11-16T05:50:25.772Z",
+          "finishedAt": "2026-11-16T05:50:30.400Z",
+          "elapsedMs": 4628,
+          "success": true,
+          "characters": 59992,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 3,
+          "url": "https://react.dev/learn",
+          "startedAt": "2026-11-16T05:50:30.400Z",
+          "finishedAt": "2026-11-16T05:50:37.964Z",
+          "elapsedMs": 7564,
+          "success": true,
+          "characters": 19791,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "concurrency": 2,
+      "startedAt": "2026-11-16T05:50:37.965Z",
+      "finishedAt": "2026-11-16T05:50:57.972Z",
+      "elapsedMs": 20007,
+      "responses": [
+        {
+          "index": 0,
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "startedAt": "2026-11-16T05:50:37.965Z",
+          "finishedAt": "2026-11-16T05:50:43.302Z",
+          "elapsedMs": 5337,
+          "success": true,
+          "characters": 103343,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 1,
+          "url": "https://docs.python.org/3/library/functools.html",
+          "startedAt": "2026-11-16T05:50:37.965Z",
+          "finishedAt": "2026-11-16T05:50:47.493Z",
+          "elapsedMs": 9528,
+          "success": true,
+          "characters": 41582,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 2,
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "startedAt": "2026-11-16T05:50:43.305Z",
+          "finishedAt": "2026-11-16T05:50:52.662Z",
+          "elapsedMs": 9357,
+          "success": true,
+          "characters": 59992,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 3,
+          "url": "https://react.dev/learn",
+          "startedAt": "2026-11-16T05:50:47.493Z",
+          "finishedAt": "2026-11-16T05:50:57.972Z",
+          "elapsedMs": 10479,
+          "success": true,
+          "characters": 19751,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "concurrency": 4,
+      "startedAt": "2026-11-16T05:50:57.972Z",
+      "finishedAt": "2026-11-16T05:51:18.008Z",
+      "elapsedMs": 20036,
+      "responses": [
+        {
+          "index": 0,
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "startedAt": "2026-11-16T05:50:57.972Z",
+          "finishedAt": "2026-11-16T05:51:08.432Z",
+          "elapsedMs": 10460,
+          "success": true,
+          "characters": 103343,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 1,
+          "url": "https://docs.python.org/3/library/functools.html",
+          "startedAt": "2026-11-16T05:50:57.972Z",
+          "finishedAt": "2026-11-16T05:51:18.007Z",
+          "elapsedMs": 20035,
+          "success": true,
+          "characters": 41582,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 2,
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "startedAt": "2026-11-16T05:50:57.972Z",
+          "finishedAt": "2026-11-16T05:51:13.166Z",
+          "elapsedMs": 15194,
+          "success": true,
+          "characters": 59992,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 3,
+          "url": "https://react.dev/learn",
+          "startedAt": "2026-11-16T05:50:57.972Z",
+          "finishedAt": "2026-11-16T05:51:02.642Z",
+          "elapsedMs": 4670,
+          "success": true,
+          "characters": 19751,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "concurrency": 1,
+      "startedAt": "2026-11-16T05:51:18.009Z",
+      "finishedAt": "2026-11-16T05:51:36.991Z",
+      "elapsedMs": 18982,
+      "responses": [
+        {
+          "index": 0,
+          "url": "https://react.dev/learn",
+          "startedAt": "2026-11-16T05:51:18.009Z",
+          "finishedAt": "2026-11-16T05:51:22.548Z",
+          "elapsedMs": 4539,
+          "success": true,
+          "characters": 19791,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 1,
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "startedAt": "2026-11-16T05:51:22.548Z",
+          "finishedAt": "2026-11-16T05:51:26.921Z",
+          "elapsedMs": 4373,
+          "success": true,
+          "characters": 72179,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 2,
+          "url": "https://docs.python.org/3/library/functools.html",
+          "startedAt": "2026-11-16T05:51:26.922Z",
+          "finishedAt": "2026-11-16T05:51:31.351Z",
+          "elapsedMs": 4429,
+          "success": true,
+          "characters": 41582,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 3,
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "startedAt": "2026-11-16T05:51:31.351Z",
+          "finishedAt": "2026-11-16T05:51:36.990Z",
+          "elapsedMs": 5639,
+          "success": true,
+          "characters": 103343,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "concurrency": 2,
+      "startedAt": "2026-11-16T05:51:36.991Z",
+      "finishedAt": "2026-11-16T05:51:53.435Z",
+      "elapsedMs": 16444,
+      "responses": [
+        {
+          "index": 0,
+          "url": "https://react.dev/learn",
+          "startedAt": "2026-11-16T05:51:36.991Z",
+          "finishedAt": "2026-11-16T05:51:41.161Z",
+          "elapsedMs": 4170,
+          "success": true,
+          "characters": 19751,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 1,
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "startedAt": "2026-11-16T05:51:36.992Z",
+          "finishedAt": "2026-11-16T05:51:45.741Z",
+          "elapsedMs": 8749,
+          "success": true,
+          "characters": 59992,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 2,
+          "url": "https://docs.python.org/3/library/functools.html",
+          "startedAt": "2026-11-16T05:51:41.161Z",
+          "finishedAt": "2026-11-16T05:51:47.858Z",
+          "elapsedMs": 6697,
+          "success": true,
+          "characters": 41582,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 3,
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "startedAt": "2026-11-16T05:51:45.742Z",
+          "finishedAt": "2026-11-16T05:51:53.434Z",
+          "elapsedMs": 7692,
+          "success": true,
+          "characters": 103343,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "concurrency": 4,
+      "startedAt": "2026-11-16T05:51:53.436Z",
+      "finishedAt": "2026-11-16T05:52:12.954Z",
+      "elapsedMs": 19518,
+      "responses": [
+        {
+          "index": 0,
+          "url": "https://react.dev/learn",
+          "startedAt": "2026-11-16T05:51:53.436Z",
+          "finishedAt": "2026-11-16T05:51:57.745Z",
+          "elapsedMs": 4309,
+          "success": true,
+          "characters": 19791,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 1,
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "startedAt": "2026-11-16T05:51:53.437Z",
+          "finishedAt": "2026-11-16T05:52:02.876Z",
+          "elapsedMs": 9439,
+          "success": true,
+          "characters": 59992,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 2,
+          "url": "https://docs.python.org/3/library/functools.html",
+          "startedAt": "2026-11-16T05:51:53.437Z",
+          "finishedAt": "2026-11-16T05:52:07.129Z",
+          "elapsedMs": 13692,
+          "success": true,
+          "characters": 41582,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        },
+        {
+          "index": 3,
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "startedAt": "2026-11-16T05:51:53.437Z",
+          "finishedAt": "2026-11-16T05:52:12.954Z",
+          "elapsedMs": 19517,
+          "success": true,
+          "characters": 103343,
+          "httpStatus": 200,
+          "contentCheck": {
+            "status": "checked",
+            "accuracyVerified": false
+          },
+          "isError": false
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-11-16T05:52:12.954Z",
+  "success": true
+}

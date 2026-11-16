@@ -143,3 +143,14 @@ test('runtime public boundary requires both reviewed running services with fixtu
   assert.equal(await assertRuntimeBoundary(inspect), true);
   await assert.rejects(assertRuntimeBoundary(async () => {throw new Error('secret must not escape');}), /startup refused/);
 });
+
+
+test('gateway records queue and bridge timings without tool arguments', async t => {
+  const records=[];
+  const {request}=await fixture(t,{timingSink:record=>records.push(record),bridge:bridge({callTool:async()=>{await delay(20);return{content:[{type:'text',text:'ready'}],_meta:{localExecution:{queueMs:3,serviceMs:10}}};}})});
+  const response=await(await request(call('firecrawl_scrape',{url:'https://example.org'}))).json();
+  assert.equal(response.result._meta.localGateway.activeCalls,1);
+  assert.ok(response.result._meta.localGateway.bridgeMs>=15);
+  assert.equal(records.length,1);assert.equal(records[0].proxyQueueMs,3);assert.equal(records[0].proxyServiceMs,10);
+  assert.equal(records[0].tool,'firecrawl_scrape');assert.equal('arguments' in records[0],false);assert.equal('url' in records[0],false);
+});

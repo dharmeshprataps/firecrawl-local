@@ -1,5 +1,5 @@
 import axios from "axios";
-import { searchSearxng, SearchProviderError, publicSearchUrl, mapSearchScope, inMapScope } from "./searxngClient";
+import { searchSearxng, SearchProviderError, publicSearchUrl, canonicalSearchUrl, mapSearchScope, inMapScope } from "./searxngClient";
 vi.mock("axios", () => ({ default: { get: vi.fn() } }));
 const get = vi.mocked(axios.get);
 const options = { endpoint: "http://searxng:8080/", numResults: 2 };
@@ -71,4 +71,41 @@ describe("map result scope", () => {
     ["https://docs.python.org.evil.org/3/", false],
     ["https://other.org/3/", false],
   ])("filters %s to requested host and path", (url, allowed) => expect(inMapScope(url as string, scope)).toBe(allowed));
+});
+
+
+describe("canonical search diversity and factual dates", () => {
+  it("deduplicates tracker and Python highlighting/index aliases", () => {
+    expect(canonicalSearchUrl("http://docs.python.org/3/tutorial/index.html?highlight=await&utm_source=test#x"))
+      .toBe("https://docs.python.org/3/tutorial/");
+    expect(canonicalSearchUrl("https://react.dev/learn?utm_medium=email&gclid=123"))
+      .toBe("https://react.dev/learn");
+  });
+  it("preserves different versions, hosts and semantic query values", () => {
+    const values = ["https://docs.python.org/3.14/library/asyncio.html", "https://docs.python.org/3.15/library/asyncio.html", "https://react.dev/learn?id=1", "https://react.dev/learn?id=2", "https://www.react.dev/learn?id=1"];
+    expect(new Set(values.map(canonicalSearchUrl)).size).toBe(values.length);
+  });
+  it("refills a duplicate-heavy first page within the provider deadline", async () => {
+    get.mockResolvedValueOnce({ data: { results: [result("https://docs.python.org/3/tutorial/index.html?highlight=x"), result("https://docs.python.org/3/tutorial/?utm_source=x")] } });
+    get.mockResolvedValueOnce({ data: { results: [result("https://docs.python.org/3/library/asyncio.html")] } });
+    const results = await searchSearxng("Python", options);
+    expect(results.map(x => x.url)).toEqual(["https://docs.python.org/3/tutorial/", "https://docs.python.org/3/library/asyncio.html"]);
+    expect(get).toHaveBeenCalledTimes(2);
+  });
+  it("preserves an explicit provider date without inferring one for undated hits", async () => {
+    get.mockResolvedValue({ data: { results: [{ ...result(), publishedDate: "2026-11-15T11:00:00Z" }, result("https://docs.python.org/3/library/")] } });
+    const results = await searchSearxng("Python", options);
+    expect(results[0]).toMatchObject({ date: "2026-11-15T11:00:00Z", publishedDate: "2026-11-15T11:00:00Z" });
+    expect(results[1]).not.toHaveProperty("date"); expect(results[1]).not.toHaveProperty("publishedDate");
+  });
+  it("can retain a date from a duplicate without spending a result slot", async () => {
+    get.mockResolvedValue({ data: { results: [result(), { ...result(), published_date: "2026-11-15" }, result("https://docs.python.org/3/library/")] } });
+    const results = await searchSearxng("Python", options);
+    expect(results).toHaveLength(2); expect(results[0].publishedDate).toBe("2026-11-15");
+  });
+  it.each(["yesterday", "2026-99-11", "2026-02-30"])("does not invent or normalize a provider's invalid date %s", async date => {
+    get.mockResolvedValue({ data: { results: [{ ...result(), publishedDate: date }] } });
+    const results = await searchSearxng("Python", { ...options, numResults: 1 });
+    expect(results[0]).not.toHaveProperty("date");
+  });
 });

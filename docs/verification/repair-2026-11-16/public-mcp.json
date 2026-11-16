@@ -1,0 +1,326 @@
+{
+  "testedThrough": "connected Dharmesh Firecrawl authenticated MCP",
+  "date": "2026-11-16",
+  "sourceIsIndependentlyAudited": false,
+  "financial": [
+    {
+      "name": "focused",
+      "isError": false,
+      "seconds": 11.05,
+      "json": {
+        "latestQuarter": "Sep 2026",
+        "latestSales": 21794,
+        "latestNetProfit": 411,
+        "previousQuarter": "Jun 2026",
+        "previousSales": 15548,
+        "previousNetProfit": 718
+      },
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 0,
+        "fields": [
+          {
+            "path": "latestQuarter",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "latestSales",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 21794
+          },
+          {
+            "path": "latestNetProfit",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 411
+          },
+          {
+            "path": "previousQuarter",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "previousSales",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 15548
+          },
+          {
+            "path": "previousNetProfit",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 718
+          }
+        ],
+        "inputTruncated": false
+      },
+      "characters": 2576,
+      "status": 200,
+      "check": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      }
+    },
+    {
+      "name": "full",
+      "isError": false,
+      "seconds": 17.183,
+      "json": {
+        "latestQuarter": "Sep 2026",
+        "latestSales": 21794,
+        "latestNetProfit": 411,
+        "previousQuarter": "Jun 2026",
+        "previousSales": 15548,
+        "previousNetProfit": 718
+      },
+      "grounding": {
+        "method": "deterministic-quarterly-table",
+        "status": "row-column-verified",
+        "periods": [
+          "Sep 2026",
+          "Jun 2026"
+        ],
+        "tableIndex": 1,
+        "fields": [
+          {
+            "path": "latestQuarter",
+            "period": "Sep 2026",
+            "row": "header",
+            "column": 13,
+            "raw": "Sep 2026",
+            "value": "Sep 2026"
+          },
+          {
+            "path": "latestSales",
+            "period": "Sep 2026",
+            "row": "Sales +",
+            "column": 13,
+            "raw": "21,794",
+            "value": 21794
+          },
+          {
+            "path": "latestNetProfit",
+            "period": "Sep 2026",
+            "row": "Net Profit +",
+            "column": 13,
+            "raw": "411",
+            "value": 411
+          },
+          {
+            "path": "previousQuarter",
+            "period": "Jun 2026",
+            "row": "header",
+            "column": 12,
+            "raw": "Jun 2026",
+            "value": "Jun 2026"
+          },
+          {
+            "path": "previousSales",
+            "period": "Jun 2026",
+            "row": "Sales +",
+            "column": 12,
+            "raw": "15,548",
+            "value": 15548
+          },
+          {
+            "path": "previousNetProfit",
+            "period": "Jun 2026",
+            "row": "Net Profit +",
+            "column": 12,
+            "raw": "718",
+            "value": 718
+          }
+        ],
+        "inputTruncated": false
+      },
+      "characters": 38697,
+      "status": 200,
+      "check": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      }
+    }
+  ],
+  "pdfBeforeAdapterFix": [
+    {
+      "name": "full",
+      "isError": false,
+      "seconds": 6.988,
+      "characters": 22999,
+      "numPages": 9,
+      "totalPages": 9,
+      "hasReferences": true,
+      "hasCalculations": true,
+      "hasTitle": true,
+      "status": 200,
+      "check": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      }
+    },
+    {
+      "name": "two",
+      "isError": false,
+      "seconds": 6.39,
+      "characters": 22999,
+      "numPages": 9,
+      "totalPages": 9,
+      "hasReferences": true,
+      "hasCalculations": true,
+      "hasTitle": true,
+      "status": 200,
+      "check": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      }
+    }
+  ],
+  "batch": {
+    "status": "partial",
+    "completed": 2,
+    "failed": 1,
+    "incomplete": 0,
+    "concurrency": 2,
+    "documents": [
+      {
+        "url": "https://docs.python.org/3/library/asyncio.html",
+        "status": "completed",
+        "httpStatus": 200,
+        "characters": 9034,
+        "contentCheck": {
+          "status": "checked",
+          "basis": "heuristic",
+          "httpStatus": 200,
+          "reasons": [],
+          "accuracyVerified": false
+        }
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+        "status": "completed",
+        "httpStatus": 200,
+        "characters": 59992,
+        "contentCheck": {
+          "status": "checked",
+          "basis": "heuristic",
+          "httpStatus": 200,
+          "reasons": [],
+          "accuracyVerified": false
+        }
+      },
+      {
+        "url": "https://docs.python.org/3/this-page-does-not-exist-local-correctness.html",
+        "status": "error",
+        "httpStatus": 404,
+        "errorCode": "TARGET_HTTP_ERROR",
+        "contentCheck": {
+          "status": "failed",
+          "basis": "heuristic",
+          "httpStatus": 404,
+          "reasons": [
+            "target_http_error"
+          ]
+        }
+      }
+    ]
+  },
+  "maps": [
+    {
+      "url": "https://docs.python.org/3/tutorial/",
+      "isError": false,
+      "links": [
+        "https://docs.python.org/3/tutorial",
+        "https://docs.python.org/3/tutorial/introduction.html",
+        "https://docs.python.org/3/tutorial/datastructures.html",
+        "https://docs.python.org/3/tutorial/appetite.html",
+        "https://docs.python.org/3/tutorial/interpreter.html",
+        "https://docs.python.org/3/tutorial/classes.html",
+        "https://docs.python.org/3/tutorial/modules.html",
+        "https://docs.python.org/3/tutorial/stdlib.html",
+        "https://docs.python.org/3/tutorial/whatnow.html"
+      ],
+      "partial": false
+    },
+    {
+      "url": "https://www.firecrawl.dev/",
+      "isError": false,
+      "links": [
+        "https://www.firecrawl.dev",
+        "https://www.firecrawl.dev/about",
+        "https://www.firecrawl.dev/pricing",
+        "https://www.firecrawl.dev/enterprise",
+        "https://www.firecrawl.dev/security",
+        "https://www.firecrawl.dev/support",
+        "https://www.firecrawl.dev/firecrawl-for-platforms",
+        "https://www.firecrawl.dev/token-efficiency",
+        "https://www.firecrawl.dev/skills",
+        "https://www.firecrawl.dev/startups"
+      ],
+      "partial": false
+    }
+  ],
+  "pdfAfterAdapterFix": [
+    {
+      "name": "full",
+      "isError": false,
+      "characters": 22999,
+      "numPages": 9,
+      "totalPages": 9,
+      "hasReferences": true,
+      "hasCalculations": true,
+      "hasTitle": true,
+      "status": 200
+    },
+    {
+      "name": "two",
+      "isError": false,
+      "characters": 5947,
+      "numPages": 2,
+      "totalPages": 9,
+      "hasReferences": false,
+      "hasCalculations": false,
+      "hasTitle": true,
+      "status": 200
+    }
+  ],
+  "chatgptMetadata": {
+    "refreshActionCompleted": true,
+    "accountRemainsConnected": true,
+    "newConversationsRequiredForCachedToolSchemas": true,
+    "officialWorkflow": "https://developers.openai.com/plugins/deploy/connect-chatgpt",
+    "note": "This running conversation retains its original tool parameter descriptions. Default execution fixes were verified through its authenticated connection; new optional schemas were verified through the installed desktop launcher."
+  }
+}

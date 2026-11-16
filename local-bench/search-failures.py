@@ -50,6 +50,16 @@ def failure(mode,version='v2'):
  assert status==503 and body.get('code')=='SEARCH_PROVIDER_UNAVAILABLE',f'{mode}: expected explicit provider503, got{status}'
  return {'case':mode+'-'+version,'http_status':status,'code':body['code']}
 
+def partial_map_outage(status,body):
+ assert status==200 and body.get('success') is True and body.get('partial') is True,f'Map outage: expected useful partial200, got{status}'
+ failure=body.get('discoveryError',{})
+ assert failure.get('code')=='SEARCH_PROVIDER_UNAVAILABLE' and failure.get('status')==503,'Map outage lost the typed provider failure'
+ links=body.get('links',[])
+ urls=[entry.get('url') if isinstance(entry,dict) else entry for entry in links]
+ assert urls and all(isinstance(url,str) and url.startswith('https://docs.python.org/3/') for url in urls),'Map outage returned no in-scope fallback URLs'
+ assert any(url.rstrip('/')!='https://docs.python.org/3' for url in urls),'Map outage returned only the seed URL'
+ return {'case':'map-provider-stopped','http_status':status,'partial':True,'code':failure['code'],'provider_http_status':failure['status'],'urls':urls}
+
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--mode',choices=['fixture','outage'],required=True);args=parser.parse_args()
  os.umask(0o077);records=[];override=None;restore=False;restored=False
@@ -62,8 +72,7 @@ def main():
    records.append(failure('PROVIDER_STOPPED'))
    records.append(failure('PROVIDER_STOPPED','v1'))
    status,body=request('/v2/map',{'url':'https://docs.python.org/3/','sitemap':'skip','useIndex':False,'ignoreCache':True,'limit':2})
-   assert status==503 and body.get('code')=='SEARCH_PROVIDER_UNAVAILABLE',f'Map outage: got{status}'
-   records.append({'case':'map-provider-stopped','http_status':status,'code':body['code']})
+   records.append(partial_map_outage(status,body))
   else:
    handle,path=tempfile.mkstemp(prefix='search-fixture-',suffix='.override.json',dir=ROOT/'.local-state');override=Path(path)
    with os.fdopen(handle,'w') as file:json.dump({'services':{'api':{'environment':{'SEARXNG_ENDPOINT':'http://fixtures.firecrawl.test:8765'}}}},file)

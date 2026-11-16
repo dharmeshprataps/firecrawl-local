@@ -1,0 +1,80 @@
+{
+  "kind": "staged-local-companion-acceptance",
+  "checks": [
+    {
+      "check": "reviewed-tool-count",
+      "passed": true
+    },
+    {
+      "check": "scrape-expected-content-and-timings",
+      "passed": true,
+      "meta": {
+        "localExecution": {
+          "tool": "firecrawl_scrape",
+          "queueMs": 0,
+          "serviceMs": 1308
+        }
+      },
+      "checkResult": {
+        "status": "checked",
+        "basis": "expected_content_and_heuristics",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      }
+    },
+    {
+      "check": "companion-batch-and-status",
+      "passed": true,
+      "elapsedMs": 775,
+      "batch": {
+        "completed": 2,
+        "failed": 0,
+        "concurrency": 2,
+        "metadata": [
+          {
+            "status": "completed",
+            "http_status": 200,
+            "content_check": {
+              "status": "checked",
+              "basis": "heuristic",
+              "httpStatus": 200,
+              "reasons": [],
+              "accuracyVerified": false
+            }
+          },
+          {
+            "status": "completed",
+            "http_status": 200,
+            "content_check": {
+              "status": "checked",
+              "basis": "heuristic",
+              "httpStatus": 200,
+              "reasons": [],
+              "accuracyVerified": false
+            }
+          }
+        ]
+      },
+      "batchMeta": {
+        "localExecution": {
+          "tool": "local_web_batch_scrape",
+          "queueMs": 0,
+          "serviceMs": 771
+        }
+      },
+      "statusMeta": {
+        "localExecution": {
+          "tool": "local_web_status",
+          "queueMs": 0,
+          "serviceMs": 19
+        }
+      }
+    },
+    {
+      "check": "explicit-missing-content-refused",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

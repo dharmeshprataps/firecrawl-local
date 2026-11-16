@@ -4,6 +4,7 @@ import {promisify} from 'node:util';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {LocalBridge, MAX_OUTPUT} from './bridge.mjs';
+import {createTimingSink} from './metrics.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const execFileAsync = promisify(execFile);
@@ -139,11 +140,11 @@ async function readBody(req) {
   catch {const e = new Error('Invalid JSON-RPC body'); e.status = 400; throw e;}
 }
 export async function createGateway({auth, bridge = new LocalBridge({checkout: CHECKOUT}), publicBase = PUBLIC_BASE,
-  httpRateLimit = 60, toolRateLimit = 30, toolDeadlineMs = 90000} = {}) {
+  httpRateLimit = 60, toolRateLimit = 30, toolDeadlineMs = 90000, timingSink = null} = {}) {
   if (!auth || publicBase !== PUBLIC_BASE) throw new Error('Reviewed public gateway configuration required');
   const {Server, WebStandardStreamableHTTPServerTransport} = await sdk();
   const httpRate = new WindowRate(httpRateLimit), toolRate = new WindowRate(toolRateLimit), queue = new OwnerQueue();
-  let catalog = null, catalogPromise = null, closing = false;
+  let catalog = null, catalogPromise = null, closing = false, activeCalls = 0;
   async function tools() {
     if (catalog) return catalog;
     if (!catalogPromise) catalogPromise = (async () => {
@@ -161,6 +162,7 @@ export async function createGateway({auth, bridge = new LocalBridge({checkout: C
     return catalogPromise;
   }
   const server = http.createServer(async (req, res) => {
+    const receivedAt=new Date().toISOString(), receivedMs=Date.now();
     res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Content-Type-Options', 'nosniff');
     try {
       if (closing) {send(res, 503, {error: 'Gateway is stopping'}); return;}
@@ -187,13 +189,21 @@ export async function createGateway({auth, bridge = new LocalBridge({checkout: C
           const allowed = await tools();
           if (!allowed.some(tool => tool.name === name)) throw new Error('Tool is unavailable in the reviewed local policy');
           const args = validateArguments(name, supplied);
+          const queuedAt=Date.now();
           return await queue.run(owner.subject, async () => {
-            let timer;
+            const started=Date.now(), queueMs=started-queuedAt, active=++activeCalls;
+            let timer, resultForTiming;
             try {
               const result = await Promise.race([bridge.callTool(name, args), new Promise((_, reject) => {timer = setTimeout(() => reject(new Error('Remote tool deadline exceeded')), toolDeadlineMs); timer.unref();})]);
               if (!result || typeof result !== 'object' || Buffer.byteLength(JSON.stringify(result)) > MAX_OUTPUT - 1024) throw new Error('Local tool response exceeds remote limit');
-              return result;
-            } finally {clearTimeout(timer);}
+              const localGateway={queueMs,bridgeMs:Date.now()-started,totalMs:Date.now()-receivedMs,activeCalls:active};
+              resultForTiming=result;
+              return {...result,_meta:{...result._meta,localGateway}};
+            } finally {
+              clearTimeout(timer);activeCalls--;
+              const proxy=resultForTiming?._meta?.localExecution;
+              try{timingSink?.({receivedAt,tool:name,queueMs,bridgeMs:Date.now()-started,totalMs:Date.now()-receivedMs,activeCalls:active,isError:!resultForTiming||resultForTiming.isError===true,proxyQueueMs:proxy?.queueMs,proxyServiceMs:proxy?.serviceMs});}catch{}
+            }
           });
         } catch (error) {
           const safe = /^(Tool arguments|Private fixture|Only public|Remote crawls|Remote tool|Tool is unavailable|Local tool response)/.test(error.message) ? error.message : 'Local tool is unavailable; no hosted fallback was used';
@@ -224,7 +234,7 @@ async function main() {
   const {createAuth} = await import('./auth.mjs');
   const stateDir = join(CHECKOUT, '.local-state/remote-gateway/auth');
   const auth = createAuth({publicBase: PUBLIC_BASE, stateDir});
-  const gateway = await createGateway({auth});
+  const gateway = await createGateway({auth,timingSink:createTimingSink(join(CHECKOUT,'.local-state/remote-gateway'))});
   await new Promise((resolve, reject) => {gateway.server.once('error', reject); gateway.server.listen(3013, '127.0.0.1', resolve);});
   console.error('Local Firecrawl authenticated gateway listening on loopback port 3013');
   let stopping = false;

@@ -1,0 +1,295 @@
+{
+  "kind": "production-path-diagnostic-summary",
+  "startedAt": "2026-11-16T05:49:07.959Z",
+  "finishedAt": "2026-11-16T05:52:12.954Z",
+  "notes": [
+    "Both paths used the same four public documentation URLs with Markdown, onlyMainContent:true,maxAge:0,timeout:25000;2 rounds reversed URL order in round2.",
+    "This is not an identical rerun of the earlier108-operation report, whose detailed evidence was not supplied. No hosted comparison was run.",
+    "Client concurrency is the requested number of calls in flight; observed arrivals at the Mac gateway are reported separately.",
+    "Basic content-topic checks do not establish numerical or semantic accuracy."
+  ],
+  "paths": {
+    "stdio": {
+      "requests": 24,
+      "passed": 24,
+      "conditions": [
+        {
+          "concurrency": 1,
+          "requests": 8,
+          "passed": 8,
+          "batchRoundMs": [
+            4858,
+            2511
+          ],
+          "meanFourPageBatchMs": 3684.5,
+          "medianRequestMs": 726.0,
+          "p95RequestMs": 2309,
+          "pagesPerMinute": 65.14
+        },
+        {
+          "concurrency": 2,
+          "requests": 8,
+          "passed": 8,
+          "batchRoundMs": [
+            1595,
+            2148
+          ],
+          "meanFourPageBatchMs": 1871.5,
+          "medianRequestMs": 788.5,
+          "p95RequestMs": 1263,
+          "pagesPerMinute": 128.24
+        },
+        {
+          "concurrency": 4,
+          "requests": 8,
+          "passed": 8,
+          "batchRoundMs": [
+            1690,
+            1783
+          ],
+          "meanFourPageBatchMs": 1736.5,
+          "medianRequestMs": 1419.5,
+          "p95RequestMs": 1782,
+          "pagesPerMinute": 138.21
+        }
+      ]
+    },
+    "authenticatedConnector": {
+      "requests": 24,
+      "passed": 24,
+      "conditions": [
+        {
+          "concurrency": 1,
+          "requests": 8,
+          "passed": 8,
+          "batchRoundMs": [
+            23706,
+            18982
+          ],
+          "meanFourPageBatchMs": 21344,
+          "medianRequestMs": 4730.0,
+          "p95RequestMs": 7564,
+          "pagesPerMinute": 11.24
+        },
+        {
+          "concurrency": 2,
+          "requests": 8,
+          "passed": 8,
+          "batchRoundMs": [
+            20007,
+            16444
+          ],
+          "meanFourPageBatchMs": 18225.5,
+          "medianRequestMs": 8220.5,
+          "p95RequestMs": 10479,
+          "pagesPerMinute": 13.17
+        },
+        {
+          "concurrency": 4,
+          "requests": 8,
+          "passed": 8,
+          "batchRoundMs": [
+            20036,
+            19518
+          ],
+          "meanFourPageBatchMs": 19777,
+          "medianRequestMs": 12076.0,
+          "p95RequestMs": 20035,
+          "pagesPerMinute": 12.14
+        }
+      ]
+    }
+  },
+  "gatewayPhases": [
+    {
+      "round": 1,
+      "clientConcurrency": 1,
+      "gatewayRequests": 4,
+      "maxActiveCalls": 1,
+      "overlappingGatewayIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 909.0,
+      "medianProxyServiceMs": 906.5,
+      "medianGatewayTotalMs": 910.5,
+      "gatewayInterRequestIdleGapsMs": [
+        4355,
+        4051,
+        6176
+      ]
+    },
+    {
+      "round": 1,
+      "clientConcurrency": 2,
+      "gatewayRequests": 4,
+      "maxActiveCalls": 1,
+      "overlappingGatewayIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 848.0,
+      "medianProxyServiceMs": 846.0,
+      "medianGatewayTotalMs": 849.5,
+      "gatewayInterRequestIdleGapsMs": [
+        3672,
+        4102,
+        4297
+      ]
+    },
+    {
+      "round": 1,
+      "clientConcurrency": 4,
+      "gatewayRequests": 4,
+      "maxActiveCalls": 1,
+      "overlappingGatewayIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 910.5,
+      "medianProxyServiceMs": 907.5,
+      "medianGatewayTotalMs": 912.5,
+      "gatewayInterRequestIdleGapsMs": [
+        4831,
+        3821,
+        3986
+      ]
+    },
+    {
+      "round": 2,
+      "clientConcurrency": 1,
+      "gatewayRequests": 4,
+      "maxActiveCalls": 1,
+      "overlappingGatewayIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 923.0,
+      "medianProxyServiceMs": 920.5,
+      "medianGatewayTotalMs": 925.5,
+      "gatewayInterRequestIdleGapsMs": [
+        3510,
+        3693,
+        4262
+      ]
+    },
+    {
+      "round": 2,
+      "clientConcurrency": 2,
+      "gatewayRequests": 4,
+      "maxActiveCalls": 1,
+      "overlappingGatewayIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 726.5,
+      "medianProxyServiceMs": 724.5,
+      "medianGatewayTotalMs": 728.5,
+      "gatewayInterRequestIdleGapsMs": [
+        3298,
+        1938,
+        4160
+      ]
+    },
+    {
+      "round": 2,
+      "clientConcurrency": 4,
+      "gatewayRequests": 4,
+      "maxActiveCalls": 1,
+      "overlappingGatewayIntervals": 0,
+      "maxQueueMs": 0,
+      "medianBridgeMs": 716.5,
+      "medianProxyServiceMs": 715.0,
+      "medianGatewayTotalMs": 717.5,
+      "gatewayInterRequestIdleGapsMs": [
+        4161,
+        3785,
+        4645
+      ]
+    }
+  ],
+  "gatewayOverall": {
+    "records": 24,
+    "errors": 0,
+    "maxActiveCalls": 1,
+    "maxQueueMs": 0,
+    "medianBridgeMs": 800.0,
+    "p95BridgeMs": 1159,
+    "medianProxyServiceMs": 798.0
+  },
+  "resources": {
+    "samples": 62,
+    "startedAt": "2026-11-16T05:48:49.917751+00:00",
+    "finishedAt": "2026-11-16T05:54:02.375699+00:00",
+    "containerPeaks": {
+      "firecrawl-api-1": {
+        "maxCpuPercent": 84.06,
+        "maxMemoryMiB": 2159.62,
+        "maxPIDs": 111
+      },
+      "firecrawl-playwright-service-1": {
+        "maxCpuPercent": 142.46,
+        "maxMemoryMiB": 355.6,
+        "maxPIDs": 95
+      },
+      "firecrawl-nuq-postgres-1": {
+        "maxCpuPercent": 12.0,
+        "maxMemoryMiB": 82.29,
+        "maxPIDs": 10
+      },
+      "firecrawl-redis-1": {
+        "maxCpuPercent": 0.97,
+        "maxMemoryMiB": 7.09,
+        "maxPIDs": 6
+      },
+      "firecrawl-rabbitmq-1": {
+        "maxCpuPercent": 44.48,
+        "maxMemoryMiB": 415.1,
+        "maxPIDs": 58
+      },
+      "firecrawl-searxng-1": {
+        "maxCpuPercent": 9.58,
+        "maxMemoryMiB": 88.06,
+        "maxPIDs": 8
+      },
+      "firecrawl-fixtures-1": {
+        "maxCpuPercent": 19.22,
+        "maxMemoryMiB": 38.9,
+        "maxPIDs": 9
+      }
+    },
+    "queuePeaks": {
+      "scrapeQueued": 0,
+      "scrapeActive": 0,
+      "scrapeBacklog": 0
+    },
+    "maxPlaywrightActivePages": 1,
+    "probeErrors": {
+      "docker": 0,
+      "queues": 0,
+      "playwright": 7,
+      "api": 0
+    },
+    "notes": [
+      "Five-second point samples can miss brief peaks. Docker CPU percentage can exceed100 on multiple cores.",
+      "Initial seven Playwright probes used source default 3003 and failed; Compose uses 3000. Corrected sampler has healthy PW responses throughout the authenticated profile. These were probe configuration failures, not service downtime.",
+      "Playwright health briefly creates/closes a probe page. Native inference outside Docker was not measured."
+    ]
+  },
+  "conclusion": "The tested Mac stdio/API path scales on this small corpus. All 24 connector requests arrived at the Mac gateway without overlap, despite requested client concurrency 2/4. Gateway queue time was 0ms; the observed serialization is before the Mac gateway in this connector path, not proven to be a Mac worker or hardware limit.",
+  "batchMitigation": {
+    "report": "mcp-batch-mitigation.json",
+    "requests": 1,
+    "documents": 4,
+    "completed": 4,
+    "failed": 0,
+    "incomplete": 0,
+    "elapsedMs": 4016,
+    "gatewayTotalMs": 1971,
+    "proxyServiceMs": 1958,
+    "allFourTopicMarkersPresent": true,
+    "truncation": "Pathlib explicitly limited to 100000 returned Markdown characters; source length103343. Other3 documents not truncated.",
+    "exploratoryCalls": {
+      "count": 2,
+      "elapsedMs": [
+        4297,
+        3606
+      ],
+      "completedPerCall": 4,
+      "failedPerCall": 0,
+      "incompletePerCall": 0,
+      "contentAssessed": false,
+      "reason": "Diagnostic parser initially read results rather than the documented documents field; a separate corrected request verified document content."
+    }
+  }
+}

@@ -16,6 +16,8 @@ import {
   resolveRedirects,
 } from "./validateUrl";
 import { fireEngineMap } from "../search/fireEngine";
+import { SearchProviderError } from "../search/searxngClient";
+import { discoverMapLinks } from "../search/localMapLinks";
 import { redisEvictConnection } from "../services/redis";
 import {
   generateURLSplits,
@@ -33,6 +35,9 @@ export interface MapResult {
   job_id: string;
   time_taken: number;
   mapResults: MapDocument[];
+  partial?: boolean;
+  warning?: string;
+  discoveryError?: { code: string; status: number };
 }
 
 function dedupeMapDocumentArray(documents: MapDocument[]): MapDocument[] {
@@ -134,12 +139,15 @@ export async function getMapResults({
 
   const id = providedId ?? uuidv7();
   let mapResults: MapDocument[] = [];
+  let providerError: SearchProviderError | undefined;
+  let htmlFallback = false;
   const zeroDataRetention = getScrapeZDR(flags) === "forced" || false;
 
   const sc: StoredCrawl = {
     originUrl: url,
     crawlerOptions: {
       ...crawlerOptions,
+      ...(config.SEARXNG_ENDPOINT ? { allowSubdomains: includeSubdomains, ...(!filterByPath ? { allowBackwardCrawling: true } : {}) } : {}),
       limit: crawlerOptions.sitemapOnly ? 10000000 : limit,
       scrapeOptions: undefined,
     },
@@ -182,7 +190,6 @@ export async function getMapResults({
 
     if (sitemap > 0) {
       mapResults = mapResults
-        .slice(1)
         .map(x => {
           try {
             return {
@@ -209,7 +216,7 @@ export async function getMapResults({
       Math.min(maxFireEngineResults, limit) / resultsPerPage,
     );
 
-    const providerCache = config.SEARXNG_ENDPOINT ? `searxng-v1:${config.SEARXNG_ENDPOINT}:${config.SEARXNG_ENGINES ?? ""}:${config.SEARXNG_CATEGORIES ?? ""}` : "fireEngineMap";
+    const providerCache = config.SEARXNG_ENDPOINT ? `searxng-v2:${config.SEARXNG_ENDPOINT}:${config.SEARXNG_ENGINES ?? ""}:${config.SEARXNG_CATEGORIES ?? ""}` : "fireEngineMap";
     const cacheKey = `${providerCache}:${mapUrl}`;
     const cachedResult = ignoreCache
       ? null
@@ -242,45 +249,27 @@ export async function getMapResults({
       return [page1Result, ...remainingPages];
     };
 
+    // An unavailable search engine must not discard independent sitemap discovery.
+    const sitemapResults: MapDocument[] = [];
+    const sitemapWork = crawlerOptions.sitemap === "include" ? crawler.tryGetSitemap(
+      urls => { sitemapResults.push(...urls.map(x => ({ url: x }))); },
+      true, false, crawlerOptions.timeout ?? 30000, abort, undefined, ignoreCache ? 0 : undefined,
+    ).catch(() => undefined) : Promise.resolve();
     const [indexResults, searchResults] = await Promise.all([
       queryIndex(url, limit, useIndex, includeSubdomains),
-      fetchAllPages(),
+      fetchAllPages().catch(error => {
+        if (!config.SEARXNG_ENDPOINT || !(error instanceof SearchProviderError)) throw error;
+        providerError = error;
+        return [];
+      }),
+      sitemapWork,
     ]);
 
-    if (!zeroDataRetention) {
-      await redisEvictConnection.set(
-        cacheKey,
-        JSON.stringify(searchResults),
-        "EX",
-        48 * 60 * 60,
-      ); // Cache for 48 hours
+    // Never cache a provider failure as an empty, successful map.
+    if (!zeroDataRetention && !providerError) {
+      await redisEvictConnection.set(cacheKey, JSON.stringify(searchResults), "EX", config.SEARXNG_ENDPOINT ? 600 : 48 * 60 * 60);
     }
-
-    if (indexResults.length > 0) {
-      mapResults.push(...indexResults);
-    }
-
-    if (crawlerOptions.sitemap === "include") {
-      try {
-        await crawler.tryGetSitemap(
-          urls => {
-            mapResults.push(
-              ...urls.map(x => ({
-                url: x,
-              })),
-            );
-          },
-          true,
-          false,
-          crawlerOptions.timeout ?? 30000,
-          abort,
-          undefined,
-          ignoreCache ? 0 : undefined,
-        );
-      } catch (e) {
-        // Silently handle sitemap errors
-      }
-    }
+    mapResults.push(...indexResults, ...sitemapResults);
 
     if (search) {
       mapResults = searchResults
@@ -304,9 +293,29 @@ export async function getMapResults({
       );
     }
 
-    const minimumCutoff = Math.min(MAX_MAP_LIMIT, limit);
-    if (mapResults.length > minimumCutoff) {
-      mapResults = mapResults.slice(0, minimumCutoff);
+    const inRequestedScope = (candidate: string): boolean => {
+      try {
+        if (!isSameDomain(candidate, url) || (!includeSubdomains && !isSameSubdomain(candidate, url))) return false;
+        if (!filterByPath || allowExternalLinks) return true;
+        const prefix = new URL(url).pathname.replace(/\/$/, "");
+        const path = new URL(candidate).pathname;
+        return !prefix || path === prefix || path.startsWith(prefix + "/");
+      } catch { return false; }
+    };
+    const usableCount = mapResults.filter(item => inRequestedScope(item.url)).length;
+    if (config.SEARXNG_ENDPOINT && (providerError || usableCount === 0) && usableCount < limit) {
+      try {
+        // Respect the crawler's robots/exclusion policy for this read and its links.
+        const seedPermission = await crawler.filterURL(url, url);
+        if (seedPermission.allowed) {
+          const discovered = await discoverMapLinks({
+            url, limit, includeSubdomains, filterByPath: filterByPath && !allowExternalLinks,
+            signal: abort, headers, extractLinks: (html, base) => crawler.extractLinksFromHTML(html, base),
+          });
+          htmlFallback = discovered.length > 0;
+          mapResults.push(...discovered);
+        }
+      } catch (error) { if (abort.aborted) throw error; }
     }
 
     if (search) {
@@ -347,7 +356,8 @@ export async function getMapResults({
         mapResults = mapResults.filter(x => {
           try {
             const linkObj = new URL(x.url);
-            return linkObj.pathname.startsWith(urlPath);
+            const prefix = urlPath.replace(/\/$/, "");
+            return linkObj.pathname === prefix || linkObj.pathname.startsWith(prefix + "/");
           } catch (e) {
             return false;
           }
@@ -361,6 +371,8 @@ export async function getMapResults({
   mapResults = dedupeMapDocumentArray(mapResults);
   mapResults = mapResults.slice(0, limit);
 
+  if (providerError && mapResults.length === 0) throw providerError;
+
   const totalTimeMs = Date.now() - functionStartTime;
 
   return {
@@ -368,6 +380,8 @@ export async function getMapResults({
     mapResults,
     job_id: id,
     time_taken: totalTimeMs,
+    ...(providerError ? { partial: true, warning: "Search provider unavailable; returning verified sitemap/page links only.", discoveryError: { code: providerError.code, status: providerError.status } } :
+      htmlFallback ? { partial: true, warning: "Search/sitemap discovery was empty; returning bounded links found on the requested page." } : {}),
   };
 }
 

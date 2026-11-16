@@ -1,0 +1,427 @@
+{
+  "kind": "local-stdio-api-path-profile",
+  "startedAt": "2026-11-16T05:49:07.959Z",
+  "notes": [
+    "This profiles the reviewed stdio/local API path, not ChatGPT connector overhead.",
+    "Public endpoint timing records are private .local-state/remote-gateway/timings.jsonl.",
+    "Run with unrelated API activity stopped; this is a small corpus, not a capacity guarantee."
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "concurrency": 1,
+      "elapsedMs": 4858,
+      "responses": [
+        {
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "elapsedMs": 2309,
+          "success": true,
+          "characters": 103343,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 2307
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "elapsedMs": 925,
+          "success": true,
+          "characters": 41582,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 924
+          }
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "elapsedMs": 737,
+          "success": true,
+          "characters": 59992,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 736
+          }
+        },
+        {
+          "url": "https://react.dev/learn",
+          "elapsedMs": 885,
+          "success": true,
+          "characters": 19791,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 885
+          }
+        }
+      ],
+      "apiDispatch": [
+        {
+          "transport": "node-http",
+          "afterStartMs": 5
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 2313
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 3236
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 3973
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "concurrency": 2,
+      "elapsedMs": 1595,
+      "responses": [
+        {
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "elapsedMs": 674,
+          "success": true,
+          "characters": 103343,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 673
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "elapsedMs": 758,
+          "success": true,
+          "characters": 41582,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 758
+          }
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "elapsedMs": 609,
+          "success": true,
+          "characters": 59992,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 608
+          }
+        },
+        {
+          "url": "https://react.dev/learn",
+          "elapsedMs": 836,
+          "success": true,
+          "characters": 19791,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 835
+          }
+        }
+      ],
+      "apiDispatch": [
+        {
+          "transport": "node-http",
+          "afterStartMs": 1
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 2
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 675
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 759
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "concurrency": 4,
+      "elapsedMs": 1690,
+      "responses": [
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "elapsedMs": 492,
+          "success": true,
+          "characters": 41582,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 491
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "elapsedMs": 1434,
+          "success": true,
+          "characters": 103343,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 1431
+          }
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "elapsedMs": 1470,
+          "success": true,
+          "characters": 59992,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 1469
+          }
+        },
+        {
+          "url": "https://react.dev/learn",
+          "elapsedMs": 1690,
+          "success": true,
+          "characters": 19791,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 1689
+          }
+        }
+      ],
+      "apiDispatch": [
+        {
+          "transport": "node-http",
+          "afterStartMs": 1
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 2
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 2
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 2
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "concurrency": 1,
+      "elapsedMs": 2511,
+      "responses": [
+        {
+          "url": "https://react.dev/learn",
+          "elapsedMs": 715,
+          "success": true,
+          "characters": 19791,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 714
+          }
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "elapsedMs": 626,
+          "success": true,
+          "characters": 59992,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 625
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "elapsedMs": 468,
+          "success": true,
+          "characters": 41582,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 467
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "elapsedMs": 702,
+          "success": true,
+          "characters": 103343,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 701
+          }
+        }
+      ],
+      "apiDispatch": [
+        {
+          "transport": "node-http",
+          "afterStartMs": 2
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 716
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 1342
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 1810
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "concurrency": 2,
+      "elapsedMs": 2148,
+      "responses": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "elapsedMs": 703,
+          "success": true,
+          "characters": 59992,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 702
+          }
+        },
+        {
+          "url": "https://react.dev/learn",
+          "elapsedMs": 885,
+          "success": true,
+          "characters": 19791,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 884
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "elapsedMs": 819,
+          "success": true,
+          "characters": 41582,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 818
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "elapsedMs": 1263,
+          "success": true,
+          "characters": 103343,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 1262
+          }
+        }
+      ],
+      "apiDispatch": [
+        {
+          "transport": "node-http",
+          "afterStartMs": 1
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 1
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 704
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 886
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "concurrency": 4,
+      "elapsedMs": 1783,
+      "responses": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "elapsedMs": 1052,
+          "success": true,
+          "characters": 59992,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 1051
+          }
+        },
+        {
+          "url": "https://react.dev/learn",
+          "elapsedMs": 1113,
+          "success": true,
+          "characters": 19751,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 1112
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "elapsedMs": 1405,
+          "success": true,
+          "characters": 41582,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 1404
+          }
+        },
+        {
+          "url": "https://docs.python.org/3/library/pathlib.html",
+          "elapsedMs": 1782,
+          "success": true,
+          "characters": 103343,
+          "localExecution": {
+            "tool": "firecrawl_scrape",
+            "queueMs": 0,
+            "serviceMs": 1781
+          }
+        }
+      ],
+      "apiDispatch": [
+        {
+          "transport": "node-http",
+          "afterStartMs": 1
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 2
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 2
+        },
+        {
+          "transport": "node-http",
+          "afterStartMs": 2
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-11-16T05:49:22.831Z",
+  "success": true
+}

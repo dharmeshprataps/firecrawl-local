@@ -16,6 +16,7 @@ for p in [r/"local-ops/schedulers/com.localcrawler.stack.plist",r/"local-ops/sch
 tomllib.loads((r/"local-plugin/codex-mcp.example.toml").read_text())
 for name in ["local-ops/firecrawl-local","local-ops/start-at-login","local-ops/run-heartbeat","local-ops/preflight-macos","local-plugin/bin/firecrawl-mcp"]:subprocess.run(["bash","-n",str(r/name)],check=True)
 subprocess.run(["node","--check",str(r/"local-plugin/bin/local-api-guard.mjs")],check=True)
+subprocess.run(["node",str(r/"local-ops/check-grounding.mjs")],check=True)
 for p in (r/"local-remote").rglob("*.mjs"):
  if "node_modules" not in p.parts:subprocess.run(["node","--check",str(p)],check=True)
 subprocess.run(["git","diff","--check"],cwd=r,check=True)

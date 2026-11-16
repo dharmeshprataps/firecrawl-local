@@ -43,6 +43,17 @@ class Handler(BaseHTTPRequestHandler):
    return self.send(json.dumps({"results":[{"url":"https://docs.python.org/3/","title":"Python docs","content":"LOCAL_SEARCH_FIXTURE_OK"},{"url":"https://docs.python.org/3/","title":"Duplicate","content":"duplicate"},{"url":"javascript:alert(1)","title":"Invalid","content":"invalid"},{"url":"https://docs.python.org/3/library/","title":"Python library","content":"Library documentation"}]}),"application/json")
   if path=="/structured.html":return self.send("<html><head><title>Orchid Local Project</title><meta name='description' content='A deterministic local extraction fixture.'></head><body><main><h1>Orchid Local</h1><p id='facts' data-count='42' data-active='false'>Project: Orchid Local. Value: 42. Active: false.</p><a href='https://docs.python.org/3/'>Python documentation</a><img src='https://example.com/logo.png' alt='Sample image'></main></body></html>")
   if path=="/sample.pdf":return self.send((Path(__file__).parent/"sample.pdf").read_bytes(),"application/pdf")
+  if path=="/pdf-page-limits.pdf":return self.send((Path(__file__).parent/"pdf-page-limits.pdf").read_bytes(),"application/pdf")
+  if path=="/code-fidelity.html":return self.send((Path(__file__).parent/"code-fidelity.html").read_text())
+  if path=="/quarterly-results.html":return self.send((Path(__file__).parent/"quarterly-results.html").read_text())
+  if path in ("/loading-table.html","/dynamic-table.html"):
+   script="<script>setTimeout(()=>document.querySelector('tbody').innerHTML='<tr data-ready=\"true\"><td>NIFTY 50</td><td>12345.67</td></tr>',300)</script>" if path=="/dynamic-table.html" else ""
+   return self.send("<html><head><title>Market table fixture</title></head><body><h1>Market prices</h1><table><thead><tr><th>Symbol</th><th>Price</th></tr></thead><tbody><tr><td colspan='2'>Loading…</td></tr></tbody></table><footer>Test market data; deterministic fixture.</footer>"+script+"</body></html>")
+  if path=="/delayed.html":
+   try:delay=max(0,min(1000,int(q.get("ms",["300"])[0])))
+   except ValueError:return self.send("Bad delay",code=400)
+   time.sleep(delay/1000)
+   return self.send("<html><head><title>Delayed fixture</title></head><body><h1>delayed-content-ready</h1><p>Bounded delay fixture.</p></body></html>")
   if path=="/interactive.html":return self.send("<html><head><title>Interactive Fixture</title></head><body><h1>Interactive fixture</h1><button id='reveal' onclick=\"document.getElementById('result').textContent='clicked-marker-6204'\">Reveal content</button><p id='result'>before-click-marker</p><input id='editor' aria-label='Editor' oninput=\"document.getElementById('typed').textContent=this.value\" onkeydown=\"if(event.key==='Enter')document.getElementById('pressed').textContent='enter-marker-9217'\"><p id='typed'></p><p id='pressed'></p><a id='denied' href='http://fixtures-denied.firecrawl.test:8765/security/probe?token=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'>Denied</a></body></html>")
   if path in PATHS:return self.send(page(path))
   if path=="/robots.txt":return self.send("User-agent: *\nAllow: /\nSitemap: "+ORIGIN+"/sitemap.xml\n","text/plain")

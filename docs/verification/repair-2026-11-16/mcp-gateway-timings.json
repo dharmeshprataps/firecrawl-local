@@ -1,0 +1,270 @@
+{
+  "profileStartedAt": "2026-11-16T05:49:53.427Z",
+  "profileFinishedAt": "2026-11-16T05:52:12.954Z",
+  "records": [
+    {
+      "receivedAt": "2026-11-16T05:50:19.265Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 1159,
+      "totalMs": 1161,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 1155,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:50:24.781Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 517,
+      "totalMs": 519,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 515,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:50:29.351Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 659,
+      "totalMs": 660,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 658,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:50:36.187Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 1331,
+      "totalMs": 1333,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 1329,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:50:42.060Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 742,
+      "totalMs": 743,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 740,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:50:46.475Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 696,
+      "totalMs": 698,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 694,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:50:51.275Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 1038,
+      "totalMs": 1043,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 1032,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:50:56.615Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 954,
+      "totalMs": 956,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 952,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:01.448Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 986,
+      "totalMs": 987,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 983,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:07.266Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 859,
+      "totalMs": 860,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 856,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:11.947Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 962,
+      "totalMs": 965,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 959,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:16.898Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 768,
+      "totalMs": 770,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 765,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:21.265Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 1064,
+      "totalMs": 1066,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 1063,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:25.841Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 759,
+      "totalMs": 761,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 752,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:30.295Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 790,
+      "totalMs": 792,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 788,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:35.349Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 1056,
+      "totalMs": 1059,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 1053,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:40.223Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 730,
+      "totalMs": 732,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 728,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:44.253Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 723,
+      "totalMs": 725,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 721,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:46.916Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 702,
+      "totalMs": 703,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 700,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:51.779Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 835,
+      "totalMs": 837,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 832,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:51:56.719Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 810,
+      "totalMs": 811,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 808,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:52:01.691Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 904,
+      "totalMs": 905,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 901,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:52:06.381Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 512,
+      "totalMs": 514,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 511,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:52:11.540Z",
+      "tool": "firecrawl_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 623,
+      "totalMs": 624,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 622,
+      "activeCalls": 1
+    }
+  ]
+}

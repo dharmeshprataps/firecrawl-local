@@ -1,0 +1,144 @@
+{
+  "startedAt": "2026-11-16T05:49:51.235Z",
+  "finishedAt": "2026-11-16T05:49:53.427Z",
+  "results": [
+    {
+      "tool": "local_web_capabilities",
+      "isError": false,
+      "payload": {
+        "api_url": "http://127.0.0.1:3012",
+        "official_mcp_version": "3.36.1",
+        "capabilities": {
+          "version": 1,
+          "official_tools": {
+            "firecrawl_scrape": {
+              "enabled": true,
+              "status": "verified",
+              "summary": "Read a supplied URL; Markdown and JavaScript rendering verified."
+            },
+            "firecrawl_map": {
+              "enabled": true,
+              "status": "verified",
+              "summary": "Discover supplied site URLs; sitemap mapping verified."
+            },
+            "firecrawl_crawl": {
+              "enabled": true,
+              "status": "verified",
+              "summary": "Collect bounded pages; five-page completion verified."
+            },
+            "firecrawl_check_crawl_status": {
+              "enabled": true,
+              "status": "verified",
+              "summary": "Read local crawl status and results."
+            },
+            "firecrawl_search": {
+              "enabled": true,
+              "status": "verified",
+              "summary": "Find public web sources using local SearXNG; coverage depends on upstream search engines."
+            }
+          },
+          "scrape_policy": {
+            "formats": [
+              "markdown",
+              "html",
+              "rawHtml",
+              "links",
+              "images",
+              "json",
+              "summary",
+              "screenshot"
+            ],
+            "actions": [
+              "wait",
+              "click",
+              "write",
+              "press",
+              "scroll",
+              "scrape",
+              "screenshot"
+            ],
+            "json_extraction": true
+          },
+          "features": {
+            "website_monitors": {
+              "status": "local-alternative",
+              "summary": "Manual hashes/excerpt checks, no scheduling or notifications."
+            },
+            "json_extraction": {
+              "status": "verified-with-limitations",
+              "summary": "Recognized latest/previous quarterly sales and net-profit tables/schemas use deterministic header/row selection with source-cell provenance. Generic local LLM numerical-presence checks do not establish semantic accuracy; unsupported required financial fields fail closed. Inspect metadata.extractionGrounding."
+            },
+            "browser_actions": {
+              "status": "verified",
+              "summary": "Bounded Playwright actions."
+            },
+            "hosted_indexes": {
+              "status": "unavailable",
+              "summary": "Specialized hosted indexes are not mirrored."
+            },
+            "people_company_data": {
+              "status": "unavailable",
+              "summary": "Commercial enrichment is not configured."
+            },
+            "hosted_agent": {
+              "status": "unavailable",
+              "summary": "The chat assistant can orchestrate local tools; hosted agent is not exposed."
+            },
+            "cloud_billing": {
+              "status": "unavailable",
+              "summary": "No paid Cloud account or credits."
+            },
+            "css_attributes": {
+              "status": "verified",
+              "summary": "Bounded public page CSS attributes through local_web_attributes."
+            },
+            "batch_scrape": {
+              "status": "verified",
+              "summary": "At most five public page reads with two concurrent local requests, target HTTP status and explicit incomplete-content checks."
+            },
+            "pdf_text": {
+              "status": "verified",
+              "summary": "Native Rust extraction verified on a text PDF; OCR and complex layouts are untested."
+            },
+            "search_provider": {
+              "status": "verified-with-limitations",
+              "summary": "Web search returns useful results; upstream public engines can rate-limit or refuse queries. Map inventory can be incomplete."
+            },
+            "content_readiness": {
+              "status": "local-alternative",
+              "summary": "Conservative loading-table/HTTP checks and optional expectedContent assertions; these do not verify numerical accuracy."
+            }
+          }
+        },
+        "local_tools": [
+          "local_web_attributes",
+          "local_web_batch_scrape",
+          "local_web_capabilities",
+          "local_web_monitor_check",
+          "local_web_monitor_checks",
+          "local_web_monitor_create",
+          "local_web_monitor_delete",
+          "local_web_monitor_get",
+          "local_web_monitor_list",
+          "local_web_monitor_run",
+          "local_web_monitor_update",
+          "local_web_status"
+        ],
+        "execution": "local Mac service through reviewed stdio or authenticated gateway",
+        "cloud_fallback": false
+      }
+    },
+    {
+      "tool": "local_web_status",
+      "isError": false,
+      "payload": {
+        "api_url": "http://127.0.0.1:3012",
+        "ready": true,
+        "readiness": {
+          "status": "ok"
+        },
+        "cloud_fallback": false
+      }
+    }
+  ]
+}

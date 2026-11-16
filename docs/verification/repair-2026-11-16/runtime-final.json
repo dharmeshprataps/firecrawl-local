@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-11-16T06:00:01.350771+00:00",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "macOS": "26.3",
+  "model": "Mac16,10",
+  "memoryBytes": 17179869184,
+  "diskFreeBytes": 31990935552,
+  "images": {
+    "firecrawl-api:latest": {
+      "id": "sha256:acaddcbd98a83338f5e9b019b6cac01915710b658f06b797827ed3bef4a1d64b",
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    "firecrawl-fixtures:latest": {
+      "id": "sha256:d8746e298913beefdffe64951faff0177b71f18d5b78405b658a4f5f444c0567",
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    "firecrawl-api:before-correctness-20261116": {
+      "id": "sha256:8ea7177fb1218dbd94495739fa4546403b6f99ad0b7b93a3e4c07a00200d9018",
+      "architecture": "arm64",
+      "os": "linux"
+    }
+  },
+  "http": {
+    "localReadiness": 200,
+    "publicMcpWithoutCredentials": 401,
+    "existingPrivacyService": 200
+  },
+  "note": "Native images; no volumes or OAuth state removed. Public MCP requires existing OAuth. Raw API remains on loopback."
+}

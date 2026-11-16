@@ -1,0 +1,83 @@
+{
+  "kind": "installed-plugin-acceptance",
+  "launcher": "/Users/dharmesh/.codex/plugins/cache/dharmesh-local/local-web-crawler/0.3.1/bin/firecrawl-mcp",
+  "startedAt": "2026-11-16T05:48:55.030Z",
+  "checks": [
+    {
+      "case": "initialization",
+      "passed": true,
+      "serverInfo": {
+        "name": "local-web-crawler",
+        "version": "0.3.1",
+        "title": "Local Web Crawler"
+      }
+    },
+    {
+      "case": "catalog-and-readiness-schemas",
+      "passed": true,
+      "toolCount": 17,
+      "schemas": {
+        "firecrawl_scrape": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "local_web_batch_scrape": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    {
+      "case": "real-python-expected-content",
+      "passed": true,
+      "characters": 9034,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "expected_content_and_heuristics",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "localExecution": {
+        "tool": "firecrawl_scrape",
+        "queueMs": 0,
+        "serviceMs": 641
+      }
+    },
+    {
+      "case": "missing-expected-content-is-error",
+      "passed": true,
+      "contentCheck": {
+        "status": "incomplete",
+        "basis": "expected_content_and_heuristics",
+        "httpStatus": 200,
+        "reasons": [
+          "expected_content_missing"
+        ],
+        "missingExpectedContent": [
+          "__LOCAL_EXPECTED_CONTENT_MISSING_20261116__"
+        ],
+        "accuracyVerified": false
+      },
+      "localExecution": {
+        "tool": "firecrawl_scrape",
+        "queueMs": 0,
+        "serviceMs": 349
+      }
+    }
+  ],
+  "success": true,
+  "finishedAt": "2026-11-16T05:48:56.771Z"
+}

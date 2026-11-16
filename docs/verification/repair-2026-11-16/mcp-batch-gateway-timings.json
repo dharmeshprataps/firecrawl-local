@@ -1,0 +1,37 @@
+{
+  "records": [
+    {
+      "receivedAt": "2026-11-16T05:53:10.199Z",
+      "tool": "local_web_batch_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 2191,
+      "totalMs": 2193,
+      "proxyQueueMs": 1,
+      "proxyServiceMs": 2177,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:53:14.294Z",
+      "tool": "local_web_batch_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 1663,
+      "totalMs": 1665,
+      "proxyQueueMs": 0,
+      "proxyServiceMs": 1657,
+      "activeCalls": 1
+    },
+    {
+      "receivedAt": "2026-11-16T05:53:51.004Z",
+      "tool": "local_web_batch_scrape",
+      "isError": false,
+      "queueMs": 0,
+      "bridgeMs": 1969,
+      "totalMs": 1971,
+      "proxyQueueMs": 1,
+      "proxyServiceMs": 1958,
+      "activeCalls": 1
+    }
+  ]
+}

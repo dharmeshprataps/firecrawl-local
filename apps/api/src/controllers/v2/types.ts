@@ -1215,6 +1215,8 @@ export type MapRequest = z.infer<typeof mapRequestSchema>;
 export type MapRequestInput = z.input<typeof mapRequestSchema>;
 
 export type Document = {
+  date?: string;
+  publishedDate?: string;
   title?: string;
   description?: string;
   url?: string;
@@ -1315,6 +1317,7 @@ export type Document = {
     numPages?: number;
     totalPages?: number;
     contentType?: string;
+    extractionGrounding?: Record<string, unknown>;
     timezone?: string;
     proxyUsed: "basic" | "stealth";
     cacheState?: "hit" | "miss";
@@ -1457,6 +1460,8 @@ export type MapResponse =
   | ErrorResponse
   | {
       success: true;
+      partial?: boolean;
+      discoveryError?: { code: string; status: number };
       id: string;
       links?: MapDocument[];
       warning?: string;

@@ -1,0 +1,55 @@
+{
+  "kind": "authenticated-four-page-batch-mitigation",
+  "startedAt": "2026-11-16T05:53:08.717Z",
+  "notes": [
+    "Separate from the24-request1/2/4 connector diagnostic.",
+    "One MCP call fetches four pages with two bounded concurrent local reads; no caps raised.",
+    "Basic topic markers and HTTP/content-readiness statuses are checked; these are not semantic accuracy assertions."
+  ],
+  "runs": [
+    {
+      "round": 1,
+      "elapsedMs": 4297,
+      "isError": false,
+      "status": "completed",
+      "completed": 4,
+      "failed": 0,
+      "incomplete": 0,
+      "responses": [],
+      "success": false,
+      "payloadKeys": [
+        "status",
+        "execution",
+        "concurrency",
+        "documents",
+        "completed",
+        "failed",
+        "incomplete",
+        "cloud_fallback"
+      ]
+    },
+    {
+      "round": 2,
+      "elapsedMs": 3606,
+      "isError": false,
+      "status": "completed",
+      "completed": 4,
+      "failed": 0,
+      "incomplete": 0,
+      "responses": [],
+      "success": false,
+      "payloadKeys": [
+        "status",
+        "execution",
+        "concurrency",
+        "documents",
+        "completed",
+        "failed",
+        "incomplete",
+        "cloud_fallback"
+      ]
+    }
+  ],
+  "finishedAt": "2026-11-16T05:53:16.621Z",
+  "success": false
+}
