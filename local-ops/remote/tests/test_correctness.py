@@ -27,7 +27,86 @@ def grounded_document():
         'periods': ['Sep 2026', 'Jun 2026'], 'inputTruncated': False, 'fields': fields}}}
 
 
+def transformed_document(converted_fields):
+    doc = grounded_document()
+    doc['metadata']['extractionGrounding']['status'] = 'row-column-and-unit-verified'
+    for field in doc['metadata']['extractionGrounding']['fields']:
+        key = field['path']
+        if key not in SUITE.MONEY_FIELDS:
+            continue
+        field.update(sourceValue=SUITE.EXPECTED[key], sourceUnit='INR_crore',
+                     outputUnit='INR_rupee' if key in converted_fields else 'INR_crore')
+        if key in converted_fields:
+            field['value'] *= 10000000
+            field['conversion'] = {'operation': 'multiply', 'factor': 10000000, 'exact': True}
+            doc['json'][key] = field['value']
+    return doc
+
+
 class CorrectnessTests(unittest.TestCase):
+    def test_all_four_money_fields_convert_with_distinct_source_proof(self):
+        doc = transformed_document(SUITE.MONEY_FIELDS)
+        evidence = SUITE.validate_grounding(doc, SUITE.RUPEES, SUITE.MONEY_FIELDS)
+        self.assertEqual(evidence['exact_facts'], {
+            'latestQuarter': 'Sep 2026', 'latestSales': 217940000000, 'latestNetProfit': 4110000000,
+            'previousQuarter': 'Jun 2026', 'previousSales': 155480000000, 'previousNetProfit': 7180000000})
+        self.assertEqual(evidence['exact_multiplier'], 10000000)
+        # Reproduces the retest's silent unscaled-answer regression.
+        doc['json']['latestSales'] = 21794
+        with self.assertRaisesRegex(SUITE.CheckFailed, 'six_facts'):
+            SUITE.validate_grounding(doc, SUITE.RUPEES, SUITE.MONEY_FIELDS)
+
+    def test_converted_answer_requires_original_cell_and_exact_arithmetic_metadata(self):
+        mutations = [
+            ('sourceValue', 217940000000), ('sourceUnit', 'INR_rupee'), ('outputUnit', 'INR_crore'),
+            ('raw', '217940000000'), ('column', 1), ('period', 'Sep 2024'),
+            ('conversion', {'operation': 'multiply', 'factor': 100000, 'exact': True}),
+            ('conversion', {'operation': 'multiply', 'factor': 10000000, 'exact': False}),
+            ('conversion', {'operation': 'multiply', 'factor': 10000000, 'exact': 1}),
+        ]
+        for key, value in mutations:
+            with self.subTest(key=key, value=value):
+                doc = transformed_document(SUITE.MONEY_FIELDS)
+                field = next(item for item in doc['metadata']['extractionGrounding']['fields'] if item['path'] == 'latestSales')
+                field[key] = value
+                with self.assertRaises(SUITE.CheckFailed):
+                    SUITE.validate_grounding(doc, SUITE.RUPEES, SUITE.MONEY_FIELDS)
+        doc = transformed_document(SUITE.MONEY_FIELDS)
+        doc['metadata']['extractionGrounding']['status'] = 'row-column-verified'
+        with self.assertRaisesRegex(SUITE.CheckFailed, 'grounding_contract'):
+            SUITE.validate_grounding(doc, SUITE.RUPEES, SUITE.MONEY_FIELDS)
+
+    def test_mixed_per_field_units_do_not_scale_unrequested_money_fields(self):
+        doc = transformed_document(SUITE.MIXED_FIELDS)
+        self.assertEqual(SUITE.validate_grounding(doc, SUITE.MIXED, SUITE.MIXED_FIELDS)['converted_fields'],
+                         ['latestSales', 'previousSales'])
+        self.assertEqual(doc['json']['latestNetProfit'], 411)
+        field = next(item for item in doc['metadata']['extractionGrounding']['fields'] if item['path'] == 'latestNetProfit')
+        field['conversion'] = {'operation': 'multiply', 'factor': 10000000, 'exact': True}
+        with self.assertRaisesRegex(SUITE.CheckFailed, 'unexpected_conversion'):
+            SUITE.validate_grounding(doc, SUITE.MIXED, SUITE.MIXED_FIELDS)
+
+    def test_ambiguous_conversion_is_a_typed_rejection_not_an_unscaled_success(self):
+        with patch.object(SUITE, 'scrape', return_value=(500, {'success': False, 'code': 'LOCAL_EXTRACTION_GROUNDING_FAILED'})):
+            self.assertFalse(SUITE.quarterly_ambiguous_units()['fabricated_json'])
+        for response in [(200, {'success': True, 'data': grounded_document()}),
+                         (500, {'success': False, 'code': 'UNKNOWN_ERROR'})]:
+            with patch.object(SUITE, 'scrape', return_value=response), self.assertRaises(SUITE.CheckFailed):
+                SUITE.quarterly_ambiguous_units()
+
+    def test_live_acceptance_builds_conversion_and_mixed_field_requests(self):
+        for operation, fields, expected_prompt in [
+            (SUITE.quarterly_rupees, SUITE.MONEY_FIELDS, SUITE.CONVERT_PROMPT),
+            (SUITE.quarterly_mixed_units, SUITE.MIXED_FIELDS, SUITE.MIXED_PROMPT),
+        ]:
+            with patch.object(SUITE, 'scrape', return_value=(200, {'success': True, 'data': transformed_document(fields)})) as scrape:
+                operation()
+            path, formats = scrape.call_args.args
+            self.assertEqual(path, '/quarterly-results.html')
+            self.assertEqual(formats[0], 'markdown')
+            self.assertEqual(formats[1]['prompt'], expected_prompt)
+            self.assertEqual(formats[1]['schema']['required'], list(SUITE.EXPECTED))
+
     def test_quarterly_wrong_old_column_and_unverified_values_fail(self):
         doc = grounded_document()
         self.assertEqual(SUITE.validate_grounding(doc)['grounding_fields'], 6)

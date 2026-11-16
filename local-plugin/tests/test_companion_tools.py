@@ -116,6 +116,103 @@ class CompanionTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 1)
         self.assertEqual(len(result['documents']), 1)
 
+    def test_batch_defaults_preserve_the_existing_fresh_api_contract(self):
+        result = self.tools.call('local_web_batch_scrape', {'urls': ['https://example.com/page']})
+        self.assertEqual(self.calls, [('POST', '/v2/scrape', {
+            'url': 'https://example.com/page', 'formats': ['markdown'],
+            'onlyMainContent': True, 'maxAge': 0, 'timeout': 15000}, 20)])
+        self.assertEqual(result['scrape_options'], {'onlyMainContent': True, 'maxAge': 0, 'timeout': 15000})
+        self.assertNotIn('storeInCache', self.calls[0][2])
+
+    def test_fresh_batch_preserves_explicit_zero_false_and_expected_content(self):
+        self.answer = {'success': True, 'data': {'markdown': 'Fresh topic', 'metadata': {'statusCode': 200}}}
+        options = {'maxAge': 0, 'storeInCache': False, 'timeout': 16001, 'onlyMainContent': False}
+        urls = ['https://example.com/one', 'https://example.com/two']
+        result = self.tools.call('local_web_batch_scrape', {'urls': urls, 'expectedContent': ['Fresh'], **options})
+        self.assertEqual((result['completed'], result['failed'], result['incomplete']), (2, 0, 0))
+        self.assertEqual(result['scrape_options'], options)
+        self.assertEqual([page['url'] for page in result['documents']], urls)
+        for method, path, payload, timeout in self.calls:
+            self.assertEqual((method, path, timeout), ('POST', '/v2/scrape', 21.001))
+            self.assertEqual(payload, {'url': payload['url'], 'formats': ['markdown'], **options})
+            self.assertNotIn('expectedContent', payload)
+        self.assertTrue(all(page['content_check']['status'] == 'checked' for page in result['documents']))
+
+    def test_bounded_batch_cache_and_timeout_options_forward_exactly(self):
+        for max_age, timeout, store in [(0, 1000, False), (604800000, 20000, True)]:
+            with self.subTest(max_age=max_age, timeout=timeout, store=store):
+                self.calls.clear()
+                self.tools.call('local_web_batch_scrape', {'urls': ['https://example.com/'],
+                    'maxAge': max_age, 'timeout': timeout, 'storeInCache': store})
+                self.assertEqual(self.calls[0][2]['maxAge'], max_age)
+                self.assertEqual(self.calls[0][2]['timeout'], timeout)
+                self.assertIs(self.calls[0][2]['storeInCache'], store)
+                self.assertEqual(self.calls[0][3], timeout / 1000 + 5)
+
+    def test_bad_batch_options_fail_before_any_network_request(self):
+        cases = {
+            'maxAge': [-1, 604800001, True, False, 0.0, '0', None, float('nan'), float('inf')],
+            'timeout': [0, 999, 20001, True, 15000.0, '15000', None],
+            'storeInCache': [0, 1, 'false', None],
+            'onlyMainContent': [0, 1, 'true', None],
+        }
+        for field, values in cases.items():
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    with self.assertRaises(module.LocalToolError) as caught:
+                        self.tools.call('local_web_batch_scrape', {'urls': ['https://example.com/'], field: value})
+                    self.assertEqual(caught.exception.code, 'INVALID_ARGUMENT')
+        for extra in [{'apiUrl': 'https://example.com'}, {'headers': {'Authorization': 'unreviewed'}},
+                      {'formats': ['rawHtml']}, {'proxy': 'stealth'}, {'maxAgeMs': 0}]:
+            with self.assertRaises(module.LocalToolError):
+                self.tools.call('local_web_batch_scrape', {'urls': ['https://example.com/'], **extra})
+        self.assertEqual(self.calls, [])
+
+    def test_batch_schema_exposes_bounded_controls_without_a_new_tool(self):
+        self.assertEqual(len(module.LOCAL_TOOLS), 12)
+        schema = next(tool['inputSchema'] for tool in module.LOCAL_TOOLS if tool['name'] == 'local_web_batch_scrape')
+        self.assertFalse(schema['additionalProperties'])
+        self.assertEqual(schema['required'], ['urls'])
+        self.assertEqual(schema['properties']['maxAge'], module.BATCH_OPTIONS['maxAge'])
+        self.assertEqual(schema['properties']['maxAge']['default'], 0)
+        self.assertEqual(schema['properties']['timeout']['maximum'], 20000)
+        self.assertEqual(schema['properties']['storeInCache']['type'], 'boolean')
+        self.assertEqual(schema['properties']['onlyMainContent']['default'], True)
+
+    def test_expected_content_beyond_batch_output_cap_is_explicitly_incomplete(self):
+        marker = 'required financial row'
+        markdown = 'A' * 100001 + marker
+        self.answer = {'success': True, 'data': {'markdown': markdown, 'metadata': {'statusCode': 200}}}
+        result = self.tools.call('local_web_batch_scrape', {'urls': ['https://example.com/'], 'expectedContent': [marker]})
+        page = result['documents'][0]
+        self.assertEqual((result['completed'], result['failed'], result['incomplete']), (0, 0, 1))
+        self.assertEqual(page['status'], 'incomplete')
+        self.assertTrue(page['truncated'])
+        self.assertEqual(page['characters'], len(markdown))
+        self.assertEqual(page['returned_characters'], 100000)
+        self.assertEqual(len(page['markdown']), 100000)
+        self.assertNotIn(marker, page['markdown'])
+        self.assertIn('expected_content_not_returned_due_to_truncation', page['content_check']['reasons'])
+        self.assertEqual(page['content_check']['missingReturnedExpectedContent'], [marker])
+
+    def test_expected_content_within_batch_output_cap_can_pass_without_hiding_full_checks(self):
+        marker = 'required financial row'
+        within = 'A' * (100000 - len(marker)) + marker + 'B' * 100
+        self.answer = {'success': True, 'data': {'markdown': within, 'metadata': {'statusCode': 200}}}
+        result = self.tools.call('local_web_batch_scrape', {'urls': ['https://example.com/'], 'expectedContent': [marker]})
+        page = result['documents'][0]
+        self.assertEqual((result['completed'], result['failed'], result['incomplete']), (1, 0, 0))
+        self.assertIn(marker, page['markdown'])
+        self.assertEqual(page['content_check']['status'], 'checked')
+        self.assertTrue(page['truncated'])
+        self.assertEqual(page['characters'], len(within))
+        self.assertEqual(page['returned_characters'], 100000)
+        # A loading-only table outside the returned cap must still fail the full-source check.
+        self.answer['data']['markdown'] = within + '\n\n| A | B |\n| --- | --- |\n| Loading… | |\n'
+        incomplete = self.tools.call('local_web_batch_scrape', {'urls': ['https://example.com/'], 'expectedContent': [marker]})
+        self.assertEqual(incomplete['incomplete'], 1)
+        self.assertIn('loading_table_without_rows', incomplete['documents'][0]['content_check']['reasons'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -117,3 +117,7 @@ Two browser policy fixes were required: `Referrer-Policy: same-origin` retains t
 ## Correctness repair — 16 November 2026
 
 The [current repair report](docs/REPAIR_2026-11-16.md) supersedes earlier extraction confidence, sequential-batch, map-outage and untested-account-call statements. It records financial row/column grounding, actual PDF limits through MCP, source-faithful code, content readiness, mapping fallback, authenticated tool calls, measured connector serialization and the bounded-batch mitigation. Final core regression passed 11/11 and production restoration 3/3. The existing private ChatGPT plugin is 1.0.2; the Mac plugin is 0.3.1. Remaining anti-bot targets, generic-model accuracy and hosted-only features are explicit.
+
+## Unit-conversion follow-up — 16 November 2026
+
+The [follow-up report](docs/FOLLOWUP_2026-11-16.md) records the reproduced crore/rupee bug and exact arithmetic repair, explicit batch cache controls, returned-text expectation checks, improved underfilled mapping and current difficult-target findings. Native build and 161 API tests passed; live correctness 12/12 and production restoration 3/3 passed. Same-identity ChatGPT plugin 1.0.3 and desktop 0.3.2 are installed. The matched authenticated fresh-request comparison averaged 23.954s for four sequential calls versus 3.465s for one batch, with no truncation. No separate-call concurrency fix is claimed.

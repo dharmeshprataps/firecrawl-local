@@ -69,6 +69,18 @@ class ProxyProtocolTests(unittest.TestCase):
         self.assertNotIn('expectedContent',forwarded[0]['params']['arguments'])
         self.assertEqual(forwarded[0]['params']['arguments']['formats'],['markdown'])
 
+    def test_batch_cache_controls_reach_the_companion_without_truthy_defaults(self):
+        seen=[]
+        args={'urls':['https://example.org/'],'maxAge':0,'storeInCache':False,
+              'timeout':15000,'onlyMainContent':False,'expectedContent':['intended content']}
+        def call(name,received):
+            seen.append((name,received))
+            return {'completed':1,'failed':0,'incomplete':0}
+        answers,forwarded=self.exercise([self.request(19,'local_web_batch_scrape',args)],call=call)
+        self.assertEqual(forwarded,[])
+        self.assertEqual(seen,[('local_web_batch_scrape',args)])
+        self.assertFalse(answers[0]['result'].get('isError',False))
+
 
     def test_pdf_limit_enables_parser_before_official_sidecar_conversion(self):
         args={'url':'https://example.org/document.pdf','formats':['markdown'],'pdfOptions':{'maxPages':2}}

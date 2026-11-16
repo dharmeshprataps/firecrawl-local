@@ -302,8 +302,23 @@ export async function getMapResults({
         return !prefix || path === prefix || path.startsWith(prefix + "/");
       } catch { return false; }
     };
-    const usableCount = mapResults.filter(item => inRequestedScope(item.url)).length;
-    if (config.SEARXNG_ENDPOINT && (providerError || usableCount === 0) && usableCount < limit) {
+    // Count the same canonical URLs that survive the final scope/dedup pass.
+    // Search duplicates, query variants and out-of-scope links cannot fill the
+    // requested inventory and must not prevent this single seed-page read.
+    const usableUrls = new Set<string>();
+    for (const item of mapResults) {
+      try {
+        const canonical = checkAndUpdateURLForMap(
+          item.url,
+          crawlerOptions.ignoreQueryParameters ?? true,
+        ).url.trim();
+        if (inRequestedScope(canonical)) usableUrls.add(canonical);
+      } catch { /* Invalid discovery URLs do not count toward the limit. */ }
+    }
+    const usableCount = usableUrls.size;
+    // Unfiltered local inventories may supplement an underfilled successful
+    // search. Explicit filtered searches retain their existing fallback policy.
+    if (config.SEARXNG_ENDPOINT && (providerError || usableCount === 0 || !search) && usableCount < limit) {
       try {
         // Respect the crawler's robots/exclusion policy for this read and its links.
         const seedPermission = await crawler.filterURL(url, url);
@@ -381,7 +396,7 @@ export async function getMapResults({
     job_id: id,
     time_taken: totalTimeMs,
     ...(providerError ? { partial: true, warning: "Search provider unavailable; returning verified sitemap/page links only.", discoveryError: { code: providerError.code, status: providerError.status } } :
-      htmlFallback ? { partial: true, warning: "Search/sitemap discovery was empty; returning bounded links found on the requested page." } : {}),
+      htmlFallback ? { partial: true, warning: "Search/sitemap discovery was incomplete; returning available results with bounded links found on the requested page." } : {}),
   };
 }
 

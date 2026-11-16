@@ -1,0 +1,70 @@
+{
+  "kind": "authenticated-fresh-batch-control-preflight",
+  "startedAt": "2026-11-16T08:02:40.579Z",
+  "requestedOptions": {
+    "maxAge": 0,
+    "storeInCache": false,
+    "timeout": 15000,
+    "onlyMainContent": true
+  },
+  "urls": [
+    "https://docs.python.org/3/library/asyncio.html",
+    "https://docs.python.org/3/library/functools.html",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+    "https://react.dev/learn"
+  ],
+  "generatedToolMetadataExposesControls": false,
+  "echoedOptions": {
+    "onlyMainContent": true,
+    "maxAge": 0,
+    "timeout": 15000,
+    "storeInCache": false
+  },
+  "optionsMatch": true,
+  "isError": false,
+  "status": "completed",
+  "completed": 4,
+  "failed": 0,
+  "incomplete": 0,
+  "responses": [
+    {
+      "url": "https://docs.python.org/3/library/asyncio.html",
+      "httpStatus": 200,
+      "sourceCharacters": 9034,
+      "returnedCharacters": 9034,
+      "truncated": false,
+      "contentStatus": "checked",
+      "topicMarkerPresent": true
+    },
+    {
+      "url": "https://docs.python.org/3/library/functools.html",
+      "httpStatus": 200,
+      "sourceCharacters": 41582,
+      "returnedCharacters": 41582,
+      "truncated": false,
+      "contentStatus": "checked",
+      "topicMarkerPresent": true
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "httpStatus": 200,
+      "sourceCharacters": 59992,
+      "returnedCharacters": 59992,
+      "truncated": false,
+      "contentStatus": "checked",
+      "topicMarkerPresent": true
+    },
+    {
+      "url": "https://react.dev/learn",
+      "httpStatus": 200,
+      "sourceCharacters": 19751,
+      "returnedCharacters": 19751,
+      "truncated": false,
+      "contentStatus": "checked",
+      "topicMarkerPresent": true
+    }
+  ],
+  "success": true,
+  "elapsedMs": 5672,
+  "finishedAt": "2026-11-16T08:02:46.251Z"
+}
