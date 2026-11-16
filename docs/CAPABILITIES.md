@@ -1,5 +1,6 @@
 # Local Firecrawl capabilities
 
+Later concurrency isolation: [direct HTTPS versus connected-app diagnostic](CONCURRENCY_BOUNDARY_2026-11-16.md) verifies concurrent public arrivals and isolates the remaining serialization to the connected-app dispatch path.
 Current report-driven correctness and execution results are in the [exact request replay](EXACT_REPLAY_2026-11-16.md), following the [initial repair](REPAIR_2026-11-16.md) and [unit/batch follow-up](FOLLOWUP_2026-11-16.md). The exact replay supersedes earlier broad financial-prompt and upstream-only latency claims. Historical counts below describe their original runs.
 
 The Mac setup now supports useful local research across scraping, crawling, web search, structured extraction, summaries, browser actions, screenshots, PDF text, attributes, small batch reads, and manual change checks. It remains a partial replacement for the hosted integration: public search coverage, difficult targets, hosted agents, commercial datasets, and premium scraping infrastructure have different limits.

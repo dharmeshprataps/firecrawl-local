@@ -1,0 +1,173 @@
+{
+  "kind": "fresh-connected-boundary-wave",
+  "startedAt": "2026-11-16T10:18:31.587Z",
+  "finishedAt": "2026-11-16T10:18:59.114Z",
+  "elapsedMs": 27527,
+  "concurrencyLaunched": 4,
+  "calls": [
+    {
+      "requestId": "Q061",
+      "arguments": {
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000,
+        "url": "https://docs.python.org/3/tutorial/appetite.html"
+      },
+      "argumentsSha256Canonical": "0236166f8528df8fcc5f0eee72d884114cb2d0bfd57fce7eb9c394828debe579",
+      "startedAt": "2026-11-16T10:18:31.587Z",
+      "elapsedMs": 14435,
+      "passed": true,
+      "targetHttpStatus": 200,
+      "markdownCharacters": 7635,
+      "anchors": [
+        {
+          "anchor": "Whetting Your Appetite",
+          "present": true
+        },
+        {
+          "anchor": "Python",
+          "present": true
+        }
+      ]
+    },
+    {
+      "requestId": "Q062",
+      "arguments": {
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000,
+        "url": "https://react.dev/learn"
+      },
+      "argumentsSha256Canonical": "3848fe185735c109442f29156f3d5597a2fdb8a828ecbaa71813868e8165fa55",
+      "startedAt": "2026-11-16T10:18:31.587Z",
+      "elapsedMs": 8712,
+      "passed": true,
+      "targetHttpStatus": 200,
+      "markdownCharacters": 19751,
+      "anchors": [
+        {
+          "anchor": "Quick Start",
+          "present": true
+        },
+        {
+          "anchor": "components",
+          "present": true
+        }
+      ]
+    },
+    {
+      "requestId": "Q063",
+      "arguments": {
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000,
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+      },
+      "argumentsSha256Canonical": "bdfc89d3398758eaabeec8f5db7b3d67d230c2880ef1d2579abfecd491e3f6f5",
+      "startedAt": "2026-11-16T10:18:31.587Z",
+      "elapsedMs": 27527,
+      "passed": true,
+      "targetHttpStatus": 200,
+      "markdownCharacters": 40152,
+      "anchors": [
+        {
+          "anchor": "Promise",
+          "present": true
+        },
+        {
+          "anchor": "fulfilled",
+          "present": true
+        }
+      ]
+    },
+    {
+      "requestId": "Q064",
+      "arguments": {
+        "formats": [
+          "markdown"
+        ],
+        "onlyMainContent": true,
+        "maxAge": 0,
+        "timeout": 45000,
+        "url": "https://docs.firecrawl.dev/contributing/self-host"
+      },
+      "argumentsSha256Canonical": "8815d5b6fbb506a73c6e968595bdda434471175c6cfe14a3ce7b502228205a22",
+      "startedAt": "2026-11-16T10:18:31.587Z",
+      "elapsedMs": 20508,
+      "passed": true,
+      "targetHttpStatus": 200,
+      "markdownCharacters": 15488,
+      "anchors": [
+        {
+          "anchor": "Self",
+          "present": true
+        },
+        {
+          "anchor": "Docker",
+          "present": true
+        }
+      ]
+    }
+  ],
+  "gateway": {
+    "correlated_records": 4,
+    "max_ingress_intervals_in_flight": 1,
+    "max_active_calls": 1,
+    "max_queue_ms": 0,
+    "records": [
+      {
+        "receivedAt": "2026-11-16T10:18:39.156Z",
+        "tool": "firecrawl_scrape",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 856,
+        "totalMs": 858,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 854
+      },
+      {
+        "receivedAt": "2026-11-16T10:18:45.051Z",
+        "tool": "firecrawl_scrape",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 699,
+        "totalMs": 701,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 697
+      },
+      {
+        "receivedAt": "2026-11-16T10:18:50.308Z",
+        "tool": "firecrawl_scrape",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 1489,
+        "totalMs": 1491,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 1485
+      },
+      {
+        "receivedAt": "2026-11-16T10:18:57.557Z",
+        "tool": "firecrawl_scrape",
+        "isError": false,
+        "queueMs": 0,
+        "bridgeMs": 1068,
+        "totalMs": 1070,
+        "activeCalls": 1,
+        "proxyQueueMs": 0,
+        "proxyServiceMs": 1064
+      }
+    ]
+  }
+}
