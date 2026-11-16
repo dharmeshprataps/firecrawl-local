@@ -27,6 +27,13 @@ EXPECTED = {'latestQuarter': 'Sep 2026', 'latestSales': 21794, 'latestNetProfit'
 SCHEMA = {'type': 'object', 'properties': {key: {'type': 'string' if 'Quarter' in key else 'number'} for key in EXPECTED},
           'required': list(EXPECTED), 'additionalProperties': False}
 PROMPT = 'Extract sales and net profit from the latest two consolidated quarters. Preserve source units.'
+MONEY_FIELDS = frozenset(key for key in EXPECTED if 'Quarter' not in key)
+RUPEES = {key: value * 10000000 if key in MONEY_FIELDS else value for key, value in EXPECTED.items()}
+CONVERT_PROMPT = 'Extract sales and net profit from the latest two consolidated quarters. Convert crore into rupees. Preserve period labels.'
+MIXED_FIELDS = frozenset({'latestSales', 'previousSales'})
+MIXED = {key: value * 10000000 if key in MIXED_FIELDS else value for key, value in EXPECTED.items()}
+MIXED_PROMPT = 'Extract sales and net profit from the latest two consolidated quarters in the units specified by each field. Preserve period labels.'
+AMBIGUOUS_PROMPT = 'Extract sales and net profit from the latest two consolidated quarters. Convert each amount into crore or rupees.'
 PYTHON_CODE = 'values = [\n    n < 3 and n >= 0,\n]\nprint(values[0])\n'
 JSX_CODE = 'export function App() {\n  return <button onClick={() => setN(n + 1)}>Next & more</button>;\n}'
 
@@ -82,11 +89,13 @@ def document(response):
     return data
 
 
-def validate_grounding(doc):
-    require(doc.get('json') == EXPECTED, 'quarterly_six_facts_mismatch')
+def validate_grounding(doc, output=None, converted_fields=None):
+    output = EXPECTED if output is None else output
+    expected_status = 'row-column-and-unit-verified' if converted_fields else 'row-column-verified'
+    require(doc.get('json') == output, 'quarterly_six_facts_mismatch')
     grounding = doc.get('metadata', {}).get('extractionGrounding', {})
     require(grounding.get('method') == 'deterministic-quarterly-table' and
-            grounding.get('status') == 'row-column-verified' and
+            grounding.get('status') == expected_status and
             grounding.get('periods') == ['Sep 2026', 'Jun 2026'] and
             grounding.get('inputTruncated') is False, 'missing_grounding_contract')
     fields = grounding.get('fields', [])
@@ -95,7 +104,7 @@ def validate_grounding(doc):
     for field in fields:
         key = field['path']
         period = 'Sep 2026' if key.startswith('latest') else 'Jun 2026'
-        require(field.get('period') == period and field.get('value') == EXPECTED[key] and
+        require(field.get('period') == period and field.get('value') == output[key] and
                 type(field.get('column')) is int and field['column'] == (13 if key.startswith('latest') else 12), 'cell_evidence_mismatch')
         raw = field.get('raw')
         require(isinstance(raw, str) and
@@ -104,7 +113,30 @@ def validate_grounding(doc):
         row = field.get('row', '')
         require(isinstance(row, str) and ((row == 'header') if 'Quarter' in key else
                 bool(re.search(r'net\s*profit' if 'NetProfit' in key else r'\bsales\b', row, re.I))), 'cell_row_mismatch')
-    return {'exact_facts': EXPECTED, 'grounding_fields': 6, 'grounding_status': 'row-column-verified'}
+        if converted_fields is not None and key in MONEY_FIELDS:
+            require(type(field.get('sourceValue')) is int and field['sourceValue'] == EXPECTED[key],
+                    'quarterly_money_source_value_mismatch')
+            converted = key in converted_fields
+            require(field.get('sourceUnit') == 'INR_crore' and
+                    field.get('outputUnit') == ('INR_rupee' if converted else 'INR_crore'),
+                    'quarterly_currency_unit_mismatch')
+            if converted:
+                proof = field.get('conversion', {})
+                require(isinstance(proof, dict) and proof.get('operation') == 'multiply' and
+                        type(proof.get('factor')) is int and proof['factor'] == 10000000 and
+                        proof.get('exact') is True, 'quarterly_arithmetic_proof_missing')
+                require(type(field.get('value')) is int and field['value'] == field['sourceValue'] * proof['factor'],
+                        'quarterly_arithmetic_value_mismatch')
+            else:
+                require('conversion' not in field, 'quarterly_unexpected_conversion')
+        elif converted_fields is not None:
+            require('conversion' not in field and field.get('value') == EXPECTED[key], 'quarter_label_transformed')
+    return {'exact_facts': output, 'grounding_fields': 6, 'grounding_status': expected_status,
+            **({'converted_fields': sorted(converted_fields), 'source_unit': 'INR_crore',
+                'converted_output_unit': 'INR_rupee', 'exact_multiplier': 10000000,
+                'money_cell_proofs': [{key: field[key] for key in
+                    ('path', 'period', 'row', 'column', 'raw', 'sourceValue', 'sourceUnit', 'outputUnit', 'value', 'conversion')
+                    if key in field} for field in fields if field['path'] in MONEY_FIELDS]} if converted_fields else {})}
 
 
 def quarterly():
@@ -112,15 +144,43 @@ def quarterly():
         [{'type': 'json', 'schema': SCHEMA, 'prompt': PROMPT}])))
 
 
+def quarterly_rupees():
+    return validate_grounding(document(scrape('/quarterly-results.html',
+        ['markdown', {'type': 'json', 'schema': SCHEMA, 'prompt': CONVERT_PROMPT}])), RUPEES, MONEY_FIELDS)
+
+
+def mixed_schema():
+    schema = json.loads(json.dumps(SCHEMA))
+    for key in MONEY_FIELDS:
+        schema['properties'][key]['description'] = ('Latest' if key.startswith('latest') else 'Previous') + \
+            ' quarter ' + ('sales' if 'Sales' in key else 'net profit') + \
+            (' in rupees' if key in MIXED_FIELDS else ' in crores')
+    return schema
+
+
+def quarterly_mixed_units():
+    return validate_grounding(document(scrape('/quarterly-results.html',
+        ['markdown', {'type': 'json', 'schema': mixed_schema(), 'prompt': MIXED_PROMPT}])), MIXED, MIXED_FIELDS)
+
+
+def quarterly_ambiguous_units():
+    status, body = scrape('/quarterly-results.html', [{'type': 'json', 'schema': SCHEMA, 'prompt': AMBIGUOUS_PROMPT}])
+    return validate_rejection(status, body, 'ambiguous_transformation')
+
+
+def validate_rejection(status, body, prefix):
+    require(status >= 400 and body.get('success') is False and
+            body.get('code') == 'LOCAL_EXTRACTION_GROUNDING_FAILED', prefix + '_not_typed_rejection')
+    require(not body.get('data', {}).get('json') if isinstance(body.get('data'), dict) else True,
+            prefix + '_fabricated_json')
+    return {'http_status': status, 'code': 'LOCAL_EXTRACTION_GROUNDING_FAILED', 'fabricated_json': False}
+
+
 def quarterly_unsupported():
     schema = json.loads(json.dumps(SCHEMA))
     schema['properties']['latestSales']['description'] = 'Latest sales in USD millions'
     status, body = scrape('/quarterly-results.html', [{'type': 'json', 'schema': schema, 'prompt': PROMPT}])
-    require(status >= 400 and body.get('success') is False and
-            body.get('code') == 'LOCAL_EXTRACTION_GROUNDING_FAILED', 'unsupported_conversion_not_typed_rejection')
-    require(not body.get('data', {}).get('json') if isinstance(body.get('data'), dict) else True,
-            'unsupported_conversion_fabricated_json')
-    return {'http_status': status, 'code': 'LOCAL_EXTRACTION_GROUNDING_FAILED', 'fabricated_json': False}
+    return validate_rejection(status, body, 'unsupported_conversion')
 
 
 def pdf_marker(page):
@@ -229,6 +289,9 @@ def main():
     guard()
     checks = [('quarterly-six-grounded-facts', quarterly),
               ('quarterly-unsupported-conversion-rejected', quarterly_unsupported),
+              ('quarterly-four-money-fields-in-rupees', quarterly_rupees),
+              ('quarterly-mixed-field-scales', quarterly_mixed_units),
+              ('quarterly-ambiguous-transformation-rejected', quarterly_ambiguous_units),
               ('pdf-fallback-full-nine', lambda: pdf(9)),
               ('pdf-fallback-two-after-full', lambda: pdf(2, cap=2)),
               ('pdf-fallback-cap-above-total', lambda: pdf(9, cap=20)),

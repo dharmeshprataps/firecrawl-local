@@ -56,7 +56,7 @@
     },
     "json_extraction": {
       "status": "verified-with-limitations",
-      "summary": "Recognized latest/previous quarterly sales and net-profit tables/schemas use deterministic header/row selection with source-cell provenance. Generic local LLM numerical-presence checks do not establish semantic accuracy; unsupported required financial fields fail closed. Inspect metadata.extractionGrounding."
+      "summary": "Supported latest/previous quarterly sales and net-profit schemas use source-row/column evidence. Explicit INR crore-to-rupee scaling is exact and separately records sourceValue, sourceUnit, outputUnit and conversion proof. Ambiguous scales, FX, derived calculations and unsupported required fields fail explicitly. Generic model JSON remains semantically unverified."
     },
     "browser_actions": {
       "status": "verified",
@@ -84,7 +84,22 @@
     },
     "batch_scrape": {
       "status": "verified",
-      "summary": "At most five public page reads with two concurrent local requests, target HTTP status and explicit incomplete-content checks."
+      "summary": "At most five public page reads with two concurrent local requests, target HTTP status and explicit incomplete-content checks. Optional bounded maxAge, storeInCache, timeout and onlyMainContent apply uniformly to every URL; explicit maxAge:0 requests fresh content.",
+      "defaults": {
+        "maxAge": 0,
+        "storeInCache": true,
+        "timeout": 15000,
+        "onlyMainContent": true
+      },
+      "limits": {
+        "urls": 5,
+        "concurrency": 2,
+        "maxAgeMs": 604800000,
+        "perPageTimeoutMs": [
+          1000,
+          20000
+        ]
+      }
     },
     "pdf_text": {
       "status": "verified",

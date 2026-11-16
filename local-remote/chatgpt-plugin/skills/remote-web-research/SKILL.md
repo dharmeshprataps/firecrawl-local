@@ -16,3 +16,10 @@ For two to five known URLs, prefer local_web_batch_scrape and inspect every docu
 Check metadata.localContentCheck and preserve incomplete/loading warnings. Use expectedContent when known required text must be present; wait for populated dynamic content before relying on a table. A successful HTTP response does not establish that rendering finished.
 
 For financial JSON, request Markdown alongside JSON and check metadata.extractionGrounding. Supported latest/previous quarterly sales and net-profit fields use source row/column evidence; unsupported periods, reporting basis and unit conversions fail explicitly. Generic model JSON remains semantically unverified even when schema-valid or its numbers occur somewhere in the source. Validate figures against their actual source cells. For limited PDFs, check processed numPages separately from totalPages. Preserve partial-map warnings and typed provider errors.
+
+
+When a fresh fetch is requested, pass maxAge:0 explicitly; storeInCache:false prevents saving this run. Batch supports these controls plus bounded timeout and onlyMainContent. Use matching values when comparing batch with separate scrapes and report any truncation.
+
+For requested INR crore-to-rupee output, require sourceUnit:INR_crore, outputUnit:INR_rupee and an exact multiply-by-10000000 conversion in metadata.extractionGrounding.fields. row-column-verified describes source selection; row-column-and-unit-verified describes the supported unit transformation. Do not treat either status as proof of arbitrary calculations. Other scales, currency exchange and unsupported arithmetic require explicit errors or separate validated calculations.
+
+For Apple Mac mini pricing, the verified native-browser readiness selector is [data-pricing-product="mac-mini"][data-pricing-loaded]. An ordinary wait action retrieves prices that are empty in initial HTML. Report actual 403, anti-bot or browser protocol failures on other sites; do not evade access controls or switch providers silently.

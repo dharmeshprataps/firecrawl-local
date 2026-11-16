@@ -1,6 +1,6 @@
 # Using Local Web Crawler on this Mac
 
-**Local Web Crawler 0.3.1** (`local-web-crawler@dharmesh-local`) is installed and enabled in the personal marketplace. The installed cached launcher passed catalog and functional checks. The previous direct `firecrawl-local` MCP entry is disabled to avoid duplicate tools. An actual prompt using the plugin in a fresh desktop conversation remains to be checked.
+**Local Web Crawler 0.3.2** (`local-web-crawler@dharmesh-local`) is installed and enabled in the personal marketplace. The installed cached launcher passed catalog and functional checks. The previous direct `firecrawl-local` MCP entry is disabled to avoid duplicate tools. An actual prompt using the plugin in a fresh desktop conversation remains to be checked.
 
 ## Start and use it
 
@@ -48,7 +48,7 @@ python3 local-plugin/verify_mcp.py --list
 python3 local-plugin/verify_mcp.py
 ```
 
-The source package is [local-plugin](../local-plugin/), with marketplace registration in [.agents/plugins/marketplace.json](../.agents/plugins/marketplace.json). The active cache is `~/.codex/plugins/cache/dharmesh-local/local-web-crawler/0.3.1/`. Cached launchers use the stable reviewed checkout/runtime paths; copying the package to another Mac requires reviewing those paths and preparing its runtime.
+The source package is [local-plugin](../local-plugin/), with marketplace registration in [.agents/plugins/marketplace.json](../.agents/plugins/marketplace.json). The active cache is `~/.codex/plugins/cache/dharmesh-local/local-web-crawler/0.3.2/`. Cached launchers use the stable reviewed checkout/runtime paths; copying the package to another Mac requires reviewing those paths and preparing its runtime.
 
 The adapter uses official MCP 3.36.1 for scrape/crawl/status. Search is translated directly to the fixed local API because that MCP version sends fields unsupported by API 2.11.162. Map also uses the fixed local API to preserve typed provider failures and partial discovery. PDF options enable the explicit PDF parser before official SDK conversion, so page limits are retained. Local attributes, two-request batches, monitors, and status/capability checks are companion tools. No Cloud fallback is used.
 
@@ -65,3 +65,5 @@ If scraping works but search fails, check SearXNG/upstream engine availability. 
 See [CAPABILITIES.md](CAPABILITIES.md) for actual tests and limits. Premium proxies, hosted agents/browser sessions, proprietary indexes, and commercial enrichment are unavailable. Ordinary ChatGPT web/mobile sessions use the separate [Dharmesh Firecrawl OAuth connection](REMOTE_ACCESS.md), whose account linking was verified on 15 November 2026. The desktop package still uses loopback; the public gateway exposes only authenticated MCP. Authenticated tool calls through the connected ChatGPT account were verified on 16 November 2026. See the [correctness repair report](REPAIR_2026-11-16.md) for exact financial-cell checks, PDF limits, content readiness, mapping and execution measurements.
 
 For required page content, pass `expectedContent` to scrape or batch. Inspect `localContentCheck`, batch failure/incomplete counts, and partial-map warnings. For numerical JSON, request Markdown as well and check `metadata.extractionGrounding`; schema validity alone is insufficient. See [retrieval checks and execution bounds](../local-plugin/RELIABILITY.md).
+
+Fresh batch controls, exact INR unit conversion, readiness recipes and remaining blocked targets are documented in the [follow-up repair](FOLLOWUP_2026-11-16.md).

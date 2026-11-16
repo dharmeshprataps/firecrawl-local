@@ -1,0 +1,207 @@
+{
+  "date": "2026-11-16",
+  "tool": "Dharmesh Firecrawl (same Mac local API)",
+  "apiReady": true,
+  "cloudFallback": false,
+  "operations": 10,
+  "reportFilesFound": false,
+  "reportSearchRoots": [
+    "/Users/dharmesh/Documents/Codex/2026-11-13-let-s-do-a-major-research",
+    "/Users/dharmesh/Downloads"
+  ],
+  "targetUrls": {
+    "nse": "https://www.nseindia.com/market-data/live-equity-market",
+    "nseCanonical": "https://www.nseindia.in/market-data/live-equity-market",
+    "bse": "https://www.bseindia.com/markets/equity/EQReports/MarketWatch.html",
+    "pib": "https://pib.gov.in/",
+    "apple": "https://www.apple.com/in/mac-mini/"
+  },
+  "observations": [
+    {
+      "name": "nse-original-browser",
+      "targetUrl": null,
+      "finalUrl": null,
+      "targetHttpStatus": null,
+      "markdownCharacters": 0,
+      "errorCode": "SCRAPE_ALL_ENGINES_FAILED",
+      "contentCheck": null,
+      "headlinePricePresent": false,
+      "installmentPresent": false
+    },
+    {
+      "name": "apple-browser",
+      "targetUrl": "https://www.apple.com/in/mac-mini/",
+      "finalUrl": "https://www.apple.com/in/mac-mini/",
+      "targetHttpStatus": 200,
+      "markdownCharacters": 76680,
+      "errorCode": null,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "headlinePricePresent": true,
+      "installmentPresent": true
+    },
+    {
+      "name": "bse-default",
+      "targetUrl": null,
+      "finalUrl": null,
+      "targetHttpStatus": null,
+      "markdownCharacters": 0,
+      "errorCode": "SCRAPE_ALL_ENGINES_FAILED",
+      "contentCheck": null,
+      "headlinePricePresent": false,
+      "installmentPresent": false
+    },
+    {
+      "name": "pib-default",
+      "targetUrl": null,
+      "finalUrl": null,
+      "targetHttpStatus": null,
+      "markdownCharacters": 0,
+      "errorCode": "SCRAPE_RETRY_LIMIT",
+      "contentCheck": null,
+      "headlinePricePresent": false,
+      "installmentPresent": false
+    },
+    {
+      "name": "apple-default",
+      "targetUrl": "https://www.apple.com/in/mac-mini/",
+      "finalUrl": "https://www.apple.com/in/mac-mini/",
+      "targetHttpStatus": 200,
+      "markdownCharacters": 37840,
+      "errorCode": null,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "headlinePricePresent": false,
+      "installmentPresent": false
+    },
+    {
+      "name": "nse-default",
+      "targetUrl": "https://www.nseindia.com/market-data/live-equity-market",
+      "finalUrl": "https://www.nseindia.in/market-data/live-equity-market",
+      "targetHttpStatus": 200,
+      "markdownCharacters": 39208,
+      "errorCode": null,
+      "contentCheck": {
+        "status": "incomplete",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [
+          "loading_table_without_rows"
+        ],
+        "accuracyVerified": false
+      },
+      "headlinePricePresent": false,
+      "installmentPresent": false
+    },
+    {
+      "name": "apple-wait-main",
+      "targetUrl": "https://www.apple.com/in/mac-mini/",
+      "finalUrl": "https://www.apple.com/in/mac-mini/",
+      "targetHttpStatus": 200,
+      "markdownCharacters": 36848,
+      "errorCode": null,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "headlinePricePresent": true,
+      "installmentPresent": true
+    },
+    {
+      "name": "nse-canonical-browser",
+      "targetUrl": null,
+      "finalUrl": null,
+      "targetHttpStatus": null,
+      "markdownCharacters": 0,
+      "errorCode": "SCRAPE_ALL_ENGINES_FAILED",
+      "contentCheck": null,
+      "headlinePricePresent": false,
+      "installmentPresent": false
+    },
+    {
+      "name": "bse-browser",
+      "targetUrl": null,
+      "finalUrl": null,
+      "targetHttpStatus": null,
+      "markdownCharacters": 0,
+      "errorCode": "SCRAPE_ACTIONS_NOT_SUPPORTED",
+      "contentCheck": null,
+      "headlinePricePresent": false,
+      "installmentPresent": false
+    },
+    {
+      "name": "apple-selector",
+      "targetUrl": "https://www.apple.com/in/mac-mini/",
+      "finalUrl": "https://www.apple.com/in/mac-mini/",
+      "targetHttpStatus": 200,
+      "markdownCharacters": 37960,
+      "errorCode": null,
+      "contentCheck": {
+        "status": "checked",
+        "basis": "heuristic",
+        "httpStatus": 200,
+        "reasons": [],
+        "accuracyVerified": false
+      },
+      "headlinePricePresent": true,
+      "installmentPresent": true
+    }
+  ],
+  "findings": {
+    "apple": {
+      "classification": "missing JavaScript readiness in default request",
+      "defaultPriceEmptyInRawHtml": true,
+      "pricePreservedWithOnlyMainContentTrue": true,
+      "testedSelector": "[data-pricing-product=\"mac-mini\"][data-pricing-loaded]",
+      "testedAction": {
+        "type": "wait",
+        "selector": "[data-pricing-product=\"mac-mini\"][data-pricing-loaded]"
+      },
+      "pricesObserved": {
+        "fromINR": 99900,
+        "monthlyINR": 15817,
+        "months": 6
+      },
+      "note": "Captured page values only; not an independently verified current shopping quote."
+    },
+    "nse": {
+      "classification": "static loading shell; browser navigation transport failure",
+      "defaultContentStatus": "incomplete",
+      "browserError": "net::ERR_HTTP2_PROTOCOL_ERROR",
+      "note": "Both original and legitimate canonical redirect URLs were attempted with ordinary native browser waits. This does not prove a particular anti-bot mechanism."
+    },
+    "bse": {
+      "classification": "target refuses ordinary native browser access",
+      "browserTargetHttpStatus": 403,
+      "misleadingFollowupErrors": [
+        "SCRAPE_ALL_ENGINES_FAILED (pdf,document)",
+        "SCRAPE_ACTIONS_NOT_SUPPORTED"
+      ],
+      "note": "No bypass attempted. Waterfall drops HTML engines after stealthProxy feature discovery; document engine names do not mean this HTML page is a PDF."
+    },
+    "pib": {
+      "classification": "explicit anti-bot detection",
+      "error": "SCRAPE_RETRY_LIMIT (document_antibot)",
+      "note": "Stopped after bounded failed call."
+    }
+  },
+  "changes": {
+    "sourceEdits": false,
+    "servicesChanged": false,
+    "newProviders": false,
+    "bypassAttempted": false
+  }
+}

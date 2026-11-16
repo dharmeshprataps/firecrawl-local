@@ -1,0 +1,40 @@
+{
+  "kind": "fresh-installed-stdio-comparison-summary",
+  "launcher": "/Users/dharmesh/.codex/plugins/cache/dharmesh-local/local-web-crawler/0.3.2/bin/firecrawl-mcp",
+  "options": {
+    "maxAge": 0,
+    "storeInCache": false,
+    "timeout": 15000,
+    "onlyMainContent": true
+  },
+  "success": true,
+  "logicalPageReads": 16,
+  "passed": 16,
+  "truncated": 0,
+  "cacheMetadataStates": [
+    "not_reported"
+  ],
+  "modes": {
+    "separate": {
+      "roundMs": [
+        3851,
+        3013
+      ],
+      "meanMs": 3432
+    },
+    "batch": {
+      "roundMs": [
+        2150,
+        2953
+      ],
+      "meanMs": 2551.5
+    }
+  },
+  "notes": [
+    "Installed0.3.2 launcher,2counterbalanced rounds; same maxAge0/storeInCachefalse/timeout15000/onlyMainContenttrue options.",
+    "All16 target HTTP200/topic checks passed, all documents untruncated.",
+    "Cache state metadata was not reported, so these are matched fresh-request controls, not independently observed cache misses.",
+    "Same page/topic checks; React varied by40Markdown characters between retrievals. Other3pages had matching lengths. Byte identity was not measured.",
+    "New asyncio/functools/MDNArray/React corpus; no speed delta against the earlier Pathlib corpus and no hosted comparison."
+  ]
+}

@@ -55,6 +55,14 @@ ID={'type':'string','minLength':1,'maxLength':80}
 NAME={'type':'string','minLength':1,'maxLength':120}
 URLS={'type':'array','minItems':1,'maxItems':5,'items':{'type':'string','maxLength':2048}}
 EXPECTED={'type':'array','minItems':1,'maxItems':10,'items':{'type':'string','minLength':1,'maxLength':500}}
+BATCH_MAX_AGE=7*24*60*60*1000
+BATCH_MARKDOWN_LIMIT=100000
+BATCH_OPTIONS={
+ 'maxAge':{'type':'integer','minimum':0,'maximum':BATCH_MAX_AGE,'default':0,'description':'Maximum accepted Firecrawl cache age in milliseconds. Zero requests a fresh fetch; target/CDN caching is separate.'},
+ 'storeInCache':{'type':'boolean','default':True,'description':'Whether this fetch may be stored in the local Firecrawl cache. False does not itself force a fresh fetch; pair with maxAge:0 for fresh comparisons.'},
+ 'timeout':{'type':'integer','minimum':1000,'maximum':20000,'default':15000,'description':'Per-page API timeout in milliseconds. Bounded so five URLs with two workers fit within the gateway deadline.'},
+ 'onlyMainContent':{'type':'boolean','default':True,'description':'Return the main page content rather than the whole page.'},
+}
 SELECTORS={'type':'array','minItems':1,'maxItems':10,'items':{'type':'object','properties':{'selector':{'type':'string','minLength':1,'maxLength':500},'attribute':{'type':'string','minLength':1,'maxLength':80}},'required':['selector','attribute'],'additionalProperties':False}}
 PAGE={'limit':{'type':'integer','minimum':1,'maximum':50,'default':20},
       'offset':{'type':'integer','minimum':0,'maximum':100000,'default':0}}
@@ -62,7 +70,7 @@ LOCAL_TOOLS=[
  definition('local_web_capabilities','Report verified local capabilities and unavailable providers. No network request.'),
  definition('local_web_status','Check fixed local API readiness. Does not start services.'),
  definition('local_web_attributes','Extract one to ten CSS-selected attributes from one public URL through the local API. Returns attributes and metadata only.',{'url':{'type':'string','minLength':1,'maxLength':2048},'selectors':SELECTORS},['url','selectors']),
- definition('local_web_batch_scrape','Read one to five public URLs with at most two local requests in flight. Retains target HTTP status, metadata, content-readiness warnings and partial errors. Optional expectedContent must appear in every result. This is not an asynchronous batch job.',{'urls':URLS,'expectedContent':EXPECTED},['urls']),
+ definition('local_web_batch_scrape','Read one to five public URLs with at most two local requests in flight. Retains target HTTP status, metadata, content-readiness warnings and partial errors. Optional expectedContent must appear in every result. Optional maxAge, storeInCache, timeout and onlyMainContent apply to every URL; maxAge:0 requests fresh content. This is not an asynchronous batch job.',{'urls':URLS,'expectedContent':EXPECTED,**BATCH_OPTIONS},['urls']),
  definition('local_web_monitor_create','Save a manual monitor for one to five public URLs. Creates no schedule or notifications.',{'name':NAME,'urls':URLS},['name','urls'],False),
  definition('local_web_monitor_list','List saved local monitors.',PAGE),
  definition('local_web_monitor_get','Read a monitor and latest check.',{'id':ID},['id']),
@@ -108,6 +116,22 @@ def expected_content(value):
     if not isinstance(value,list) or not 1<=len(value)<=10 or any(not isinstance(v,str) or not v.strip() or len(v)>500 or any(ord(c)<32 and c not in '\n\t' for c in v) for v in value):
         raise LocalToolError('expectedContent requires one to ten nonempty strings of at most 500 characters')
     return value
+
+def batch_scrape_options(args):
+    # Forward only reviewed fields; preserve explicit zero and false values.
+    options={'onlyMainContent':args.get('onlyMainContent',True),'maxAge':args.get('maxAge',0),'timeout':args.get('timeout',15000)}
+    if type(options['maxAge']) is not int or not 0<=options['maxAge']<=BATCH_MAX_AGE:
+        raise LocalToolError('maxAge must be an integer from zero to 604800000 milliseconds',code='INVALID_ARGUMENT')
+    if type(options['timeout']) is not int or not 1000<=options['timeout']<=20000:
+        raise LocalToolError('timeout must be an integer from 1000 to 20000 milliseconds per page',code='INVALID_ARGUMENT')
+    if type(options['onlyMainContent']) is not bool:
+        raise LocalToolError('onlyMainContent must be boolean',code='INVALID_ARGUMENT')
+    # Omission retains the API's existing default rather than changing the request.
+    if 'storeInCache' in args:
+        if type(args['storeInCache']) is not bool:
+            raise LocalToolError('storeInCache must be boolean',code='INVALID_ARGUMENT')
+        options['storeInCache']=args['storeInCache']
+    return options
 
 def bounded_metadata(metadata):
     if len(json.dumps(metadata).encode())<=16384: return metadata,False
@@ -278,10 +302,12 @@ CREATE TABLE IF NOT EXISTS snapshots(monitor_id TEXT NOT NULL REFERENCES monitor
         return {'attributes':doc['attributes'],'metadata':metadata}
     def batch_scrape(self,args):
         urls=urls_value(args['urls']);expected=expected_content(args.get('expectedContent'))
+        options=batch_scrape_options(args)
+        transport_timeout=options['timeout']/1000+5
         def scrape_one(url):
             started=time.perf_counter(); page={'url':url}
             try:
-                result=self.fetch('POST','/v2/scrape',{'url':url,'formats':['markdown'],'onlyMainContent':True,'maxAge':0,'timeout':15000},timeout=20)
+                result=self.fetch('POST','/v2/scrape',{'url':url,'formats':['markdown'],**options},timeout=transport_timeout)
                 if not isinstance(result,dict) or result.get('success') is not True:
                     raise LocalToolError('Local scrape failed')
                 doc=result.get('data');markdown=doc.get('markdown') if isinstance(doc,dict) else None
@@ -290,9 +316,16 @@ CREATE TABLE IF NOT EXISTS snapshots(monitor_id TEXT NOT NULL REFERENCES monitor
                 page['metadata'],page['metadata_truncated']=bounded_metadata(metadata)
                 page['http_status']=metadata.get('statusCode') if type(metadata.get('statusCode')) is int else None
                 check=content_check(doc,expected);page['content_check']=check
+                if check['status']!='failed' and isinstance(markdown,str) and len(markdown)>BATCH_MARKDOWN_LIMIT and expected:
+                    returned=markdown[:BATCH_MARKDOWN_LIMIT].casefold();full=markdown.casefold()
+                    not_returned=[text for text in expected if text.casefold() not in returned and text.casefold() in full]
+                    if not_returned:
+                        check['status']='incomplete'
+                        check['reasons'].append('expected_content_not_returned_due_to_truncation')
+                        check['missingReturnedExpectedContent']=not_returned
                 if check['status']=='failed': raise LocalToolError('Target returned HTTP '+str(page['http_status']),code='TARGET_HTTP_ERROR',http_status=page['http_status'])
                 if not isinstance(markdown,str) or not markdown.strip(): raise LocalToolError('No useful Markdown returned')
-                page.update(status='incomplete' if check['status']=='incomplete' else 'completed',markdown=markdown[:100000],characters=len(markdown),truncated=len(markdown)>100000)
+                page.update(status='incomplete' if check['status']=='incomplete' else 'completed',markdown=markdown[:BATCH_MARKDOWN_LIMIT],characters=len(markdown),returned_characters=min(len(markdown),BATCH_MARKDOWN_LIMIT),truncated=len(markdown)>BATCH_MARKDOWN_LIMIT)
                 if check['status']=='incomplete': page['warning']='Content readiness check failed: '+', '.join(check['reasons'])
             except (LocalToolError,ValueError,TypeError,KeyError,TimeoutError,OSError) as exc:
                 page.update(status='error',error=str(exc)[:300],error_code=getattr(exc,'code','LOCAL_TOOL_ERROR'))
@@ -302,7 +335,7 @@ CREATE TABLE IF NOT EXISTS snapshots(monitor_id TEXT NOT NULL REFERENCES monitor
         with ThreadPoolExecutor(max_workers=2,thread_name_prefix='local-batch') as pool: documents=list(pool.map(scrape_one,urls))
         completed=sum(d['status']=='completed' for d in documents)
         failed=sum(d['status']=='error' for d in documents);incomplete=sum(d['status']=='incomplete' for d in documents)
-        return {'status':'completed' if completed==len(documents) else 'partial' if completed else 'failed','execution':'bounded parallel local scrapes','concurrency':2,'documents':documents,'completed':completed,'failed':failed,'incomplete':incomplete,'cloud_fallback':False}
+        return {'status':'completed' if completed==len(documents) else 'partial' if completed else 'failed','execution':'bounded parallel local scrapes','concurrency':2,'scrape_options':options,'documents':documents,'completed':completed,'failed':failed,'incomplete':incomplete,'cloud_fallback':False}
     def run(self,identifier):
         with self.locked(),contextlib.closing(self.database()) as db:
             m=self.monitor(db,identifier)

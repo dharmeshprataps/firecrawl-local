@@ -141,7 +141,7 @@ def main():
                 with pendinglock: request_info=pending.pop(json.dumps(data.get('id')),None)
                 method=request_info.get('method') if request_info else None
                 if method=='initialize' and 'result' in data:
-                    data['result']['instructions']=INSTRUCTIONS;data['result']['serverInfo']={'name':'local-web-crawler','version':'0.3.1','title':'Local Web Crawler'}
+                    data['result']['instructions']=INSTRUCTIONS;data['result']['serverInfo']={'name':'local-web-crawler','version':'0.3.2','title':'Local Web Crawler'}
                 if method=='tools/list' and 'result' in data:
                     data['result']['tools']=[publictool(t) for t in data['result'].get('tools',[]) if t.get('name') in enabled]+LOCAL_TOOLS;data['result'].pop('nextCursor',None)
                 data=screenshot_blocks(data)

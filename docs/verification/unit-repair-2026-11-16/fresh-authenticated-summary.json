@@ -1,0 +1,111 @@
+{
+  "kind": "matched-fresh-authenticated-comparison-summary",
+  "options": {
+    "maxAge": 0,
+    "storeInCache": false,
+    "timeout": 15000,
+    "onlyMainContent": true
+  },
+  "success": true,
+  "logicalPageReads": 16,
+  "passed": 16,
+  "truncated": 0,
+  "modes": {
+    "separate": {
+      "roundMs": [
+        26203,
+        21704
+      ],
+      "meanMs": 23953.5,
+      "explicitRequestControlsMatched": true,
+      "runtimeEchoVerified": null
+    },
+    "batch": {
+      "roundMs": [
+        3318,
+        3611
+      ],
+      "meanMs": 3464.5,
+      "explicitRequestControlsMatched": true,
+      "runtimeEchoVerified": true
+    }
+  },
+  "cacheMetadataStates": [
+    "not_reported"
+  ],
+  "contentLengthsByURL": {
+    "https://docs.python.org/3/library/asyncio.html": {
+      "returnedCharacters": [
+        9034,
+        9034,
+        9034,
+        9034
+      ],
+      "min": 9034,
+      "max": 9034
+    },
+    "https://docs.python.org/3/library/functools.html": {
+      "returnedCharacters": [
+        41582,
+        41582,
+        41582,
+        41582
+      ],
+      "min": 41582,
+      "max": 41582
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array": {
+      "returnedCharacters": [
+        59992,
+        59992,
+        59992,
+        59992
+      ],
+      "min": 59992,
+      "max": 59992
+    },
+    "https://react.dev/learn": {
+      "returnedCharacters": [
+        19751,
+        19791,
+        19791,
+        19759
+      ],
+      "min": 19751,
+      "max": 19791
+    }
+  },
+  "gateway": {
+    "records": 10,
+    "tools": {
+      "firecrawl_scrape": {
+        "requests": 8,
+        "errors": 0,
+        "medianBridgeMs": 807.5,
+        "medianProxyServiceMs": 805.5,
+        "maxQueueMs": 0
+      },
+      "local_web_batch_scrape": {
+        "requests": 2,
+        "errors": 0,
+        "medianBridgeMs": 1856.0,
+        "medianProxyServiceMs": 1850.5,
+        "maxQueueMs": 0
+      }
+    },
+    "maxActiveCalls": 1,
+    "maxQueueMs": 0
+  },
+  "notes": [
+    "Same explicit maxAge0/storeInCachefalse/timeout15000/onlyMainContenttrue for batch and separate requests; batch response must echo every option.",
+    "Two rounds; reverse mode and URL order in round2. Separate requests are sequential; batch uses at most two local reads.",
+    "New asyncio/functools/MDNArray/React corpus. No speed delta against the previous Pathlib corpus and no hosted comparison.",
+    "All compared documents must pass HTTP200/topic/readiness checks and be untruncated. Topic checks do not establish numerical accuracy or byte-identical content.",
+    "Current generated conversation metadata may remain urls-only even after refresh; exact runtime option echoes are required, with no silent default fallback.",
+    "This paired test does not retest individual-call concurrency. Earlier1/2/4 gateway evidence and unchanged queue bounds remain the evidence about external serialized arrival.",
+    "Cache-state metadata was not reported; freshness is established as matching explicit request controls, not an independently observed cache miss.",
+    "All pages are untruncated. Document lengths can vary between live retrievals; these are matching topic/status checks, not byte identity.",
+    "Sequential separate-page requests are intentional in this paired comparison. It does not supersede the earlier concurrency1/2/4 arrival evidence.",
+    "Batch options are confirmed by runtime scrape_options echoes. Individual calls sent the same explicit arguments through the reviewed pinned forwarding path; their responses do not expose an options echo."
+  ]
+}

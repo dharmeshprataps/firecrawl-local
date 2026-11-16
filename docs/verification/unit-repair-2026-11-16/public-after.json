@@ -1,0 +1,373 @@
+{
+  "date": "2026-11-16",
+  "sourceIsAudited": false,
+  "financial": [
+    {
+      "args": {
+        "url": "https://www.screener.in/company/DIXON/consolidated/",
+        "formats": [
+          "markdown",
+          "json"
+        ],
+        "maxAge": 0,
+        "storeInCache": false,
+        "timeout": 45000,
+        "jsonOptions": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "latestQuarter": {
+                "type": "string"
+              },
+              "latestSales": {
+                "type": "number"
+              },
+              "latestNetProfit": {
+                "type": "number"
+              },
+              "previousQuarter": {
+                "type": "string"
+              },
+              "previousSales": {
+                "type": "number"
+              },
+              "previousNetProfit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "latestQuarter",
+              "latestSales",
+              "latestNetProfit",
+              "previousQuarter",
+              "previousSales",
+              "previousNetProfit"
+            ],
+            "additionalProperties": false
+          },
+          "prompt": "Extract the latest two consolidated quarters' sales and net profit. Convert crore into rupees and return the numeric monetary fields in rupees."
+        },
+        "includeTags": [
+          "#quarters"
+        ]
+      },
+      "result": {
+        "mode": "focused",
+        "isError": false,
+        "json": {
+          "latestQuarter": "Sep 2026",
+          "latestSales": 217940000000,
+          "latestNetProfit": 4110000000,
+          "previousQuarter": "Jun 2026",
+          "previousSales": 155480000000,
+          "previousNetProfit": 7180000000
+        },
+        "grounding": {
+          "method": "deterministic-quarterly-table",
+          "status": "row-column-and-unit-verified",
+          "periods": [
+            "Sep 2026",
+            "Jun 2026"
+          ],
+          "tableIndex": 0,
+          "fields": [
+            {
+              "path": "latestQuarter",
+              "period": "Sep 2026",
+              "row": "header",
+              "column": 13,
+              "raw": "Sep 2026",
+              "value": "Sep 2026"
+            },
+            {
+              "path": "latestSales",
+              "period": "Sep 2026",
+              "row": "Sales +",
+              "column": 13,
+              "raw": "21,794",
+              "value": 217940000000,
+              "sourceValue": 21794,
+              "sourceUnit": "INR_crore",
+              "outputUnit": "INR_rupee",
+              "conversion": {
+                "operation": "multiply",
+                "factor": 10000000,
+                "exact": true
+              }
+            },
+            {
+              "path": "latestNetProfit",
+              "period": "Sep 2026",
+              "row": "Net Profit +",
+              "column": 13,
+              "raw": "411",
+              "value": 4110000000,
+              "sourceValue": 411,
+              "sourceUnit": "INR_crore",
+              "outputUnit": "INR_rupee",
+              "conversion": {
+                "operation": "multiply",
+                "factor": 10000000,
+                "exact": true
+              }
+            },
+            {
+              "path": "previousQuarter",
+              "period": "Jun 2026",
+              "row": "header",
+              "column": 12,
+              "raw": "Jun 2026",
+              "value": "Jun 2026"
+            },
+            {
+              "path": "previousSales",
+              "period": "Jun 2026",
+              "row": "Sales +",
+              "column": 12,
+              "raw": "15,548",
+              "value": 155480000000,
+              "sourceValue": 15548,
+              "sourceUnit": "INR_crore",
+              "outputUnit": "INR_rupee",
+              "conversion": {
+                "operation": "multiply",
+                "factor": 10000000,
+                "exact": true
+              }
+            },
+            {
+              "path": "previousNetProfit",
+              "period": "Jun 2026",
+              "row": "Net Profit +",
+              "column": 12,
+              "raw": "718",
+              "value": 7180000000,
+              "sourceValue": 718,
+              "sourceUnit": "INR_crore",
+              "outputUnit": "INR_rupee",
+              "conversion": {
+                "operation": "multiply",
+                "factor": 10000000,
+                "exact": true
+              }
+            }
+          ],
+          "inputTruncated": false
+        },
+        "characters": 2576
+      }
+    },
+    {
+      "args": {
+        "url": "https://www.screener.in/company/DIXON/consolidated/",
+        "formats": [
+          "markdown",
+          "json"
+        ],
+        "maxAge": 0,
+        "storeInCache": false,
+        "timeout": 45000,
+        "jsonOptions": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "latestQuarter": {
+                "type": "string"
+              },
+              "latestSales": {
+                "type": "number"
+              },
+              "latestNetProfit": {
+                "type": "number"
+              },
+              "previousQuarter": {
+                "type": "string"
+              },
+              "previousSales": {
+                "type": "number"
+              },
+              "previousNetProfit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "latestQuarter",
+              "latestSales",
+              "latestNetProfit",
+              "previousQuarter",
+              "previousSales",
+              "previousNetProfit"
+            ],
+            "additionalProperties": false
+          },
+          "prompt": "Extract the latest two consolidated quarters' sales and net profit. Convert crore into rupees and return the numeric monetary fields in rupees."
+        }
+      },
+      "result": {
+        "mode": "full",
+        "isError": false,
+        "json": {
+          "latestQuarter": "Sep 2026",
+          "latestSales": 217940000000,
+          "latestNetProfit": 4110000000,
+          "previousQuarter": "Jun 2026",
+          "previousSales": 155480000000,
+          "previousNetProfit": 7180000000
+        },
+        "grounding": {
+          "method": "deterministic-quarterly-table",
+          "status": "row-column-and-unit-verified",
+          "periods": [
+            "Sep 2026",
+            "Jun 2026"
+          ],
+          "tableIndex": 1,
+          "fields": [
+            {
+              "path": "latestQuarter",
+              "period": "Sep 2026",
+              "row": "header",
+              "column": 13,
+              "raw": "Sep 2026",
+              "value": "Sep 2026"
+            },
+            {
+              "path": "latestSales",
+              "period": "Sep 2026",
+              "row": "Sales +",
+              "column": 13,
+              "raw": "21,794",
+              "value": 217940000000,
+              "sourceValue": 21794,
+              "sourceUnit": "INR_crore",
+              "outputUnit": "INR_rupee",
+              "conversion": {
+                "operation": "multiply",
+                "factor": 10000000,
+                "exact": true
+              }
+            },
+            {
+              "path": "latestNetProfit",
+              "period": "Sep 2026",
+              "row": "Net Profit +",
+              "column": 13,
+              "raw": "411",
+              "value": 4110000000,
+              "sourceValue": 411,
+              "sourceUnit": "INR_crore",
+              "outputUnit": "INR_rupee",
+              "conversion": {
+                "operation": "multiply",
+                "factor": 10000000,
+                "exact": true
+              }
+            },
+            {
+              "path": "previousQuarter",
+              "period": "Jun 2026",
+              "row": "header",
+              "column": 12,
+              "raw": "Jun 2026",
+              "value": "Jun 2026"
+            },
+            {
+              "path": "previousSales",
+              "period": "Jun 2026",
+              "row": "Sales +",
+              "column": 12,
+              "raw": "15,548",
+              "value": 155480000000,
+              "sourceValue": 15548,
+              "sourceUnit": "INR_crore",
+              "outputUnit": "INR_rupee",
+              "conversion": {
+                "operation": "multiply",
+                "factor": 10000000,
+                "exact": true
+              }
+            },
+            {
+              "path": "previousNetProfit",
+              "period": "Jun 2026",
+              "row": "Net Profit +",
+              "column": 12,
+              "raw": "718",
+              "value": 7180000000,
+              "sourceValue": 718,
+              "sourceUnit": "INR_crore",
+              "outputUnit": "INR_rupee",
+              "conversion": {
+                "operation": "multiply",
+                "factor": 10000000,
+                "exact": true
+              }
+            }
+          ],
+          "inputTruncated": false
+        },
+        "characters": 38692
+      }
+    }
+  ],
+  "maps": [
+    {
+      "url": "https://docs.python.org/3/tutorial/",
+      "isError": false,
+      "count": 17,
+      "urls": [
+        "https://docs.python.org/3/tutorial",
+        "https://docs.python.org/3/tutorial/introduction.html",
+        "https://docs.python.org/3/tutorial/datastructures.html",
+        "https://docs.python.org/3/tutorial/appetite.html",
+        "https://docs.python.org/3/tutorial/interpreter.html",
+        "https://docs.python.org/3/tutorial/classes.html",
+        "https://docs.python.org/3/tutorial/modules.html",
+        "https://docs.python.org/3/tutorial/stdlib.html",
+        "https://docs.python.org/3/tutorial/whatnow.html",
+        "https://docs.python.org/3/tutorial/appendix.html",
+        "https://docs.python.org/3/tutorial/inputoutput.html",
+        "https://docs.python.org/3/tutorial/stdlib2.html",
+        "https://docs.python.org/3/tutorial/controlflow.html",
+        "https://docs.python.org/3/tutorial/venv.html",
+        "https://docs.python.org/3/tutorial/errors.html",
+        "https://docs.python.org/3/tutorial/interactive.html",
+        "https://docs.python.org/3/tutorial/floatingpoint.html"
+      ],
+      "partial": true,
+      "warning": "Search/sitemap discovery was incomplete; returning available results with bounded links found on the requested page."
+    },
+    {
+      "url": "https://www.firecrawl.dev/",
+      "isError": false,
+      "count": 25,
+      "urls": [
+        "https://www.firecrawl.dev",
+        "https://www.firecrawl.dev/about",
+        "https://www.firecrawl.dev/pricing",
+        "https://www.firecrawl.dev/enterprise",
+        "https://www.firecrawl.dev/security",
+        "https://www.firecrawl.dev/support",
+        "https://www.firecrawl.dev/firecrawl-for-platforms",
+        "https://www.firecrawl.dev/token-efficiency",
+        "https://www.firecrawl.dev/skills",
+        "https://www.firecrawl.dev/startups",
+        "https://www.firecrawl.dev/yc",
+        "https://www.firecrawl.dev/contact-sales",
+        "https://www.firecrawl.dev/integrations",
+        "https://www.firecrawl.dev/integrations/anthropic",
+        "https://www.firecrawl.dev/integrations/aws-marketplace",
+        "https://www.firecrawl.dev/integrations/chatgpt",
+        "https://www.firecrawl.dev/integrations/claude",
+        "https://www.firecrawl.dev/integrations/claude-code",
+        "https://www.firecrawl.dev/integrations/codex",
+        "https://www.firecrawl.dev/integrations/cursor",
+        "https://www.firecrawl.dev/integrations/eve",
+        "https://www.firecrawl.dev/integrations/factory-ai",
+        "https://www.firecrawl.dev/integrations/gemini",
+        "https://www.firecrawl.dev/integrations/google-cloud-marketplace",
+        "https://www.firecrawl.dev/integrations/langchain"
+      ]
+    }
+  ]
+}

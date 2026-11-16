@@ -1,0 +1,70 @@
+{
+  "kind": "independent-financial-safety-review",
+  "helper": "/Users/dharmesh/Projects/firecrawl-local/apps/api/src/lib/grounded-quarterly.ts",
+  "notes": [
+    "Offline synthetic cases; no inference, network requests or services.",
+    "Recognized conversion cases must return the exact expected value; unsupported arithmetic and lossy decimals must refuse with a typed grounding error."
+  ],
+  "passed": 10,
+  "total": 10,
+  "cases": [
+    {
+      "case": "crore-to-rupee-baseline",
+      "passed": true,
+      "outcome": 217940000000
+    },
+    {
+      "case": "abbreviated-source-Rs. Cr.",
+      "passed": true,
+      "outcome": 217940000000
+    },
+    {
+      "case": "abbreviated-source-\u20b9 cr",
+      "passed": true,
+      "outcome": 217940000000
+    },
+    {
+      "case": "unsupported-arithmetic-Extract twice the sales in rupees.",
+      "passed": true,
+      "failClosed": true,
+      "error": "Unsupported financial calculation; only exact source cells and INR crore-to-rupee scaling can be grounded"
+    },
+    {
+      "case": "unsupported-arithmetic-Return sales in rupees at110%.",
+      "passed": true,
+      "failClosed": true,
+      "error": "Unsupported financial calculation; only exact source cells and INR crore-to-rupee scaling can be grounded"
+    },
+    {
+      "case": "unsafe-rounded-decimal-1.00000000000000001",
+      "passed": true,
+      "failClosed": true,
+      "error": "A requested number cannot be represented without decimal precision loss"
+    },
+    {
+      "case": "unsafe-rounded-decimal-9007199254740990.1",
+      "passed": true,
+      "failClosed": true,
+      "error": "A requested number cannot be represented without decimal precision loss"
+    },
+    {
+      "case": "unsafe-rounded-decimal-0.9999999999999999999999",
+      "passed": true,
+      "failClosed": true,
+      "error": "A requested number cannot be represented without decimal precision loss"
+    },
+    {
+      "case": "reference-sibling-unit",
+      "passed": true,
+      "outcome": 217940000000
+    },
+    {
+      "case": "nullable-outer-unit",
+      "passed": true,
+      "outcome": 217940000000
+    }
+  ],
+  "reviewedAt": "2026-11-16T08:17:47.265726+00:00",
+  "helperSha256": "5e69e3eb80bedc44c823488a648878471d257c7279a088d64b9cb53f3d417847",
+  "scope": "Final installed source; offline synthetic parser safety cases only. No API requests."
+}

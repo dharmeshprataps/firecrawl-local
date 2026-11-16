@@ -1,5 +1,5 @@
 /** Small, auditable extractor: no model/code generation and no guessed cells. */
-export type CellEvidence = { path: string; period: string; row: string; column: number; raw: string; value: string | number | null };
+export type CellEvidence = { path: string; period: string; row: string; column: number; raw: string; value: string | number | null; sourceValue?: number | null; sourceUnit?: CurrencyUnit; outputUnit?: CurrencyUnit; conversion?: { operation: "multiply"; factor: 10000000; exact: true } };
 export type ExtractionGrounding = { method: string; status: string; periods?: string[]; tableIndex?: number; fields: CellEvidence[]; inputTruncated: boolean };
 export class GroundingError extends Error {
   readonly code = "LOCAL_EXTRACTION_GROUNDING_FAILED";
@@ -30,6 +30,8 @@ export function tableNumber(raw: string): number | null {
   const result = Number(text.replace(/[(),]/g, "")) * (text.startsWith("(") ? -1 : 1);
   if (!Number.isFinite(result)) throw new GroundingError("A requested table cell is outside the numeric range");
   if ((Number.isInteger(result) && !Number.isSafeInteger(result)) || (!Number.isInteger(result) && text.replace(/[^\d]/g, "").replace(/^0+/, "").length > 15)) throw new GroundingError("A requested number cannot be represented without precision loss");
+  const signed = text.startsWith("(") ? "-" + text.slice(1, -1).replace(/,/g, "") : text.replace(/,/g, "");
+  if (!sameDecimal(signed, String(result))) throw new GroundingError("A requested number cannot be represented without decimal precision loss");
   return result;
 }
 type Table = { index: number; context: string; header: string[]; rows: { label: string; kind: "sales" | "profit"; values: string[] }[]; periods: { label: string; key: number; column: number }[] };
@@ -60,12 +62,14 @@ function schemaNode(node: any, root: any, depth = 0): any {
   if (depth > 10 || !node || typeof node !== "object") throw new GroundingError("Unsupported or recursive financial schema");
   if (node.$ref) {
     if (!/^#\/(?:\$defs|definitions)\/[A-Za-z0-9_-]+$/.test(node.$ref)) throw new GroundingError("Unsupported financial schema reference");
-    return schemaNode(node.$ref.slice(2).split("/").reduce((a: any, k: string) => a?.[k], root), root, depth + 1);
+    const resolved = schemaNode(node.$ref.slice(2).split("/").reduce((a: any, k: string) => a?.[k], root), root, depth + 1);
+    return { ...resolved, title: [resolved.title, node.title].filter(Boolean).join(" "), description: [resolved.description, node.description].filter(Boolean).join(" ") };
   }
   if (node.anyOf || node.oneOf) {
     const branches = (node.anyOf ?? node.oneOf).filter((n: any) => n.type !== "null");
     if (branches.length !== 1) throw new GroundingError("Ambiguous financial schema alternatives");
-    return { ...schemaNode(branches[0], root, depth + 1), nullable: true };
+    const resolved = schemaNode(branches[0], root, depth + 1);
+    return { ...resolved, title: [resolved.title, node.title].filter(Boolean).join(" "), description: [resolved.description, node.description].filter(Boolean).join(" "), nullable: true };
   }
   return node;
 }
@@ -86,11 +90,104 @@ function requiredBasisHints(rawNode: any, root: any, depth = 0): string {
   return hints;
 }
 
+type CurrencyUnit = "INR_crore" | "INR_rupee";
+type UnitScale = "crore" | "rupee";
+type UnitDirective = { target?: UnitScale; source?: UnitScale };
+const unitWords = (text: string) => words(text.replace(/₹/g, " inr ").replace(/\b(?:inr|rs\.?)\s*(?:cr\.?|crores?)\b/gi, " inr crore ")).replace(/\b(?:inr|rs)\s*(?:cr|crores?)\b/g, "inr crore").replace(/\bcr\b/g, "crore");
+const unitError = (message: string) => new GroundingError("Unit conversion: " + message);
+function rejectUnsupportedUnits(text: string) {
+  // Rs/rupee symbols must not erase an explicitly declared non-INR currency.
+  const declarations = [...text.matchAll(/\bcurrency(?:[ _-]?code)?\s*(?::|=|\bis\b)\s*["']?([a-z]{3})\b/gi)];
+  const adjacentCodes = [...text.matchAll(/\b([a-z]{3})\s+(?=(?:inr|rs\.?|rupees?|crores?|cr\.?)\b)/gi)].filter(m => m[1] === m[1].toUpperCase());
+  if ([...declarations, ...adjacentCodes].some(m => m[1].toUpperCase() !== "INR")) throw unitError("only INR is supported; explicit currency declaration was not INR");
+  if (/[$€£¥]/.test(text) || /\b(?:usd|dollars?|eur|euros?|gbp|pounds?|jpy|yen|aud|cad|pkr|npr|lkr|cny|millions?|billions?|lakhs?|paise|paisa)\b/.test(unitWords(text))) throw unitError("unsupported currency or scale; only established INR crore-to-rupee conversion is supported");
+}
+function unitDirective(raw: string): UnitDirective {
+  rejectUnsupportedUnits(raw);
+  let text = unitWords(raw);
+  if (/\b(?:not|never|no)\b.{0,40}\b(?:convert|conversion|rupees?|crores?)\b/.test(text)) throw unitError("negated or ambiguous unit instructions require an explicit target");
+  const targets = new Set<UnitScale>(), sources = new Set<UnitScale>();
+  // Source annotations describe input, never the desired output scale.
+  const unitPhrase = "(?:(?:inr|rs|rupees?)\\s+)?crores?(?:\\s+of\\s+rupees?)?|(?:absolute\\s+|unscaled\\s+|whole\\s+)?(?:rupees?|inr|rs)";
+  const sourcePhrase = new RegExp("\\b(?:source|table|original|input|page)(?:\\s+(?:figures?|values?|numbers?|cells?|data|amounts?|is|are|was|were|shown|reported|stated|denominated|expressed|in|units?|of|the))*\\s+(" + unitPhrase + ")\\b", "g");
+  text = text.replace(sourcePhrase, (_whole, unit: string) => { sources.add(/\bcrores?\b/.test(unit) ? "crore" : "rupee"); return " "; });
+  // Direction must be parsed before counting unit words; both mentions cannot cancel.
+  text = text.replace(/\b(?:from\s+)?(?:(?:inr|rs|rupees?)\s+)?crores?(?:\s+(?:values?|figures?|amounts?|numbers?))?\s+(?:to|into)\s+(?:absolute\s+|unscaled\s+|whole\s+|indian\s+)?(?:rupees?|inr|rs)\b/g, () => { sources.add("crore"); targets.add("rupee"); return " "; });
+  text = text.replace(/\b(?:(?:inr|rs|rupees?)(?:\s+in)?\s+crores?|crores?(?:\s+of)?\s+(?:inr|rs|rupees?))\b/g, () => { targets.add("crore"); return " "; });
+  if (/\bcrores?\b/.test(text)) targets.add("crore");
+  if (/\b(?:rupees?|inr|rs)\b/.test(text)) targets.add("rupee");
+  if (targets.size > 1 || sources.size > 1) throw unitError("ambiguous or conflicting source/target scales");
+  if (/\b(?:scale|scaled|rescale|rescaled|base units?)\b/.test(text) && !targets.size) throw unitError("a requested scaling operation has no supported explicit target");
+  return { target: [...targets][0], source: [...sources][0] };
+}
+function sourceCurrencyUnit(context: string, row: string, raw: string): CurrencyUnit | undefined {
+  const all = context + " " + row + " " + raw;
+  rejectUnsupportedUnits(all);
+  const text = unitWords(all);
+  const crore = /\bcrores?\b/.test(text), currency = /\b(?:inr|rs|rupees?)\b/.test(text);
+  const withoutCroreCurrency = text.replace(/\b(?:(?:inr|rs|rupees?)(?:\s+in)?\s+crores?|crores?(?:\s+of)?\s+(?:inr|rs|rupees?))\b/g, " ");
+  if (crore && (/\brupees?\b/.test(withoutCroreCurrency) || /\b(?:rupees?|inr|rs)\s+(?:and|or)\s+crores?\b|\bcrores?\s+(?:and|or)\s+(?:rupees?|inr|rs)\b/.test(text))) throw unitError("source declares conflicting scales");
+  if (!currency) return undefined;
+  return crore ? "INR_crore" : "INR_rupee";
+}
+function outputCurrencyUnit(prompt: string, scopes: string[], source: CurrencyUnit | undefined): CurrencyUnit | undefined {
+  const directives = [unitDirective(prompt), ...scopes.map(unitDirective)];
+  const promptTarget = directives[0].target;
+  const schemaTarget = directives.slice(1).map(d => d.target).filter((v): v is UnitScale => v !== undefined).at(-1);
+  if (promptTarget && schemaTarget && promptTarget !== schemaTarget) throw unitError("prompt and field schema request different output scales");
+  const target = schemaTarget ?? promptTarget;
+  const expectedSources = new Set(directives.map(d => d.source).filter(Boolean));
+  if (expectedSources.size > 1) throw unitError("conflicting requested source scales");
+  if ((target || expectedSources.size) && !source) throw unitError("source currency and scale are not established by the source table");
+  if (expectedSources.size && !expectedSources.has(source === "INR_crore" ? "crore" : "rupee")) throw unitError("requested source scale disagrees with the source table");
+  if (!target) return undefined;
+  const result: CurrencyUnit = target === "crore" ? "INR_crore" : "INR_rupee";
+  if (source === "INR_rupee" && result === "INR_crore") throw unitError("reverse rupee-to-crore conversion is not supported");
+  return result;
+}
+function decimalParts(text: string) {
+  const m = text.match(/^([+-]?)(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/i);
+  if (!m) throw unitError("invalid decimal representation");
+  const scale = (m[3]?.length ?? 0) - Number(m[4] ?? 0);
+  if (Math.abs(scale) > 100) throw unitError("decimal precision exceeds the exact conversion bound");
+  return { coefficient: BigInt(m[2] + (m[3] ?? "")) * (m[1] === "-" ? -1n : 1n), scale };
+}
+function sameDecimal(left: string, right: string) {
+  const a = decimalParts(left), b = decimalParts(right), common = Math.max(a.scale, b.scale, 0);
+  return a.coefficient * 10n ** BigInt(common - a.scale) === b.coefficient * 10n ** BigInt(common - b.scale);
+}
+function exactRupees(raw: string): { value: number; text: string } {
+  // tableNumber already validated grouping/signs/range. Scale the decimal digits, not a float.
+  const text = clean(raw).replace(/^(?:₹|INR|Rs\.?)\s*/i, "").replace(/\s*(?:crores?|cr\.?)$/i, "").replace(/,/g, "");
+  const signed = text.startsWith("(") ? "-" + text.slice(1, -1) : text;
+  const input = decimalParts(signed);
+  let coefficient = input.coefficient * 10000000n, scale = input.scale;
+  if (scale < 0) { coefficient *= 10n ** BigInt(-scale); scale = 0; }
+  const negative = coefficient < 0n;
+  let digits = (negative ? -coefficient : coefficient).toString().padStart(scale + 1, "0");
+  let result = scale ? digits.slice(0, -scale) + "." + digits.slice(-scale) : digits;
+  if (scale) result = result.replace(/0+$/, "").replace(/\.$/, "");
+  if (negative && coefficient !== 0n) result = "-" + result;
+  const value = Number(result);
+  if (!Number.isFinite(value) || (Number.isInteger(value) && !Number.isSafeInteger(value))) throw unitError("converted value exceeds safe numeric precision");
+  if (!sameDecimal(result, String(value))) throw unitError("converted value cannot be serialized without decimal precision loss");
+  return { value, text: result };
+}
+function rejectsFinancialCalculation(text: string) {
+  return /\b(?:sum|summed|average|mean|median|difference|delta|growth|change|percentage|percent|ratio|annualized|annualised|cagr|round|rounding|rounded|multiply|multiplied|divide|divided|subtract|subtracted|add|added|aggregate|aggregated|adjust|adjusted|discount|inflation|forecast|estimate|project|double|triple|twice|times|half|halve|margin)\b/.test(words(text)) || /\b(?:absolute value|base units?)\b/.test(words(text)) || /%|[×*/+]\s*\d|\d\s*[×*/+]/.test(text);
+}
+
 /** Undefined means unrelated request; a recognized but unsafe request throws. */
 export function extractGroundedQuarterly(markdown: string, prompt: string | undefined, schema: any): { extract: any; grounding: ExtractionGrounding } | undefined {
-  const request = words((prompt ?? "") + " " + JSON.stringify(schema ?? {}));
+  const rawRequest = (prompt ?? "") + " " + JSON.stringify(schema ?? {});
+  const request = unitWords(rawRequest);
+  const financial = /\b(?:sales|revenue|profit|income|pat)\b/.test(request);
+  const unitMention = /\b(?:rupees?|crores?|inr|rs|lakhs?|millions?|billions?|usd|dollars?|eur|euros?|gbp|pounds?|yen|jpy|aud|cad)\b/.test(request) || /[₹$€£]/.test(rawRequest);
+  const unitTransformation = unitMention && /\b(?:convert|conversion)\b/.test(request);
+  if (!financial && !unitTransformation) return undefined;
+  if (rejectsFinancialCalculation(rawRequest)) throw new GroundingError("Unsupported financial calculation; only exact source cells and INR crore-to-rupee scaling can be grounded");
   const fiscalSelection = /\b(?:q[1-4]|fy(?:\s*\d{2,4})?|fiscal\s+(?:year|quarter)|financial\s+year)\b/.test(request);
-  if (!/\b(?:sales|revenue|profit|income|pat)\b/.test(request) || (!fiscalSelection && !/\b(?:quarters?|quarterly|periods?|latest|last|recent|current|previous|prior)\b/.test(request))) return undefined;
+  if (!fiscalSelection && !/\b(?:quarters?|quarterly|periods?|latest|last|recent|current|previous|prior)\b/.test(request) && !unitMention) return undefined;
   if (fiscalSelection) throw new GroundingError("Explicit fiscal quarter/year selection is unsupported; financial values were not delegated to a model");
   if (!/\b(?:quarters?|quarterly|periods?)\b/.test(request) || (/\b(?:annual|yearly)\b/.test(request) && !/\b(?:quarter|quarterly)\b/.test(request))) throw new GroundingError("Specify supported quarterly period semantics; financial values were not delegated to a model");
   if (!schema || !/\b(?:latest|last|recent|current|previous|prior)\b/.test(request)) throw new GroundingError("Quarterly financial extraction requires a schema and explicit latest/previous period semantics");
@@ -106,7 +203,7 @@ export function extractGroundedQuarterly(markdown: string, prompt: string | unde
   }
   const outcomes = candidates.map(table => {
     const evidence: CellEvidence[] = [];
-    const walk = (rawNode: any, path: string[], inheritedRank?: number, depth = 0, ancestorUnits = ""): any => {
+    const walk = (rawNode: any, path: string[], inheritedRank?: number, depth = 0, ancestorHints: string[] = []): any => {
       if (depth > 12 || evidence.length > 64) throw new GroundingError("Financial schema exceeds bounded extraction limits");
       const node = schemaNode(rawNode, schema), type = Array.isArray(node.type) ? node.type.find((t: string) => t !== "null") : node.type;
       const ownWords = words(path[path.length - 1] ?? "");
@@ -121,12 +218,13 @@ export function extractGroundedQuarterly(markdown: string, prompt: string | unde
       const ranks = [inheritedRank, keyRank, descriptionRank].filter((v): v is number => v !== undefined);
       if (new Set(ranks).size > 1) throw new GroundingError("Conflicting latest/previous source bindings");
       const rank = ranks[0];
-      const unitHints = ancestorUnits + " " + ownWords + " " + description;
+      const unitScopes = [...ancestorHints, (path[path.length - 1] ?? "") + " " + (node.title ?? "") + " " + (node.description ?? "")];
+      const unitHints = unitScopes.join(" ");
       if (type === "object" || node.properties) {
         const out: Record<string, unknown> = {}; const required = new Set(node.required ?? []);
         for (const [key, child] of Object.entries(node.properties ?? {})) {
           const before = evidence.length;
-          try { out[key] = walk(child, [...path, key], rank, depth + 1, unitHints); }
+          try { out[key] = walk(child, [...path, key], rank, depth + 1, unitScopes); }
           catch (error) { evidence.splice(before); if (required.has(key)) throw error; }
         }
         return out;
@@ -135,7 +233,7 @@ export function extractGroundedQuarterly(markdown: string, prompt: string | unde
         const item = schemaNode(node.items, schema);
         if (path.length && !/\b(?:quarters?|periods?)\b/.test(ownWords) && !Object.keys(item.properties ?? {}).some(k => /\b(?:quarter|period)\b/.test(words(k)))) throw new GroundingError("An unrelated array cannot be interpreted as two financial periods");
         if (!/\b(?:two|2)\b/.test(request) || (node.maxItems !== undefined && node.maxItems < 2) || (node.minItems ?? 0) > 2) throw new GroundingError("Quarter array extraction supports an explicitly requested latest two periods");
-        return [walk(node.items, [...path, "0"], 0, depth + 1, unitHints), walk(node.items, [...path, "1"], 1, depth + 1, unitHints)];
+        return [walk(node.items, [...path, "0"], 0, depth + 1, unitScopes), walk(node.items, [...path, "1"], 1, depth + 1, unitScopes)];
       }
       if (rank === undefined) throw new GroundingError("A requested financial field is not bound to latest or previous quarter");
       const selected = table.periods[rank];
@@ -152,19 +250,21 @@ export function extractGroundedQuarterly(markdown: string, prompt: string | unde
       if (profit && sales) throw new GroundingError("Conflicting financial metric roles");
       const kind = /\b(?:margin|growth|percent|percentage|attributable|owners|shareholders|adjusted)\b/.test(hint) ? undefined : profit ? "profit" : sales ? "sales" : undefined;
       if (!kind || !["number", "integer", "string"].includes(type)) throw new GroundingError("A requested field has no supported source row binding");
-      const allUnits = words(prompt ?? "") + " " + unitHints;
-      if (/\b(?:absolute|unscaled|whole)\s+(?:rupees?|inr|rs)\b/.test(allUnits) || /\b(?:usd|dollars?|euros?|pounds?|millions?|billions?|lakhs?)\b/.test(allUnits) || (/\brupees?\b/.test(allUnits) && !/\b(?:crores?|cr)\b/.test(allUnits))) throw new GroundingError("Unit conversion is not inferred from financial table cells");
-      if (/\b(?:crores?|cr)\b/.test(allUnits) && !/\b(?:crores?|cr)\b/i.test(table.context)) throw new GroundingError("Requested crore units are not established by the source table");
-      if (/\b(?:inr|rs|rupees?)\b/.test(allUnits) && !/\b(?:inr|rs|rupees?)\b/i.test(table.context)) throw new GroundingError("Requested currency is not established by the source table");
       const rows = table.rows.filter(r => r.kind === kind);
       if (rows.length !== 1 || rows[0].values.length !== table.header.length) throw new GroundingError("Missing, duplicated or misaligned financial source row");
       const raw = rows[0].values[selected.column], value = tableNumber(raw);
       if (value === null && !nullable(node)) throw new GroundingError("A required financial value is missing; it was not replaced with zero");
-      const converted = value !== null && type === "string" ? raw : value;
-      evidence.push({ path: path.join("."), period: selected.label, row: rows[0].label, column: selected.column, raw, value: converted });
+      const sourceUnit = sourceCurrencyUnit(table.context, rows[0].label, raw);
+      const outputUnit = outputCurrencyUnit(prompt ?? "", unitScopes, sourceUnit);
+      const transformed = sourceUnit === "INR_crore" && outputUnit === "INR_rupee" && value !== null;
+      const scaled = transformed ? exactRupees(raw) : undefined;
+      const converted = scaled ? (type === "string" ? scaled.text : scaled.value) : value !== null && type === "string" ? raw : value;
+      if (type === "integer" && typeof converted === "number" && !Number.isInteger(converted)) throw unitError("converted value does not satisfy the integer field");
+      evidence.push({ path: path.join("."), period: selected.label, row: rows[0].label, column: selected.column, raw, value: converted, sourceValue: value, ...(sourceUnit ? { sourceUnit } : {}), ...(outputUnit ? { outputUnit } : {}), ...(transformed ? { conversion: { operation: "multiply", factor: 10000000, exact: true } } : {}) });
       return converted;
     };
-    return { extract: walk(schema, []), grounding: { method: "deterministic-quarterly-table", status: "row-column-verified", periods: table.periods.slice(0, 2).map(p => p.label), tableIndex: table.index, fields: evidence, inputTruncated: false } satisfies ExtractionGrounding };
+    const extract = walk(schema, []);
+    return { extract, grounding: { method: "deterministic-quarterly-table", status: evidence.some(f => f.conversion) ? "row-column-and-unit-verified" : "row-column-verified", periods: table.periods.slice(0, 2).map(p => p.label), tableIndex: table.index, fields: evidence, inputTruncated: false } satisfies ExtractionGrounding };
   });
   if (!outcomes[0].grounding.fields.some(f => f.row !== "header")) throw new GroundingError("No requested financial value could be grounded");
   if (outcomes.some(o => JSON.stringify(o.extract) !== JSON.stringify(outcomes[0].extract))) throw new GroundingError("Multiple financial tables disagree; select one explicitly");

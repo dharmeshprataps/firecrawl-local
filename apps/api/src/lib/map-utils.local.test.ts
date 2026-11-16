@@ -20,6 +20,7 @@ import { fireEngineMap } from "../search/fireEngine";
 import { discoverMapLinks } from "../search/localMapLinks";
 import { SearchProviderError } from "../search/searxngClient";
 const root = "https://docs.python.org/3/tutorial/";
+const searchResult = (url: string, title = "Search fixture page") => ({ url, title, description: "Deterministic search fixture result" });
 let sitemap: string[], blocked: boolean;
 const run = (options = {}) => getMapResults({ url: root, limit: 5, teamId: "local", flags: null, useIndex: false, crawlerOptions: { sitemap: "include" }, ...options });
 beforeEach(() => {
@@ -78,4 +79,56 @@ it("propagates cancellation instead of converting it to an empty success", async
   const abort = new AbortController(); abort.abort();
   vi.mocked(discoverMapLinks).mockRejectedValue(new Error("Aborted"));
   await expect(run({ abort: abort.signal })).rejects.toThrow("Aborted");
+});
+
+it("supplements a successful nine-link inventory from the seed page without crawling", async () => {
+  const inventory = Array.from({ length: 25 }, (_, i) => root + `chapter-${i}.html`);
+  vi.mocked(fireEngineMap).mockResolvedValue(inventory.slice(0, 9).map(url => searchResult(url)));
+  vi.mocked(discoverMapLinks).mockResolvedValue(inventory.map(url => ({ url })));
+  const result = await run({ limit: 25 });
+  expect(result.mapResults.map(x => x.url)).toEqual(inventory);
+  expect(discoverMapLinks).toHaveBeenCalledTimes(1);
+  expect(discoverMapLinks).toHaveBeenCalledWith(expect.objectContaining({ url: root, limit: 25, filterByPath: true }));
+  expect(fireEngineMap).toHaveBeenCalledTimes(1);
+  expect(result).toMatchObject({ success: true, partial: true });
+  expect(result.warning).toContain("incomplete");
+  expect(result.discoveryError).toBeUndefined();
+});
+it("counts canonical unique in-scope links before deciding that an inventory is full", async () => {
+  vi.mocked(fireEngineMap).mockResolvedValue([
+    searchResult(root + "intro.html?source=one"),
+    searchResult(root + "intro.html?source=two#same"),
+    searchResult(root + "intro.html#again"),
+    searchResult("https://docs.python.org/3/tutorial-bad/outside.html"),
+  ]);
+  vi.mocked(discoverMapLinks).mockResolvedValue([
+    { url: root + "intro.html" }, { url: root + "controlflow.html" }, { url: root + "datastructures.html" },
+  ]);
+  const result = await run({ limit: 3 });
+  expect(result.mapResults.map(x => x.url)).toEqual([root + "intro.html", root + "controlflow.html", root + "datastructures.html"]);
+  expect(discoverMapLinks).toHaveBeenCalledTimes(1);
+});
+it("does not read the seed when canonical search inventory already reaches the limit", async () => {
+  const urls = [root + "intro.html", root + "controlflow.html", root + "datastructures.html"];
+  vi.mocked(fireEngineMap).mockResolvedValue(urls.map(url => searchResult(url)));
+  const result = await run({ limit: 3 });
+  expect(result.mapResults.map(x => x.url)).toEqual(urls);
+  expect(discoverMapLinks).not.toHaveBeenCalled();
+  expect(result.partial).toBeUndefined();
+});
+it("does not broaden successful underfilled filtered searches with unfiltered seed links", async () => {
+  vi.mocked(fireEngineMap).mockResolvedValue([searchResult(root + "controlflow.html", "Control flow")]);
+  vi.mocked(discoverMapLinks).mockResolvedValue([{ url: root + "unrelated.html" }]);
+  const result = await run({ limit: 25, search: "control flow" });
+  expect(result.mapResults.map(x => x.url)).toEqual([root + "controlflow.html"]);
+  expect(discoverMapLinks).not.toHaveBeenCalled();
+  expect(result.partial).toBeUndefined();
+});
+it("keeps successful search results when robots refuses the supplement", async () => {
+  blocked = true;
+  vi.mocked(fireEngineMap).mockResolvedValue([searchResult(root + "intro.html")]);
+  const result = await run({ limit: 25 });
+  expect(result.mapResults.map(x => x.url)).toEqual([root + "intro.html"]);
+  expect(discoverMapLinks).not.toHaveBeenCalled();
+  expect(result.discoveryError).toBeUndefined();
 });

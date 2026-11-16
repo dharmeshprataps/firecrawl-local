@@ -10,7 +10,7 @@
     "shortDescription": "Private connection to Firecrawl running on my Mac. Public-web research, scraping, extraction and bounded crawling; no Firecrawl Cloud fallback."
   },
   "name": "dev-6af9b813977881919922baecb2bdee22",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Private connection to Firecrawl running on my Mac. Public-web research, scraping, extraction and bounded crawling; no Firecrawl Cloud fallback.",
   "author": {
     "name": "App developer"

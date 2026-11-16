@@ -1,0 +1,363 @@
+{
+  "kind": "authenticated-matched-fresh-batch-comparison",
+  "startedAt": "2026-11-16T08:05:38.261Z",
+  "options": {
+    "maxAge": 0,
+    "storeInCache": false,
+    "timeout": 15000,
+    "onlyMainContent": true
+  },
+  "pages": [
+    {
+      "url": "https://docs.python.org/3/library/asyncio.html",
+      "expected": "asyncio"
+    },
+    {
+      "url": "https://docs.python.org/3/library/functools.html",
+      "expected": "functools"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "expected": "Array"
+    },
+    {
+      "url": "https://react.dev/learn",
+      "expected": "component"
+    }
+  ],
+  "generatedToolMetadataExposesControls": false,
+  "notes": [
+    "Same explicit maxAge0/storeInCachefalse/timeout15000/onlyMainContenttrue for batch and separate requests; batch response must echo every option.",
+    "Two rounds; reverse mode and URL order in round2. Separate requests are sequential; batch uses at most two local reads.",
+    "New asyncio/functools/MDNArray/React corpus. No speed delta against the previous Pathlib corpus and no hosted comparison.",
+    "All compared documents must pass HTTP200/topic/readiness checks and be untruncated. Topic checks do not establish numerical accuracy or byte-identical content.",
+    "Current generated conversation metadata may remain urls-only even after refresh; exact runtime option echoes are required, with no silent default fallback.",
+    "This paired test does not retest individual-call concurrency. Earlier1/2/4 gateway evidence and unchanged queue bounds remain the evidence about external serialized arrival."
+  ],
+  "phases": [
+    {
+      "round": 1,
+      "mode": "separate",
+      "startedAt": "2026-11-16T08:05:38.261Z",
+      "finishedAt": "2026-11-16T08:06:04.464Z",
+      "elapsedMs": 26203,
+      "calls": [
+        {
+          "tool": "firecrawl_scrape",
+          "startedAt": "2026-11-16T08:05:38.262Z",
+          "elapsedMs": 7399,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:05:45.661Z"
+        },
+        {
+          "tool": "firecrawl_scrape",
+          "startedAt": "2026-11-16T08:05:45.662Z",
+          "elapsedMs": 5569,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:05:51.231Z"
+        },
+        {
+          "tool": "firecrawl_scrape",
+          "startedAt": "2026-11-16T08:05:51.231Z",
+          "elapsedMs": 5781,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:05:57.012Z"
+        },
+        {
+          "tool": "firecrawl_scrape",
+          "startedAt": "2026-11-16T08:05:57.012Z",
+          "elapsedMs": 7444,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:06:04.456Z"
+        }
+      ],
+      "responses": [
+        {
+          "url": "https://docs.python.org/3/library/asyncio.html",
+          "httpStatus": 200,
+          "sourceCharacters": 9034,
+          "returnedCharacters": 9034,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "httpStatus": 200,
+          "sourceCharacters": 41582,
+          "returnedCharacters": 41582,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "httpStatus": 200,
+          "sourceCharacters": 59992,
+          "returnedCharacters": 59992,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://react.dev/learn",
+          "httpStatus": 200,
+          "sourceCharacters": 19751,
+          "returnedCharacters": 19751,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        }
+      ],
+      "freshCacheStateVerified": false,
+      "success": true
+    },
+    {
+      "round": 1,
+      "mode": "batch",
+      "startedAt": "2026-11-16T08:06:04.466Z",
+      "finishedAt": "2026-11-16T08:06:07.784Z",
+      "elapsedMs": 3318,
+      "calls": [
+        {
+          "tool": "local_web_batch_scrape",
+          "startedAt": "2026-11-16T08:06:04.466Z",
+          "elapsedMs": 3316,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:06:07.783Z",
+          "returnedOptions": {
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 15000,
+            "storeInCache": false
+          },
+          "sameFreshOptions": true,
+          "counts": {
+            "completed": 4,
+            "failed": 0,
+            "incomplete": 0
+          }
+        }
+      ],
+      "responses": [
+        {
+          "url": "https://docs.python.org/3/library/asyncio.html",
+          "httpStatus": 200,
+          "sourceCharacters": 9034,
+          "returnedCharacters": 9034,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "httpStatus": 200,
+          "sourceCharacters": 41582,
+          "returnedCharacters": 41582,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "httpStatus": 200,
+          "sourceCharacters": 59992,
+          "returnedCharacters": 59992,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://react.dev/learn",
+          "httpStatus": 200,
+          "sourceCharacters": 19791,
+          "returnedCharacters": 19791,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        }
+      ],
+      "freshCacheStateVerified": false,
+      "success": true
+    },
+    {
+      "round": 2,
+      "mode": "batch",
+      "startedAt": "2026-11-16T08:06:07.784Z",
+      "finishedAt": "2026-11-16T08:06:11.395Z",
+      "elapsedMs": 3611,
+      "calls": [
+        {
+          "tool": "local_web_batch_scrape",
+          "startedAt": "2026-11-16T08:06:07.784Z",
+          "elapsedMs": 3610,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:06:11.394Z",
+          "returnedOptions": {
+            "onlyMainContent": true,
+            "maxAge": 0,
+            "timeout": 15000,
+            "storeInCache": false
+          },
+          "sameFreshOptions": true,
+          "counts": {
+            "completed": 4,
+            "failed": 0,
+            "incomplete": 0
+          }
+        }
+      ],
+      "responses": [
+        {
+          "url": "https://react.dev/learn",
+          "httpStatus": 200,
+          "sourceCharacters": 19791,
+          "returnedCharacters": 19791,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "httpStatus": 200,
+          "sourceCharacters": 59992,
+          "returnedCharacters": 59992,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "httpStatus": 200,
+          "sourceCharacters": 41582,
+          "returnedCharacters": 41582,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://docs.python.org/3/library/asyncio.html",
+          "httpStatus": 200,
+          "sourceCharacters": 9034,
+          "returnedCharacters": 9034,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        }
+      ],
+      "freshCacheStateVerified": false,
+      "success": true
+    },
+    {
+      "round": 2,
+      "mode": "separate",
+      "startedAt": "2026-11-16T08:06:11.395Z",
+      "finishedAt": "2026-11-16T08:06:33.099Z",
+      "elapsedMs": 21704,
+      "calls": [
+        {
+          "tool": "firecrawl_scrape",
+          "startedAt": "2026-11-16T08:06:11.395Z",
+          "elapsedMs": 5536,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:06:16.931Z"
+        },
+        {
+          "tool": "firecrawl_scrape",
+          "startedAt": "2026-11-16T08:06:16.931Z",
+          "elapsedMs": 5713,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:06:22.644Z"
+        },
+        {
+          "tool": "firecrawl_scrape",
+          "startedAt": "2026-11-16T08:06:22.644Z",
+          "elapsedMs": 5253,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:06:27.897Z"
+        },
+        {
+          "tool": "firecrawl_scrape",
+          "startedAt": "2026-11-16T08:06:27.898Z",
+          "elapsedMs": 5201,
+          "isError": false,
+          "finishedAt": "2026-11-16T08:06:33.099Z"
+        }
+      ],
+      "responses": [
+        {
+          "url": "https://react.dev/learn",
+          "httpStatus": 200,
+          "sourceCharacters": 19759,
+          "returnedCharacters": 19759,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+          "httpStatus": 200,
+          "sourceCharacters": 59992,
+          "returnedCharacters": 59992,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://docs.python.org/3/library/functools.html",
+          "httpStatus": 200,
+          "sourceCharacters": 41582,
+          "returnedCharacters": 41582,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        },
+        {
+          "url": "https://docs.python.org/3/library/asyncio.html",
+          "httpStatus": 200,
+          "sourceCharacters": 9034,
+          "returnedCharacters": 9034,
+          "truncated": false,
+          "contentStatus": "checked",
+          "cacheState": "not_reported",
+          "topicMarkerPresent": true,
+          "success": true
+        }
+      ],
+      "freshCacheStateVerified": false,
+      "success": true
+    }
+  ],
+  "finishedAt": "2026-11-16T08:06:33.099Z",
+  "success": true
+}

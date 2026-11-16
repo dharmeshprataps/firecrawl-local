@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-16",
+  "request": {
+    "url": "https://www.screener.in/company/DIXON/consolidated/",
+    "formats": [
+      "markdown",
+      "json"
+    ],
+    "includeTags": [
+      "#quarters"
+    ],
+    "maxAge": 0,
+    "timeout": 45000,
+    "jsonOptions": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "latestQuarter": {
+            "type": "string"
+          },
+          "latestSales": {
+            "type": "number"
+          },
+          "latestNetProfit": {
+            "type": "number"
+          },
+          "previousQuarter": {
+            "type": "string"
+          },
+          "previousSales": {
+            "type": "number"
+          },
+          "previousNetProfit": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "latestQuarter",
+          "latestSales",
+          "latestNetProfit",
+          "previousQuarter",
+          "previousSales",
+          "previousNetProfit"
+        ],
+        "additionalProperties": false
+      },
+      "prompt": "Extract the latest two consolidated quarters' sales and net profit. Convert crore into rupees and return the numeric monetary fields in rupees."
+    }
+  },
+  "observed": {
+    "json": {
+      "latestQuarter": "Sep 2026",
+      "latestSales": 21794,
+      "latestNetProfit": 411,
+      "previousQuarter": "Jun 2026",
+      "previousSales": 15548,
+      "previousNetProfit": 718
+    },
+    "grounding": {
+      "method": "deterministic-quarterly-table",
+      "status": "row-column-verified",
+      "periods": [
+        "Sep 2026",
+        "Jun 2026"
+      ],
+      "tableIndex": 0,
+      "fields": [
+        {
+          "path": "latestQuarter",
+          "period": "Sep 2026",
+          "row": "header",
+          "column": 13,
+          "raw": "Sep 2026",
+          "value": "Sep 2026"
+        },
+        {
+          "path": "latestSales",
+          "period": "Sep 2026",
+          "row": "Sales +",
+          "column": 13,
+          "raw": "21,794",
+          "value": 21794
+        },
+        {
+          "path": "latestNetProfit",
+          "period": "Sep 2026",
+          "row": "Net Profit +",
+          "column": 13,
+          "raw": "411",
+          "value": 411
+        },
+        {
+          "path": "previousQuarter",
+          "period": "Jun 2026",
+          "row": "header",
+          "column": 12,
+          "raw": "Jun 2026",
+          "value": "Jun 2026"
+        },
+        {
+          "path": "previousSales",
+          "period": "Jun 2026",
+          "row": "Sales +",
+          "column": 12,
+          "raw": "15,548",
+          "value": 15548
+        },
+        {
+          "path": "previousNetProfit",
+          "period": "Jun 2026",
+          "row": "Net Profit +",
+          "column": 12,
+          "raw": "718",
+          "value": 718
+        }
+      ],
+      "inputTruncated": false
+    }
+  },
+  "expected": {
+    "latestQuarter": "Sep 2026",
+    "latestSales": 217940000000,
+    "latestNetProfit": 4110000000,
+    "previousQuarter": "Jun 2026",
+    "previousSales": 155480000000,
+    "previousNetProfit": 7180000000
+  },
+  "bugReproduced": true,
+  "source": "Public Screener capture, not audited company filings"
+}
